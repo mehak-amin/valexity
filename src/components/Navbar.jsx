@@ -48,7 +48,7 @@ const Navbar = () => {
             <a href="/ourSignature">Our Signature</a>
           </li>
           <li className="cursor-pointer hover:text-blue-900">
-            Explore Programs
+            <a href="/explorePrograms">Explore Programs</a>
           </li>
           <li className="cursor-pointer hover:text-blue-900 relative">
             Leadership Hub ▾
