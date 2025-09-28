@@ -5,6 +5,7 @@ import NewsletterPopup from "../pages/NewsletterPopup";
 import WhyMashar from "../pages/WhyMashar";
 import CollapseExpandCard from "../pages/test";
 import ExplorePrograms from "../pages/ExploreProgs";
+import OurSignature from "../pages/OurSignature";
 
 const browserRoutes = createBrowserRouter([
   {
@@ -15,6 +16,7 @@ const browserRoutes = createBrowserRouter([
       { path: "whyMashar", element: <WhyMashar /> },
       { path: "explorePrograms", element: <ExplorePrograms /> },
       { path: "test", element: <CollapseExpandCard /> },
+      { path: "ourSignature", element: <OurSignature /> },
     ],
   },
 ]);
