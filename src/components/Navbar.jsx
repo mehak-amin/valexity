@@ -43,10 +43,11 @@ const Navbar = () => {
           <li className="cursor-pointer hover:text-blue-900">
             <a href="/whyMashar">Why Mashar</a>
           </li>
-
-          <li className="cursor-pointer hover:text-blue-900">Our Signature</li>
           <li className="cursor-pointer hover:text-blue-900">
-            Explore Programs
+            <a href="/ourSignature">Our Signature</a>
+          </li>
+          <li className="cursor-pointer hover:text-blue-900">
+            <a href="/explorePrograms">Explore Programs</a>
           </li>
           <li className="cursor-pointer hover:text-blue-900 relative">
             Leadership Hub ▾

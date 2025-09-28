@@ -17,7 +17,7 @@ import one from "../assets/one.svg";
 import persona from "../assets/persona.svg";
 import team from "../assets/team.png";
 
-function WhyMashar() {
+const WhyMashar = () => {
   const createCard = (
     frontContent,
     backContent,
@@ -1126,6 +1126,6 @@ function WhyMashar() {
       </div>
     </div>
   );
-}
+};
 
 export default WhyMashar;

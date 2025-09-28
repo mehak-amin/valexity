@@ -20,7 +20,7 @@
     "react-router-dom": "^7.1.5",
     "react-slick": "^0.31.0",
     "slick-carousel": "^1.8.1",
-    "tailwind-scrollbar-hide": "^2.0.0"
+    "tailwind-scrollbar-hide": "^2.0.0",
     "tailwindcss-3d": "^1.1.0"
   },
   "devDependencies": {
