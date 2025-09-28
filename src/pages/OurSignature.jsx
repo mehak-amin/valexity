@@ -552,6 +552,193 @@ export default function OurSignature() {
           <div className="absolute inset-0 bg-black opacity-50"></div>
         </div>
       </section>
+
+      {/* tools unlock */}
+
+      <section>
+        <div className="flex flex-col items-center justify-center py-20 px-4">
+          {/* Heading with Lock */}
+          <div className="relative flex justify-center items-center mb-16">
+            {/* Lock on the left */}
+            <img
+              src="src/assets/lock.gif"
+              className="w-[80px] absolute left-[20%] md:left-[-150px] mt-4"
+              alt="lock"
+            />
+
+            {/* Centered Text */}
+            <h2 className="text-2xl md:text-[46px] font-medium font-spartan text-center">
+              Tools that Unlock{" "}
+              <span className="text-secondary relative">
+                Insight{" "}
+                <svg
+                  className="absolute left-[-21px] bottom-[-27px] w-[calc(100%+24px)] h-[20px] overflow-visible"
+                  viewBox="0 0 250 60"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <linearGradient
+                      id="curveGradient"
+                      x1="0%"
+                      y1="0%"
+                      x2="0%"
+                      y2="100%"
+                    >
+                      <stop offset="54.8%" stopColor="#000000" />
+                      <stop offset="54.81%" stopColor="#0038F0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,50 Q125,0 250,50"
+                    stroke="url(#curveGradient)"
+                    strokeWidth="15"
+                    fill="transparent"
+                    strokeLinecap="round"
+                  />
+                </svg>{" "}
+              </span>
+            </h2>
+          </div>
+
+          {/* Subtitle */}
+          <p className="text-[14px]  font-poppins text-center mb-10">
+            We diagnose before we design, using globally validated assessments
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-7xl px-[120px] w-full mx-auto items-start">
+            {/* Card 1 */}
+            <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
+              {/* Top content */}
+              <div className="px-9 py-12">
+                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                  GEDI
+                </h3>
+                <p className="text-black font-semibold font-poppins text-[20px]">
+                  20-minute Assessment
+                </p>
+              </div>
+
+              {/* Expanding content (no shadow applied here) */}
+              <div className="max-h-0 group-hover:max-h-[240px] transition-all duration-1000 ease-in-out bg-[linear-gradient(269.6deg,#FFFFFF_0.35%,rgba(70,86,206,0.3)_99.65%)] px-6 overflow-hidden">
+                <div className="py-6 text-black font-poppins">
+                  <p className="leading-relaxed">
+                    A tool revealing how executive teams engage, lead, and
+                    perform. See what’s helping—or hindering—your leadership
+                    team.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
+              <div className="px-9 py-12">
+                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                  TAWDI
+                </h3>
+                <p className="text-black font-semibold font-poppins text-[20px]">
+                  10-minute Assessment
+                </p>
+              </div>
+
+              {/* Expanding content */}
+              <div className="max-h-0 group-hover:max-h-[240px] transition-all duration-1000 ease-in-out bg-[linear-gradient(269.6deg,#FFFFFF_0.35%,rgba(70,86,206,0.3)_99.65%)] px-6 overflow-hidden">
+                <div className="py-6 text-black font-poppins">
+                  <p className="leading-relaxed">
+                    A tool mapping team patterns, communication styles, and
+                    collaboration strengths. Because knowing how your team
+                    thinks is the first step to changing how it works.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* Philosophy */}
+      <section className="w-full py-16 px-6 md:px-16 text-center">
+        {/* Heading */}
+        <h2 className="text-3xl md:text-[46px] font-medium font-spartan mb-9">
+          Our Learning{" "}
+          <span className="text-orange-500 relative">
+            Philosophy{" "}
+            <svg
+              className="absolute left-[27px] bottom-[-27px] w-[calc(100%-10px)] h-[20px] overflow-visible"
+              viewBox="0 0 250 60"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="curveGradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="54.8%" stopColor="#000000" />
+                  <stop offset="54.81%" stopColor="#0038F0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,50 Q125,0 250,50"
+                stroke="url(#curveGradient)"
+                strokeWidth="15"
+                fill="transparent"
+                strokeLinecap="round"
+              />
+            </svg>{" "}
+          </span>
+        </h2>
+        <p className="max-w-2xl mx-auto font-poppins text-[14px] mb-12">
+          We don’t just develop skills—we shape the inner life of leaders.
+          Leadership begins from within, and real learning goes beyond the
+          course.
+        </p>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          {/* Card 1 */}
+          <div className="rounded-xl px-4 py-16 transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-[#EFEFEF] font-poppins text-center group hover:bg-white">
+            <h3 className="font-medium text-[20px] mb-3 text-primary group-hover:text-secondary group-hover:underline">
+              Self-Awareness
+            </h3>
+            <p className="text-[17px] tracking-wide">
+              Lead authentically by knowing your values.
+            </p>
+          </div>
+
+          {/* Card 2 (gray background) */}
+          <div className="rounded-xl shadow-md px-4  py-16  transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-white font-poppins text-center group">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Cultural Intelligence
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              Honor context and embrace diversity
+            </p>
+          </div>
+
+          {/* Card 3 (gray background) */}
+          <div className="rounded-xl px-4 py-16 transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-[#EFEFEF] font-poppins text-center group hover:bg-white">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Experiential Learning
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              60% structured learning + 40% applied practice.
+            </p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="rounded-xl shadow-md px-4  py-16  transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-white font-poppins text-center group">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Purpose & Integrity
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              Lead with joy, serve with ethics.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
