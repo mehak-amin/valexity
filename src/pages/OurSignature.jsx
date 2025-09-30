@@ -4,6 +4,7 @@ import signitureGif from "../assets/aeb7d238c48df99c249a74c95e829285332bc6d1.gif
 import squareAnimation from "../assets/squareAnimation.gif";
 import StepsNew from "../components/steps";
 import oursigimage from "../assets/whyMashar.png";
+import whyMasharCircle from "../assets/whyMasharCircle.svg";
 
 export default function OurSignature() {
   return (
@@ -28,7 +29,7 @@ export default function OurSignature() {
         </div>
       </header>
 
-      {/* Roots Run Deep Section */}
+      {/*our signature */}
       <div className="relative">
         {" "}
         <img
@@ -506,13 +507,174 @@ export default function OurSignature() {
       {/* growth path */}
 
       <div className="max-w-7xl flex flex-col items-center px-36 mx-auto py-8">
-        {/* Title */}
-        <h2 className="text-2xl md:text-[46px] font-medium mb-28 text-center tracking-wide">
-          Our 5-Step{" "}
-          <span className="text-secondary relative ">
-            Growth Path{" "}
+        <div className="relative flex justify-center items-center mb-16">
+          {/* Lock on the left */}
+          <img
+            src="src\assets\netwotkgif.gif"
+            className="w-[120px] absolute left-[20%] md:left-[-170px] mt-20 opacity-80 "
+            alt="lock"
+          />
+
+          {/* Heading */}
+          <h2 className="text-2xl md:text-[46px] font-medium tracking-wide relative ml-12">
+            Our 5-Step{" "}
+            <span className="text-secondary relative inline-block">
+              Growth Path{" "}
+              <svg
+                className="absolute left-[-92px] bottom-[-37px] w-[calc(100%-105px)] h-[20px] overflow-visible"
+                viewBox="0 0 250 60"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="curveGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="54.8%" stopColor="#000000" />
+                    <stop offset="54.81%" stopColor="#0038F0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,50 Q125,0 250,50"
+                  stroke="url(#curveGradient)"
+                  strokeWidth="15"
+                  fill="transparent"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        {/* Steps */}
+        <StepsNew />
+      </div>
+
+      {/* img */}
+      <section className="relative h-[400px] flex flex-col justify-center items-center text-white text-center p-8">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${oursigimage})` }}
+        >
+          <div className="absolute inset-0 bg-black opacity-50"></div>
+        </div>
+      </section>
+
+      {/* tools unlock */}
+
+      <section>
+        <div className="flex flex-col items-center justify-center py-20 px-4">
+          {/* Heading with Lock */}
+          <div className="relative flex justify-center items-center mb-16">
+            {/* Lock on the left */}
+            <img
+              src="src/assets/lock.gif"
+              className="w-[80px] absolute left-[20%] md:left-[-150px] mt-4"
+              alt="lock"
+            />
+
+            {/* Centered Text */}
+            <h2 className="text-2xl md:text-[46px] font-medium font-spartan text-center">
+              Tools that Unlock{" "}
+              <span className="text-secondary relative">
+                Insight{" "}
+                <svg
+                  className="absolute left-[-21px] bottom-[-27px] w-[calc(100%+24px)] h-[20px] overflow-visible"
+                  viewBox="0 0 250 60"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <linearGradient
+                      id="curveGradient"
+                      x1="0%"
+                      y1="0%"
+                      x2="0%"
+                      y2="100%"
+                    >
+                      <stop offset="54.8%" stopColor="#000000" />
+                      <stop offset="54.81%" stopColor="#0038F0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,50 Q125,0 250,50"
+                    stroke="url(#curveGradient)"
+                    strokeWidth="15"
+                    fill="transparent"
+                    strokeLinecap="round"
+                  />
+                </svg>{" "}
+              </span>
+            </h2>
+          </div>
+
+          {/* Subtitle */}
+          <p className="text-[14px]  font-poppins text-center mb-10">
+            We diagnose before we design, using globally validated assessments
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-7xl px-[120px] w-full mx-auto items-start">
+            {/* Card 1 */}
+            <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
+              {/* Top content */}
+              <div className="px-9 py-12">
+                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                  GEDI
+                </h3>
+                <p className="text-black font-semibold font-poppins text-[20px]">
+                  20-minute Assessment
+                </p>
+              </div>
+
+              {/* Expanding content (no shadow applied here) */}
+              <div className="max-h-0 group-hover:max-h-[240px] transition-all duration-1000 ease-in-out bg-[linear-gradient(269.6deg,#FFFFFF_0.35%,rgba(70,86,206,0.3)_99.65%)] px-6 overflow-hidden">
+                <div className="py-6 text-black font-poppins">
+                  <p className="leading-relaxed">
+                    A tool revealing how executive teams engage, lead, and
+                    perform. See what’s helping—or hindering—your leadership
+                    team.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
+              <div className="px-9 py-12">
+                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                  TAWDI
+                </h3>
+                <p className="text-black font-semibold font-poppins text-[20px]">
+                  10-minute Assessment
+                </p>
+              </div>
+
+              {/* Expanding content */}
+              <div className="max-h-0 group-hover:max-h-[240px] transition-all duration-1000 ease-in-out bg-[linear-gradient(269.6deg,#FFFFFF_0.35%,rgba(70,86,206,0.3)_99.65%)] px-6 overflow-hidden">
+                <div className="py-6 text-black font-poppins">
+                  <p className="leading-relaxed">
+                    A tool mapping team patterns, communication styles, and
+                    collaboration strengths. Because knowing how your team
+                    thinks is the first step to changing how it works.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* Philosophy */}
+      <section className="w-full py-16 px-6 md:px-16 text-center">
+        {/* Heading */}
+        <h2 className="text-3xl md:text-[46px] font-medium font-spartan mb-9">
+          Our Learning{" "}
+          <span className="text-orange-500 relative">
+            Philosophy{" "}
             <svg
-              className="absolute left-[-92px] bottom-[-27px] w-[calc(100%-105px)] h-[20px] overflow-visible"
+              className="absolute left-[27px] bottom-[-27px] w-[calc(100%-10px)] h-[20px] overflow-visible"
               viewBox="0 0 250 60"
               preserveAspectRatio="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -539,19 +701,367 @@ export default function OurSignature() {
             </svg>{" "}
           </span>
         </h2>
+        <p className="max-w-2xl mx-auto font-poppins text-[14px] mb-12">
+          We don’t just develop skills—we shape the inner life of leaders.
+          Leadership begins from within, and real learning goes beyond the
+          course.
+        </p>
 
-        <StepsNew />
-      </div>
+        {/* Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          {/* Card 1 */}
+          <div className="rounded-xl px-4 py-16 transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-[#EFEFEF] font-poppins text-center group hover:bg-white">
+            <h3 className="font-medium text-[20px] mb-3 text-primary group-hover:text-secondary group-hover:underline">
+              Self-Awareness
+            </h3>
+            <p className="text-[17px] tracking-wide">
+              Lead authentically by knowing your values.
+            </p>
+          </div>
 
-      {/* img */}
-      <section className="relative h-[400px] flex flex-col justify-center items-center text-white text-center p-8">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${oursigimage})` }}
-        >
-          <div className="absolute inset-0 bg-black opacity-50"></div>
+          {/* Card 2 (gray background) */}
+          <div className="rounded-xl shadow-md px-4  py-16  transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-white font-poppins text-center group">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Cultural Intelligence
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              Honor context and embrace diversity
+            </p>
+          </div>
+
+          {/* Card 3 (gray background) */}
+          <div className="rounded-xl px-4 py-16 transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-[#EFEFEF] font-poppins text-center group hover:bg-white">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Experiential Learning
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              60% structured learning + 40% applied practice.
+            </p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="rounded-xl shadow-md px-4  py-16  transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-white font-poppins text-center group">
+            <h3 className="font-medium text-[20px] mb-3  text-primary group-hover:text-secondary   group-hover:underline ">
+              Purpose & Integrity
+            </h3>
+            <p className="text-[17px] tracking-wide ">
+              Lead with joy, serve with ethics.
+            </p>
+          </div>
         </div>
       </section>
+
+      {/* signature programs */}
+
+      <section className="px-6 md:px-12 py-16 relative bg-white flex flex-col md:flex-row items-center gap-8 mx-auto max-w-7xl">
+        {/* Circle + Square Animation together */}
+        <div className="absolute top-0 -left-20 z-0 pointer-events-none">
+          <div className="relative w-[166px] h-[166px]">
+            {/* Orange Circle */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                opacity: 0.2,
+                borderWidth: "11px",
+                borderStyle: "solid",
+                borderColor: "#FF7C02",
+                borderRadius: "100px",
+                boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+              }}
+            ></div>
+
+            {/* Square Animation centered inside */}
+            <img
+              src={squareAnimation}
+              alt="Goals Animation"
+              className="absolute top-1/2 left-1/2 w-36 h-36 -translate-x-1/2 -translate-y-1/2 rotate-45 opacity-60"
+            />
+          </div>
+        </div>
+
+        {/* LEFT: Images */}
+        <div className="relative flex justify-start">
+          {/* Main Image */}
+          <img
+            src="src/assets/medium-shot-smiley-islamic-couple-with-laptop-removebg-preview 1.svg"
+            alt="Team Collaboration"
+            className="w-[300px] md:w-[660px] mb-4"
+          />
+
+          {/* Overlay GIF (Top Right) */}
+          <img
+            src="src/assets/squareGif.gif"
+            alt="Overlay Gif"
+            className="absolute top-0 right-0 w-28 h-28 rotate-45"
+          />
+        </div>
+
+        {/* RIGHT: Text Content */}
+        <div className="md:w-1/2 text-center md:text-left relative">
+          <h2 className="text-3xl md:text-[46px] font-medium mb-12 leading-tight font-spartan relative inline-block tracking-wideer">
+            Signature &nbsp;
+            <span className="text-secondary relative inline-block">
+              Programs
+              <svg
+                className="absolute -left-[27px] bottom-[-21px] w-[calc(100%-15px)] h-[20px] overflow-visible"
+                viewBox="0 0 250 60"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="curveGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="54.8%" stopColor="#0F1C80" />
+                    <stop offset="54.81%" stopColor="#FF7C02" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,50 Q125,0 250,50"
+                  stroke="url(#curveGradient)"
+                  strokeWidth="15"
+                  fill="transparent"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <div className="relative mb-10">
+            <p className="font-poppins text-[14px]">
+              Our flagship programs bring the Mashar methodology and philosophy
+              to life—delivering customized, measurable, and high-impact
+              experiences.
+            </p>
+
+            {/* Overlay GIF */}
+            <img
+              src="src/assets/f58205f4e47aba2ca0d2e44f1bbc6425c55084cc.gif"
+              className="absolute -top-12 right-8 w-24 h-24 opacity-35"
+              alt="Decorative Gif"
+            />
+          </div>
+
+          <ul className="text-left space-y-4  mb-1 ">
+            <li className="flex  items-start gap-6">
+              {/* Icon */}
+              <span className=" text-secondary">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  className="stroke-current"
+                >
+                  <path
+                    d="M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              {/* Text Block */}
+              <p className="   font-poppins text-[20px] font-semibold ">
+                An Authentic Leadership Journey
+              </p>
+            </li>
+
+            <li className="flex items-start gap-6">
+              <span className=" text-secondary">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  className="stroke-current"
+                >
+                  <path
+                    d="M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <p className="   font-poppins text-[20px] font-semibold ">
+                Leading Through Teams
+              </p>
+            </li>
+
+            <li className="flex  items-start gap-6">
+              <span className="  text-secondary ">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  className="stroke-current"
+                >
+                  <path
+                    d="M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <p className="   font-poppins text-[20px] font-semibold ">
+                Coach with Impact
+              </p>
+            </li>
+
+            <li className="flex  items-start gap-6">
+              <span className="  text-secondary ">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  className="stroke-current"
+                >
+                  <path
+                    d="M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <p className="   font-poppins text-[20px] font-semibold ">
+                {" "}
+                360° Culture Reset
+              </p>
+            </li>
+
+            <li className="flex  items-start gap-6">
+              <span className="  text-secondary ">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  className="stroke-current"
+                >
+                  <path
+                    d="M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <p className="   font-poppins text-[20px] font-semibold ">
+                {" "}
+                Cultural Intelligence for Impact
+              </p>
+            </li>
+          </ul>
+          {/* Right: Animation (absolutely positioned) */}
+          <div className="absolute -right-1 top-96 -mt-16 lg:-mt-24 opacity-65">
+            <img
+              src={squareAnimation}
+              alt="Goals Animation"
+              className="w-36 h-36 object-contain rotate-45"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* lets design*/}
+      <div
+        className="font-spartan relative pt-20 pb-16 mt-24 flex justify-center items-center text-center text-white overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+        }}
+      >
+        <div className="absolute top-[-25px] left-1">
+          <img
+            src={whyMasharCircle}
+            alt="Background Decorative"
+            className="w-[100px]"
+          />
+        </div>
+
+        <div className="relative z-10 p-6 max-w-4xl">
+          <h1 className="text-[46px] font-medium mb-2 tracking-wider font-spartan">
+            Let’s Design The <br />
+            <span className="text-secondary">Transformation</span> You Need
+          </h1>
+
+          <div className="my-3 w-80 flex justify-center items-center mx-auto">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="237"
+              height="15"
+              viewBox="0 0 237 20"
+              fill="none"
+            >
+              <path
+                d="M4 16C81.8819 -0.647022 155.119 0.66037 233 16"
+                stroke="url(#paint0_linear_1951_6273)"
+                strokeWidth="7"
+                strokeLinecap="round"
+              />
+              <defs>
+                <linearGradient
+                  id="paint0_linear_1951_6273"
+                  x1="4"
+                  y1="10"
+                  x2="233"
+                  y2="10"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0.7" stopColor="#EB8F03" />
+                  <stop offset="0.71" stopColor="#D9D9D9" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <h2 className="text-[19px] font-poppins mb-16 tracking-wider leading-relaxed">
+            Whether you’re equipping leaders, building teams, or reshaping
+            culture — we’ll create a path that’s tailored, measurable, and
+            aligned with your purpose.
+          </h2>
+
+          <button
+            className="group flex items-center gap-2 border py-2 px-4 tracking-wide text-lg rounded-xl duration-700 transition-all
+                       hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 mx-auto"
+          >
+            BOOK A DISCOVERY CALL
+            <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+              >
+                <path
+                  d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
+                  fill="white"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
