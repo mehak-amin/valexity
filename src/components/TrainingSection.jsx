@@ -192,7 +192,7 @@ const TrainingSection = ({ activeTab }) => {
     switch (activeTab) {
       case "training":
         return (
-          <section className="bg-white px-20 pt-10 pb-20 font-spartan  flex flex-col lg:flex-row items-center justify-between">
+          <section className=" px-20 pt-10 pb-20 font-spartan  flex flex-col lg:flex-row items-center justify-between">
             <div className="flex justify-center relative">
               {/* Container matching image size */}
               <div className="relative rounded-[32px] ">
@@ -617,7 +617,7 @@ const TrainingSection = ({ activeTab }) => {
 
       {/* Bottom cards */}
       <div
-        className={`w-full font-poppins grid gap-6 justify-items-center
+        className={`w-full  font-poppins grid gap-6 justify-items-center
       ${
         programs.length === 2
           ? "grid-cols-1 md:grid-cols-2 place-items-center"
@@ -629,7 +629,7 @@ const TrainingSection = ({ activeTab }) => {
         {programs.map((program, index) => (
           <div
             key={index}
-            className="group bg-white flex flex-col justify-between rounded-xl px-9 py-16 text-left 
+            className="group h-full bg-white flex flex-col justify-between rounded-xl px-9 py-16 text-left 
              shadow-[0px_4px_11px_0px_#00000040] 
              hover:border-l-4 border-[#0F1C80] 
              hover:rounded-none 
