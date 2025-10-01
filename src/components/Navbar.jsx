@@ -50,8 +50,8 @@ const Navbar = () => {
           <li className="cursor-pointer hover:text-blue-900">
             <a href="/explorePrograms">Explore Programs</a>
           </li>
-          <li className="cursor-pointer hover:text-blue-900 relative">
-            Leadership Hub ▾
+          <li className="cursor-pointer hover:text-blue-900 ">
+            <a href="/leadership-hub"> Leadership Hub ▾</a>
           </li>
           <li className="cursor-pointer hover:text-blue-900 ml-6">
             Let s Talk
