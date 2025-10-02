@@ -1563,8 +1563,8 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
           </button>
         </div>
       </section>
-      {/* start conversation */}
 
+      {/* start conversation */}
       <section className="relative py-16 px-6 md:px-12 text-center text-white bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#0F1C80_44.56%,#FF7C02_100%)]">
         <div className=" mx-auto">
           {/* Heading */}
@@ -1654,6 +1654,7 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
           </div>
         </div>
       </section>
+
       {/* logos */}
       <section className=" pt-20 pb-10 text-center relative ">
         {/* Background Rings (Top Left) */}
