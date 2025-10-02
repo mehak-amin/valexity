@@ -7,6 +7,7 @@ import CollapseExpandCard from "../pages/test";
 import ExplorePrograms from "../pages/ExploreProgs";
 import OurSignature from "../pages/OurSignature";
 import LeadershipHub from "../pages/leadershipHub";
+import LetsTalk from "../pages/LetsTalk";
 
 const browserRoutes = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ const browserRoutes = createBrowserRouter([
       { path: "test", element: <CollapseExpandCard /> },
       { path: "ourSignature", element: <OurSignature /> },
       { path: "leadership-hub", element: <LeadershipHub /> },
+      { path: "lets-talk", element: <LetsTalk /> },
     ],
   },
 ]);

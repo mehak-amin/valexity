@@ -54,7 +54,7 @@ const Navbar = () => {
             <a href="/leadership-hub"> Leadership Hub ▾</a>
           </li>
           <li className="cursor-pointer hover:text-blue-900 ml-6">
-            Let s Talk
+            <a href="/lets-talk"> Let s Talk</a>
           </li>
         </ul>
 
