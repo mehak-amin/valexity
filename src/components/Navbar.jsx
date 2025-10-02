@@ -98,7 +98,7 @@ const Navbar = () => {
 
           <li>
             <NavLink
-              to="/contact"
+              to="/lets-talk"
               className={({ isActive }) =>
                 isActive
                   ? "text-secondary  border-b border-secondary pb-3 "
