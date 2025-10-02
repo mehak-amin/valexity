@@ -194,6 +194,43 @@ const TrainingSection = ({ activeTab }) => {
         return (
           <section className=" px-20 pt-10 pb-20 font-spartan  flex flex-col lg:flex-row items-center justify-between">
             <div className="flex justify-center relative">
+              {/* Background Rings (Top Left) */}
+              <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "138.76px",
+                    height: "136.43px",
+                    top: "402.49px",
+                    left: "859.76px",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "170.73px",
+                    height: "126.57px",
+                    top: "379px",
+                    left: "785px",
+                    transform: "rotate(-233.73deg)",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+              </div>
               {/* Container matching image size */}
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
@@ -297,7 +334,44 @@ const TrainingSection = ({ activeTab }) => {
       case "coaching":
         return (
           <section className="bg-white px-28 pt-10 pb-20 font-spartan  flex flex-col lg:flex-row items-center justify-between">
-            <div className="lg:w-[450px] text-left tracking-wide">
+            <div className="lg:w-[450px] text-left tracking-wide relative">
+              {/* Background Rings (Top Left) */}
+              <div className="absolute  top-5  left-[-80px] z-0  pointer-events-none">
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "138.76px",
+                    height: "136.43px",
+                    top: "-142.51px",
+                    left: "412.76px",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "170.73px",
+                    height: "126.57px",
+                    top: "-153px",
+                    left: "328px",
+                    transform: "rotate(-233.73deg)",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+              </div>
               <h2 className="text-5xl  font-medium tracking-wide ">
                 Coaching <span className="text-[#FF7C02]">Programs</span>{" "}
               </h2>
@@ -391,6 +465,43 @@ const TrainingSection = ({ activeTab }) => {
                     alt="Assessment illustration"
                     className="absolute bottom-[-140px] left-[-70px] rounded-full transform -translate-y-1/2   object-fill w-[200px] h-[200px] "
                   />
+                  {/* Background Rings (Top Left) */}
+                  <div className="absolute  top-5  left-[-160px] -z-10  pointer-events-none">
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "138.76px",
+                        height: "136.43px",
+                        top: "308.49px",
+                        left: "-106.24px",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "170.73px",
+                        height: "126.57px",
+                        top: "294px",
+                        left: "-188px",
+                        transform: "rotate(-233.73deg)",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -400,7 +511,44 @@ const TrainingSection = ({ activeTab }) => {
       case "mentoring":
         return (
           <section className="bg-white px-12 pt-10 pb-20 font-spartan  flex flex-col lg:flex-row items-center justify-between">
-            <div className="lg:w-[550px] text-left tracking-wide">
+            <div className="lg:w-[550px] text-left tracking-wide relative">
+              {/* Background Rings (Top Left) */}
+              <div className="absolute  top-5  left-[-80px] z-0  pointer-events-none">
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "138.76px",
+                    height: "136.43px",
+                    top: "-142.51px",
+                    left: "412.76px",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "170.73px",
+                    height: "126.57px",
+                    top: "-153px",
+                    left: "328px",
+                    transform: "rotate(-233.73deg)",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+              </div>
               <h2 className="text-5xl  font-medium tracking-wide ">
                 Mentoring & <span className="text-[#FF7C02]">Supervision</span>{" "}
               </h2>
@@ -494,6 +642,43 @@ const TrainingSection = ({ activeTab }) => {
                     alt="Assessment illustration"
                     className="absolute top-1/2 left-[-100px] transform -translate-y-1/2  h-[180px] object-contain "
                   />
+                  {/* Background Rings (Top Left) */}
+                  <div className="absolute  top-5  left-[-160px] -z-10  pointer-events-none">
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "138.76px",
+                        height: "136.43px",
+                        top: "308.49px",
+                        left: "-106.24px",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "170.73px",
+                        height: "126.57px",
+                        top: "294px",
+                        left: "-188px",
+                        transform: "rotate(-233.73deg)",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -503,8 +688,51 @@ const TrainingSection = ({ activeTab }) => {
       case "assessment":
         return (
           <section className="bg-white pt-10 pb-20 font-spartan px-16 flex flex-col lg:flex-row items-center justify-between">
-            <div className="lg:w-[450px] text-left tracking-wide">
-              <h2 className="text-5xl font-medium tracking-wide ">
+            <div className="lg:w-[450px] text-left tracking-wide relative">
+              <img
+                src="src\assets\netwotkgif.gif"
+                className="w-[120px] absolute left-[20%] md:left-[50px] -top-24 opacity-80 "
+                alt="lock"
+              />
+              {/* Background Rings (Top Left) */}
+              <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "138.76px",
+                    height: "136.43px",
+                    top: "-117.51px",
+                    left: "354.76px",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    position: "absolute",
+                    width: "170.73px",
+                    height: "126.57px",
+                    top: "-130px",
+                    left: "279px",
+
+                    transform: "rotate(-233.73deg)",
+                    opacity: 0.04,
+                    borderWidth: "11px",
+                    borderStyle: "solid",
+                    borderColor: "#FF7C02",
+                    borderRadius: "100px",
+                    boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                  }}
+                ></div>
+              </div>
+              <h2 className="text-5xl font-medium tracking-wide mt-9 ">
                 Assessment <span className="text-[#FF7C02]">Tools</span>{" "}
               </h2>
               <div className="mb-8 w-80 ">
@@ -565,7 +793,7 @@ const TrainingSection = ({ activeTab }) => {
                 </span>
               </button>{" "}
             </div>
-            <div className="flex justify-center relative">
+            <div className="flex justify-center relative z-10">
               {/* Container matching image size */}
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
@@ -590,15 +818,53 @@ const TrainingSection = ({ activeTab }) => {
                   <img
                     src={oursignature}
                     alt="A team of diverse people giving a high five"
-                    className="w-[470px] h-[420px] object-cover rounded-[32px] shadow-xl"
+                    className="w-[470px] h-[420px]  z-50 object-cover rounded-[32px] shadow-xl"
                   />
 
                   {/* Secondary Image (overlay on right) */}
                   <img
                     src={assessmentImg}
                     alt="Assessment illustration"
-                    className="absolute top-1/2 left-[-100px] transform -translate-y-1/2  h-[180px] object-contain "
+                    className="absolute top-1/2 left-[-100px]   transform -translate-y-1/2  h-[180px] object-contain "
                   />
+
+                  {/* Background Rings (Top Left) */}
+                  <div className="absolute  top-5  left-0 -z-10  pointer-events-none">
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "138.76px",
+                        height: "136.43px",
+                        top: "308.49px",
+                        left: "-106.24px",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        position: "absolute",
+                        width: "170.73px",
+                        height: "126.57px",
+                        top: "294px",
+                        left: "-188px",
+                        transform: "rotate(-233.73deg)",
+                        opacity: 0.04,
+                        borderWidth: "11px",
+                        borderStyle: "solid",
+                        borderColor: "#FF7C02",
+                        borderRadius: "100px",
+                        boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                      }}
+                    ></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -617,7 +883,7 @@ const TrainingSection = ({ activeTab }) => {
 
       {/* Bottom cards */}
       <div
-        className={`w-full  font-poppins grid gap-6 justify-items-center
+        className={`w-full relative   font-poppins grid gap-6 justify-items-center
       ${
         programs.length === 2
           ? "grid-cols-1 md:grid-cols-2 place-items-center"
@@ -629,7 +895,7 @@ const TrainingSection = ({ activeTab }) => {
         {programs.map((program, index) => (
           <div
             key={index}
-            className="group h-full bg-white flex flex-col justify-between rounded-xl px-9 py-16 text-left 
+            className="group h-full bg-white flex flex-col  justify-between rounded-xl px-9 py-16 text-left 
              shadow-[0px_4px_11px_0px_#00000040] 
              hover:border-l-4 border-[#0F1C80] 
              hover:rounded-none 
