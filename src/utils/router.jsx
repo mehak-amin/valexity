@@ -1,16 +1,17 @@
-// routes.js
 import { createBrowserRouter } from "react-router-dom";
-import Home from "../pages/home";
-import NewsletterPopup from "../pages/NewsletterPopup";
+import App from "../App"; // 👈 use App as the layout
+import Home from "../pages/Home";
 import WhyMashar from "../pages/WhyMashar";
-import CollapseExpandCard from "../pages/test";
 import ExplorePrograms from "../pages/ExploreProgs";
 import OurSignature from "../pages/OurSignature";
-import LeadershipHub from "../pages/leadershipHub";
+import LeadershipHub from "../pages/LeadershipHub";
+import NewsletterPopup from "../pages/NewsletterPopup";
+import CollapseExpandCard from "../pages/test";
 
 const browserRoutes = createBrowserRouter([
   {
     path: "/",
+    element: <App />,
     children: [
       { index: true, element: <Home /> },
       { path: "popup", element: <NewsletterPopup /> },
