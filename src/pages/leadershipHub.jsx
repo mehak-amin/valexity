@@ -60,11 +60,49 @@ const LeadershipHub = () => {
       <div className="py-24">
         <div className="container mx-auto max-w-4xl">
           {/* Heading */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 relative">
             <h2 className="text-5xl font-medium">
               Knowledge Hub{" "}
               <span className="text-[#FF7C02]">Learn. Grow. Lead.</span>
             </h2>
+            {/* Background Rings (Top Left) */}
+            <div className="absolute  -top-5  -left-36 z-0  pointer-events-none">
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "138.76px",
+                  height: "136.43px",
+                  top: "37.49px",
+                  left: "31.24px",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "170.73px",
+                  height: "126.57px",
+                  top: "16px",
+                  left: "-36px",
+                  transform: "rotate(-233.73deg)",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+            </div>
+
             <div className="my-3 w-80 mx-auto">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -99,11 +137,87 @@ const LeadershipHub = () => {
               resources that inspire growth, deepen insight, and expand
               capability.
             </p>
-            <img src={dot}></img>
+            <div className="left-[910px] top-10 w-max absolute opacity-35">
+              <img src={dot} className="w-24" />
+            </div>
           </div>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 font-poppins md:grid-cols-2 gap-7">
+          <div className="grid grid-cols-1 relative font-poppins md:grid-cols-2 gap-7">
+            {/* Background Rings (Top Left) */}
+            <div className="absolute  bottom-64  -left-36 z-0  pointer-events-none">
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "120.76px",
+                  height: "122.43px",
+                  top: "37.49px",
+                  left: "31.24px",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "160.73px",
+                  height: "116.57px",
+                  top: "16px",
+                  left: "-36px",
+                  transform: "rotate(-233.73deg)",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+            </div>
+            {/* Background Rings (Top Left) */}
+            <div className="absolute  top-96 right-1 z-0  pointer-events-none">
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "120.76px",
+                  height: "122.43px",
+                  top: "37.49px",
+                  left: "31.24px",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "160.73px",
+                  height: "116.57px",
+                  top: "16px",
+                  left: "-36px",
+                  transform: "rotate(-233.73deg)",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "rgb(15, 28, 128)",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+            </div>
             {cardData.map((card, index) => (
               <div
                 key={index}

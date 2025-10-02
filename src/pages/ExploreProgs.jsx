@@ -158,41 +158,40 @@ const ExplorePrograms = () => {
 
       {/* what clients say */}
       <section className="pt-20 pb-32  px-6 md:px-10 bg-white text-center">
-        <div className="text-center z-10 font-spartan">
+        <div className="text-center z-10 font-spartan relative">
           <h2 className="text-5xl font-medium flex justify-center items-center">
-            What <span className="text-[#FF7C02] ml-2">Clients Say</span>
+            What{" "}
+            <span className="text-[#FF7C02] ml-2 relative">
+              Clients Say{" "}
+              <svg
+                className="absolute left-[-17px] bottom-[-14px] w-[calc(100%-48px)] h-[20px] overflow-visible"
+                viewBox="0 0 250 60"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="curveGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="54.8%" stopColor="#000000" />
+                    <stop offset="54.81%" stopColor="#0038F0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,50 Q125,0 250,50"
+                  stroke="url(#curveGradient)"
+                  strokeWidth="15"
+                  fill="transparent"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h2>
 
-          {/* SVG underline */}
-          <div className="my-3 w-80 mx-auto">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="100%"
-              height="16"
-              viewBox="0 0 236 20"
-              fill="none"
-            >
-              <path
-                d="M3.5 16C81.3819 -0.647022 154.619 0.66037 232.5 16"
-                stroke="url(#paint0_linear_1951_6236)"
-                strokeWidth="7"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient
-                  id="paint0_linear_1951_6236"
-                  x1="115.809"
-                  y1="4"
-                  x2="115.809"
-                  y2="16"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0.547977" stopColor="#000000" />
-                  <stop offset="0.548077" stopColor="#0038F0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <div className="mt-6 ">Real results. Real voices.</div>
         </div>
         <div className="-mt-8">
@@ -204,6 +203,43 @@ const ExplorePrograms = () => {
 
       {/* logos of leaders */}
       <section className=" -mt-10 pb-20 text-center relative ">
+        {/* Background Rings (Top Left) */}
+        {/* <div className="absolute  top-60  left-[-140px] z-0  pointer-events-none">
+          <div
+            className="absolute rounded-full"
+            style={{
+              position: "absolute",
+              width: "138.76px",
+              height: "136.43px",
+              top: "-142.51px",
+              left: "412.76px",
+              opacity: 0.04,
+              borderWidth: "11px",
+              borderStyle: "solid",
+              borderColor: "#0F1C80",
+              borderRadius: "100px",
+              boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+            }}
+          ></div>
+
+          <div
+            className="absolute rounded-full"
+            style={{
+              position: "absolute",
+              width: "170.73px",
+              height: "126.57px",
+              top: "-153px",
+              left: "328px",
+              transform: "rotate(-233.73deg)",
+              opacity: 0.04,
+              borderWidth: "11px",
+              borderStyle: "solid",
+              borderColor: "#0F1C80",
+              borderRadius: "100px",
+              boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+            }}
+          ></div>
+        </div> */}
         <LeadersSection />
       </section>
 

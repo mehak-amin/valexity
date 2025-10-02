@@ -39,24 +39,28 @@ export default function OurSignature() {
         />
         <section className="bg-white pt-24 mx-auto max-w-7xl relative pb-20 font-spartan px-4 md:px-20 lg:pr-36 flex flex-col lg:flex-row items-center justify-between space-y-10 lg:space-y-0 lg:space-x-12">
           {" "}
-          {/* Background Rings (Top Left) */}
-          <div className="absolute  top-5  left-0 z-0  pointer-events-none">
-            <div
-              className="absolute rounded-full"
-              style={{
-                position: "absolute",
-                width: "138.76px",
-                height: "136.43px",
-                top: " -31.51px",
-                left: "-79.76px",
-                opacity: 0.3,
-                borderWidth: "11px",
-                borderStyle: "solid",
-                borderColor: "#FF7C02",
-                borderRadius: "100px",
-                boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
-              }}
-            ></div>
+          <div className="absolute -top-2 -left-24 z-0 pointer-events-none">
+            <div className="relative w-[160px] h-[160px]">
+              {/* Orange Circle */}
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  opacity: 0.3,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "#FF7C02",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              {/* Square Animation centered inside */}
+              <img
+                src={squareAnimation}
+                alt="Goals Animation"
+                className="absolute top-1/2 left-1/2 w-40 h-40 -translate-x-1/2 -translate-y-1/2 rotate-45 opacity-50"
+              />
+            </div>
           </div>
           <div className="lg:w-[400px] text-left tracking-wide">
             <h2 className="text-[45px] font-medium  tracking-wider">
@@ -143,7 +147,7 @@ export default function OurSignature() {
       {/* our method */}
       <section className="px-6 md:px-12 py-16 bg-white flex flex-col md:flex-row items-center gap-24 mx-auto max-w-7xl">
         {/* LEFT: Images */}
-        <div className="relative  flex justify-start">
+        <div className="relative  flex justify-start z-20">
           <img
             src="src\assets\Frame 1000002297 (3).svg"
             alt="Team Collaboration"
@@ -160,7 +164,44 @@ export default function OurSignature() {
         </div>
 
         {/* RIGHT: Text Content */}
-        <div className="md:w-1/2 text-center md:text-left">
+        <div className="md:w-1/2 text-center relative md:text-left z-10">
+          {/* Background Rings (Top Left) */}
+          <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+            <div
+              className="absolute rounded-full"
+              style={{
+                position: "absolute",
+                width: "138.76px",
+                height: "136.43px",
+                top: " -101.51px",
+                left: " -96.76px",
+                opacity: 0.04,
+                borderWidth: "11px",
+                borderStyle: "solid",
+                borderColor: "#FF7C02",
+                borderRadius: "100px",
+                boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+              }}
+            ></div>
+
+            <div
+              className="absolute rounded-full"
+              style={{
+                position: "absolute",
+                width: "170.73px",
+                height: "126.57px",
+                top: "-124px",
+                left: "-169px",
+                transform: "rotate(-233.73deg)",
+                opacity: 0.04,
+                borderWidth: "11px",
+                borderStyle: "solid",
+                borderColor: "#FF7C02",
+                borderRadius: "100px",
+                boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+              }}
+            ></div>
+          </div>
           <h2 className="text-3xl md:text-[46px] font-medium mb-8 leading-tight font-spartan relative inline-block">
             Why <span className="text-primary">Our Method</span>
             <br />
@@ -420,6 +461,50 @@ export default function OurSignature() {
 
           {/* Right Floating Circles */}
           <div className="relative w-full h-[400px]">
+            <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "130.76px",
+                  height: "130.43px",
+                  top: " -199.51px",
+                  left: "49.24px",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "#FF7C02",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "162.73px",
+                  height: "119.57px",
+                  top: "-223px",
+                  left: "-21px",
+                  transform: "rotate(-233.73deg)",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "#FF7C02",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+            </div>
+
+            <div className="absolute right-16 -top-16 -mt-16 lg:-mt-24 opacity-65">
+              <img
+                src={squareAnimation}
+                alt="Goals Animation"
+                className="w-36 h-36 object-contain rotate-45"
+              />
+            </div>
             {/* Circle 1 */}
             <div className="absolute top-0 left-28 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float-fast">
@@ -506,7 +591,7 @@ export default function OurSignature() {
 
       {/* growth path */}
 
-      <div className="max-w-7xl flex flex-col items-center px-36 mx-auto py-8">
+      <div className="max-w-7xl flex flex-col items-center px-36 mx-auto py-8 ">
         <div className="relative flex justify-center items-center mb-16">
           {/* Lock on the left */}
           <img
@@ -547,6 +632,43 @@ export default function OurSignature() {
                 />
               </svg>
             </span>
+            {/* Background Rings (Top Left) */}
+            <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "155.76px",
+                  height: "152.43px",
+                  top: "123.49px",
+                  left: "493.24px",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "#0F1C80",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+
+              <div
+                className="absolute rounded-full"
+                style={{
+                  position: "absolute",
+                  width: "178.73px",
+                  height: "130.57px",
+                  top: " 105px",
+                  left: "417px",
+                  transform: "rotate(-233.73deg)",
+                  opacity: 0.04,
+                  borderWidth: "11px",
+                  borderStyle: "solid",
+                  borderColor: "#0F1C80",
+                  borderRadius: "100px",
+                  boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+                }}
+              ></div>
+            </div>
           </h2>
         </div>
 
@@ -621,7 +743,7 @@ export default function OurSignature() {
             <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
               {/* Top content */}
               <div className="px-9 py-12">
-                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                <h3 className="text-secondary font-semibold font-poppins text-[32px] mb-3">
                   GEDI
                 </h3>
                 <p className="text-black font-semibold font-poppins text-[20px]">
@@ -644,7 +766,7 @@ export default function OurSignature() {
             {/* Card 2 */}
             <div className="group bg-[#F6F6F6] shadow-[0px_4px_13px_0px_#00000040] rounded-[12px] text-center overflow-hidden transition-all duration-700">
               <div className="px-9 py-12">
-                <h3 className="text-secondary font-semibold font-poppins text-[36px] mb-3">
+                <h3 className="text-secondary font-semibold font-poppins text-[32px] mb-3">
                   TAWDI
                 </h3>
                 <p className="text-black font-semibold font-poppins text-[20px]">
@@ -667,14 +789,51 @@ export default function OurSignature() {
         </div>
       </section>
       {/* Philosophy */}
-      <section className="w-full py-16 px-6 md:px-16 text-center">
+      <section className="w-full py-16 px-6 md:px-16 text-center relative">
+        {/* Background Rings (Top Left) */}
+        <div className="absolute  top-5  left-0 z-0  pointer-events-none">
+          <div
+            className="absolute rounded-full"
+            style={{
+              position: "absolute",
+              width: "124.76px",
+              height: "121.43px",
+              top: "87.49px",
+              left: "155.24px",
+              opacity: 0.05,
+              borderWidth: "11px",
+              borderStyle: "solid",
+              borderColor: "#FF7C02",
+              borderRadius: "100px",
+              boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+            }}
+          ></div>
+
+          <div
+            className="absolute rounded-full"
+            style={{
+              position: "absolute",
+              width: "155.73px",
+              height: "113.57px",
+              top: "63px",
+              left: "87px",
+              transform: "rotate(-233.73deg)",
+              opacity: 0.05,
+              borderWidth: "11px",
+              borderStyle: "solid",
+              borderColor: "#FF7C02",
+              borderRadius: "100px",
+              boxShadow: "0px 4px 16px 0px rgb(43, 52, 118)",
+            }}
+          ></div>
+        </div>
         {/* Heading */}
-        <h2 className="text-3xl md:text-[46px] font-medium font-spartan mb-9">
+        <h2 className="text-3xl md:text-[46px] font-medium font-spartan mb-12">
           Our Learning{" "}
           <span className="text-orange-500 relative">
             Philosophy{" "}
             <svg
-              className="absolute left-[27px] bottom-[-27px] w-[calc(100%-10px)] h-[20px] overflow-visible"
+              className="absolute left-[27px] bottom-[-33px] w-[calc(100%-10px)] h-[20px] overflow-visible"
               viewBox="0 0 250 60"
               preserveAspectRatio="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -701,14 +860,14 @@ export default function OurSignature() {
             </svg>{" "}
           </span>
         </h2>
-        <p className="max-w-2xl mx-auto font-poppins text-[14px] mb-12">
+        <p className="max-w-xl mx-auto font-poppins text-[14px] mb-20">
           We don’t just develop skills—we shape the inner life of leaders.
           Leadership begins from within, and real learning goes beyond the
           course.
         </p>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {/* Card 1 */}
           <div className="rounded-xl px-4 py-16 transform hover:scale-[1.02] transition-all duration-300 hover:shadow-lg bg-[#EFEFEF] font-poppins text-center group hover:bg-white">
             <h3 className="font-medium text-[20px] mb-3 text-primary group-hover:text-secondary group-hover:underline">
