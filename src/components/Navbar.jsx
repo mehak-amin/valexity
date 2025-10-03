@@ -26,7 +26,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* Main Navbar nav */}
       <div className="flex justify-between items-center pl-[10px] pr-6 shadow">
         {/* Logo */}
         <div className="flex items-center gap-2 py-2">
