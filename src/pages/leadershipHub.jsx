@@ -182,13 +182,13 @@ const LeadershipHub = () => {
               ></div>
             </div>
             {/* Background Rings (Top Left) */}
-            <div className="absolute  top-96 right-1 z-0  pointer-events-none">
+            <div className="absolute  top-96 -right-8 z-0  pointer-events-none">
               <div
                 className="absolute rounded-full"
                 style={{
                   position: "absolute",
-                  width: "120.76px",
-                  height: "122.43px",
+                  width: "110px",
+                  height: "110px",
                   top: "37.49px",
                   left: "31.24px",
                   opacity: 0.04,
@@ -204,8 +204,8 @@ const LeadershipHub = () => {
                 className="absolute rounded-full"
                 style={{
                   position: "absolute",
-                  width: "160.73px",
-                  height: "116.57px",
+                  width: "140px",
+                  height: "100px",
                   top: "16px",
                   left: "-36px",
                   transform: "rotate(-233.73deg)",

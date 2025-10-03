@@ -7,6 +7,7 @@ import { MdLocationOn, MdMessage, MdPhone } from "react-icons/md";
 import aeroplane from "../assets/aeroplane.gif";
 import gif from "../assets/gif2.gif";
 import circle from "../assets/ellipseorange.svg";
+import CustomSelect from "../components/Select";
 
 export default function LetsTalk() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -334,7 +335,7 @@ export default function LetsTalk() {
               className="w-full border-b text-lg placeholder:text-black border-gray-300 p-2 focus:outline-none focus:border-primary"
             />
 
-            <select className="w-full border-b text-lg border-gray-300 p-2 focus:outline-none focus:border-primary">
+            {/* <select className="w-full border-b text-lg border-gray-300 p-2 focus:outline-none focus:border-primary">
               <option>How can we help you?</option>
               <option>Coaching</option>
               <option>Training</option>
@@ -342,7 +343,20 @@ export default function LetsTalk() {
               <option>Assessments</option>
               <option>Custom Solutions</option>
               <option>General Inquiry</option>
-            </select>
+            </select> */}
+
+            <CustomSelect
+              placeholder="Select Service"
+              options={[
+                "Coaching",
+                "Training",
+                "Mentoring & Supervision",
+                "Assessments",
+                "Custom Solutions",
+                "General Inquiry",
+              ]}
+              onChange={(value) => console.log("Selected:", value)}
+            />
 
             <textarea
               placeholder="Message"
@@ -361,14 +375,14 @@ export default function LetsTalk() {
       </section>
 
       {/*why Contact  */}
-      <section className="mt-6  font-poppins relative">
+      <section className="mt-4  font-poppins relative">
         <div className="container mx-auto px-36 mb-28">
           <div className="relative ">
             {/* Heading */}
-            <h2 className="text-4xl font-spartan font-medium mb-12">
+            <h2 className="text-4xl font-spartan font-medium mb-8">
               Why <span className="text-secondary">Contact Us</span>
             </h2>
-            <div className="absolute top-0 right-14 z-0  pointer-events-none ">
+            <div className="absolute -top-10 right-24 z-0  pointer-events-none ">
               <div
                 className="absolute rounded-full"
                 style={{
