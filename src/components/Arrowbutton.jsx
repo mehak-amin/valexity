@@ -7,13 +7,13 @@ const ArrowButton = ({
   fontWeight = "400",
   className = "",
   arrowColor = "white",
-  hoverBg = "bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)]",
+  hoverBgClass = "group-hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)]",
 }) => {
   return (
     <button
       className={` ${className} group relative px-4 py-3 rounded-lg text-white font-medium flex items-center gap-2 
                   bg-[#0F1C80] transition-all duration-500 
-                  group-hover:${hoverBg} 
+                   ${hoverBgClass} 
                   group-hover:pr-10 `}
     >
       <span
