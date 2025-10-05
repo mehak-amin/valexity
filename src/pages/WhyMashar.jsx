@@ -16,6 +16,7 @@ import eqa from "../assets/eqa.svg";
 import one from "../assets/one.svg";
 import persona from "../assets/persona.svg";
 import team from "../assets/team.png";
+import ArrowButton from "../components/Arrowbutton";
 
 const WhyMashar = () => {
   const createCard = (
@@ -1102,40 +1103,13 @@ const WhyMashar = () => {
             Let’s start your leadership journey together.
           </p>
 
-          <button
-            className="group flex items-center gap-2 border py-2 pl-4 pr-4 tracking-wide text-lg rounded-xl duration-700 transition-all
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-6 mx-auto"
-          >
-            BOOK A DISCOVERY CALL
-            <span className="relative inline-flex items-center">
-              {/* Default small arrow */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0"
-              >
-                <path
-                  d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                  fill="white"
-                />
-              </svg>
-
-              {/* Large arrow (hidden initially, fades in on hover) */}
-              <div className="group-hover:w-3">
-                {" "}
-                <img
-                  src="src/assets/arrowLarge.svg"
-                  alt="arrow"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                />
-              </div>
-            </span>
-          </button>
+          <div className="relative inline-flex  items-center group  tracking-widest  ">
+            <ArrowButton
+              text=" BOOK A DISCOVERY CALL"
+              textSize="16px"
+              className="border-white border "
+            />{" "}
+          </div>
         </div>
       </div>
     </div>

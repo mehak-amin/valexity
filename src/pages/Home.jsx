@@ -510,42 +510,12 @@ const Home = () => {
           </div>
         </div>
 
-        {/* CTA Button */}
-        <button
-          className="bg-primary text-white px-4 py-3 rounded-[12px] group font-medium  tracking-wide font-spartan text-sm  transition-all duration-500 
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-             hover:pr-7"
-        >
-          → LET’S TALK ABOUT YOUR CHALLENGES{" "}
-          <span className="relative inline-flex items-center">
-            {/* Default small arrow */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="11"
-              height="11"
-              viewBox="0 0 14 14"
-              fill="none"
-              className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0 "
-            >
-              <path
-                d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                fill="white"
-              />
-            </svg>
-
-            {/* Large arrow (hidden initially, fades in on hover) */}
-            <div className="group-hover:w-3">
-              {" "}
-              <img
-                src="src/assets/arrowLarge.svg"
-                alt="arrow"
-                className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-              />
-            </div>
-          </span>
-        </button>
+        <div className="relative inline-flex items-center group  tracking-wide  ">
+          <ArrowButton
+            text=" → LET’S TALK ABOUT YOUR CHALLENGES"
+            textSize="16px"
+          />{" "}
+        </div>
       </section>
 
       {/* grow section */}
@@ -624,41 +594,12 @@ const Home = () => {
               deeply and create meaningful change.
             </p>
 
-            <button
-              className="bg-primary text-white px-4 py-3  group font-spartan rounded-lg shadow-md font-medium transition-all duration-500 
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-             hover:pr-7"
-            >
-              EXPLORE OUR SIGNATURE EXPERIENCE{" "}
-              <span className="relative inline-flex items-center">
-                {/* Default small arrow */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="11"
-                  height="11"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0 "
-                >
-                  <path
-                    d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                    fill="white"
-                  />
-                </svg>
-
-                {/* Large arrow (hidden initially, fades in on hover) */}
-                <div className="group-hover:w-3">
-                  {" "}
-                  <img
-                    src="src/assets/arrowLarge.svg"
-                    alt="arrow"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                  />
-                </div>
-              </span>
-            </button>
+            <div className=" group  ">
+              <ArrowButton
+                text=" EXPLORE OUR SIGNATURE EXPERIENCE"
+                textSize="16px"
+              />{" "}
+            </div>
           </div>
           {/* Right Side Circles */}
           <div className="relative flex items-center justify-center  w-full h-full ">
@@ -951,41 +892,9 @@ overflow-hidden "
                 </p>
               </div>
 
-              {/* button (separate group for arrow hover) */}
-              <button
-                className="relative  z-10 group font-spartan text-left px-5 py-3 bg-primary text-white rounded-[12px] tracking-[0.5px] text-sm font-medium transition-all duration-500 
-hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
-              >
-                {item.buttonText} &nbsp;
-                <span className="relative inline-flex items-center">
-                  {/* Default small arrow */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="11"
-                    height="11"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0 "
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-
-                  {/* Large arrow (hidden initially, fades in on hover) */}
-                  <div className="group-hover:w-3">
-                    {" "}
-                    <img
-                      src="src/assets/arrowLarge.svg"
-                      alt="arrow"
-                      className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                    />
-                  </div>
-                </span>
-              </button>
+              <div className=" group  ">
+                <ArrowButton text={item.buttonText} textSize="13px" />{" "}
+              </div>
             </div>
           ))}
         </div>
@@ -1105,41 +1014,12 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
               </p>
             </div>
 
-            <button
-              className="mt-6 bg-primary group  text-white px-6 py-2 rounded-[12px] shadow inline-flex items-center gap-2 text-[16px] font-normal tracking-[1px] transition-all duration-500 
-                 hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-                 hover:pr-7"
-            >
-              EXPLORE OUR SIGNATURE EXPERIENCE{" "}
-              <span className="relative inline-flex items-center">
-                {/* Default small arrow */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0"
-                >
-                  <path
-                    d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                    fill="white"
-                  />
-                </svg>
-
-                {/* Large arrow (hidden initially, fades in on hover) */}
-                <div className="group-hover:w-3">
-                  {" "}
-                  <img
-                    src="src/assets/arrowLarge.svg"
-                    alt="arrow"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                  />
-                </div>
-              </span>
-            </button>
+            <div className=" group  tracking-widest ">
+              <ArrowButton
+                text=" EXPLORE OUR SIGNATURE EXPERIENCE"
+                textSize="16px"
+              />{" "}
+            </div>
           </div>
         </div>
       </section>
@@ -1235,41 +1115,12 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
               ))}
             </ul>
 
-            <button
-              className="bg-primary group text-white font-normal px-4 py-3 rounded-lg flex items-center gap-2  ml-[69px] transition-all duration-500 
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-             hover:pr-7"
-            >
-              LISTEN TO OUR STORY [SEND TO ABOUT]
-              <span className="relative inline-flex items-center">
-                {/* Default small arrow */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0"
-                >
-                  <path
-                    d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                    fill="white"
-                  />
-                </svg>
-
-                {/* Large arrow (hidden initially, fades in on hover) */}
-                <div className="group-hover:w-3">
-                  {" "}
-                  <img
-                    src="src/assets/arrowLarge.svg"
-                    alt="arrow"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                  />
-                </div>
-              </span>
-            </button>
+            <div className=" ml-[69px] group  tracking-wide ">
+              <ArrowButton
+                text="  LISTEN TO OUR STORY [SEND TO ABOUT]"
+                textSize="16px"
+              />{" "}
+            </div>
           </div>
 
           {/* Right Image */}
@@ -1461,41 +1312,13 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
 
         {/* Button */}
         <div className="mt-4">
-          <button
-            className="inline-flex group items-center gap-2 bg-primary text-white tracking-[0.6px] px-16 py-3 rounded-[12px] text-sm font-medium transition-all duration-500 
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-             hover:pr-20 "
-          >
-            CONTACT US
-            <span className="relative inline-flex items-center">
-              {/* Default small arrow */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 14 14"
-                fill="none"
-                className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0"
-              >
-                <path
-                  d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                  fill="white"
-                />
-              </svg>
-
-              {/* Large arrow (hidden initially, fades in on hover) */}
-              <div className="group-hover:w-3">
-                {" "}
-                <img
-                  src="src/assets/arrowLarge.svg"
-                  alt="arrow"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                />
-              </div>
-            </span>
-          </button>
+          <div className="relative inline-flex  items-center group  tracking-widest  ">
+            <ArrowButton
+              text=" CONTACT US"
+              textSize="16px"
+              className="!px-16 group-hover:!pr-20 "
+            />{" "}
+          </div>
         </div>
       </section>
 
@@ -1550,42 +1373,13 @@ hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max"
           </p>
 
           {/* Button */}
-          <div>
-            <button
-              className="inline-flex group items-center gap-2 px-5 py-3 border border-white rounded-[12px] text-sm md:text-base font-medium font-spartan  tracking-[0.7px] transition-all duration-500 
-             hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] 
-             hover:pr-7"
-            >
-              BOOK A DISCOVERY CALL{" "}
-              <span className="relative inline-flex items-center">
-                {/* Default small arrow */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  className="relative z-10 transition-opacity duration-500 ease-out group-hover:opacity-0"
-                >
-                  <path
-                    d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                    fill="white"
-                  />
-                </svg>
 
-                {/* Large arrow (hidden initially, fades in on hover) */}
-                <div className="group-hover:w-3">
-                  {" "}
-                  <img
-                    src="src/assets/arrowLarge.svg"
-                    alt="arrow"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-40 opacity-0  
-               transition-all duration-500 ease-out
-               group-hover:opacity-100 group-hover:translate-x-0"
-                  />
-                </div>
-              </span>
-            </button>
+          <div className="relative inline-flex  items-center group  tracking-widest  ">
+            <ArrowButton
+              text=" BOOK A DISCOVERY CALL"
+              textSize="16px"
+              className="border-white border "
+            />{" "}
           </div>
         </div>
       </section>

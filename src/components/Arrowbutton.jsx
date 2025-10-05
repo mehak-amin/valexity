@@ -1,12 +1,20 @@
 // ArrowButton.jsx
 import React from "react";
 
-const ArrowButton = ({ text, textSize = "15px", fontWeight = "400" }) => {
+const ArrowButton = ({
+  text,
+  textSize = "15px",
+  fontWeight = "400",
+  className = "",
+  arrowColor = "white",
+  hoverBg = "bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)]",
+}) => {
   return (
     <button
-      className="group relative px-4 py-3 rounded-lg text-white font-medium flex items-center gap-2 
-                 bg-[#0F1C80] transition-all duration-500 
-                 group-hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] group-hover:pr-10"
+      className={` ${className} group relative px-4 py-3 rounded-lg text-white font-medium flex items-center gap-2 
+                  bg-[#0F1C80] transition-all duration-500 
+                  group-hover:${hoverBg} 
+                  group-hover:pr-10 `}
     >
       <span
         className="font-normal font-spartan"
@@ -28,7 +36,7 @@ const ArrowButton = ({ text, textSize = "15px", fontWeight = "400" }) => {
             x="0"
             y="6"
             height="2"
-            fill="white"
+            fill={arrowColor}
             className="w-[13px] group-hover:w-[25px] transition-all duration-300 ease-out"
           />
 
@@ -37,7 +45,7 @@ const ArrowButton = ({ text, textSize = "15px", fontWeight = "400" }) => {
             <g transform="translate(13,0)">
               <path
                 d="M0 7 L -6 1 M0 7 L -6 13"
-                stroke="white"
+                stroke={arrowColor}
                 strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
