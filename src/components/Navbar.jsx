@@ -1,7 +1,7 @@
 import { FaPhoneAlt, FaEnvelope, FaSearch } from "react-icons/fa";
 import logoMashar from "../assets/logoMashar.svg";
 import { NavLink } from "react-router-dom";
-
+import ArrowButton from "./Arrowbutton";
 const Navbar = () => {
   return (
     <div className="w-full">
@@ -20,9 +20,17 @@ const Navbar = () => {
             {" "}
             Login/Register{" "}
           </button>
-          <button className="bg-white text-secondary font-semibold flex items-center gap-2 px-[12px] border border-primary py-1 text-[14px] ">
-            Login as Alumni →
-          </button>
+
+          <div className=" group  tracking-wide ">
+            <ArrowButton
+              text="Login as Alumni "
+              textSize="16px"
+              fontWeight="600"
+              arrowColor="orange"
+              hoverBg="bg-white"
+              className="!bg-white !text-secondary  flex items-center gap-2 !px-[12px] border border-primary !py-1 !rounded-none   group-hover:!pr-7 "
+            />{" "}
+          </div>
         </div>
       </div>
 

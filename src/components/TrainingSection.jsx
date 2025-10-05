@@ -5,6 +5,7 @@ import ellipse from "../assets/Ellipse 22.png";
 import ellipse2 from "../assets/Ellipse 21.png";
 import tick from "../assets/tick.svg";
 import { button } from "framer-motion/client";
+import ArrowButton from "./Arrowbutton";
 
 // TrainingSection.jsx
 const TrainingSection = ({ activeTab }) => {
@@ -307,26 +308,10 @@ const TrainingSection = ({ activeTab }) => {
                 you're developing leadership skills or strengthening emotional
                 agility, each experience prepares you for tomorrow  demands.
               </p>
-              <button
-                className=" bg-primary text-white group flex items-center  gap-2 border py-2 px-4 tracking-wide  rounded-xl duration-700 transition-all
-                 hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 "
-              >
-                BOOK A DISCOVERY CALL{" "}
-                <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-                </span>
-              </button>{" "}
+
+              <div className=" group  tracking-widest    ">
+                <ArrowButton text="BOOK A DISCOVERY CALL" textSize="16px" />{" "}
+              </div>
             </div>
           </section>
         );
@@ -410,26 +395,9 @@ const TrainingSection = ({ activeTab }) => {
                 grow—with coaching programs  that understand your context, your
                 challenges, and your potential.
               </p>
-              <button
-                className=" bg-primary text-white group flex items-center  gap-2 border py-2 px-4 tracking-wide  rounded-xl duration-700 transition-all
-                 hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 "
-              >
-                BOOK A DISCOVERY CALL{" "}
-                <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-                </span>
-              </button>{" "}
+              <div className=" group  tracking-widest    ">
+                <ArrowButton text="BOOK A DISCOVERY CALL" textSize="16px" />{" "}
+              </div>
             </div>
             <div className="flex justify-center relative">
               {/* Container matching image size */}
@@ -552,7 +520,7 @@ const TrainingSection = ({ activeTab }) => {
               <h2 className="text-5xl  font-medium tracking-wide ">
                 Mentoring & <span className="text-[#FF7C02]">Supervision</span>{" "}
               </h2>
-              <div className="mb-10 w-80">
+              <div className="mb-6 w-80">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="100%"
@@ -587,26 +555,9 @@ const TrainingSection = ({ activeTab }) => {
                 <br></br> Shape the future yours and theris with mentoring that
                 matters
               </p>
-              <button
-                className=" bg-primary text-white group flex items-center  gap-2 border py-2 px-4 tracking-wide  rounded-xl duration-700 transition-all
-                 hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 "
-              >
-                BOOK A DISCOVERY CALL{" "}
-                <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-                </span>
-              </button>{" "}
+              <div className=" group  tracking-widest    ">
+                <ArrowButton text="BOOK A DISCOVERY CALL" textSize="16px" />{" "}
+              </div>
             </div>
             <div className="flex justify-center relative">
               {/* Container matching image size */}
@@ -772,26 +723,9 @@ const TrainingSection = ({ activeTab }) => {
                 that shape culture and performance.<br></br> Reveal what drives
                 your people. Rethink how your team's work.
               </p>
-              <button
-                className=" bg-primary text-white group flex items-center  gap-2 border py-2 px-4 tracking-wide  rounded-xl duration-700 transition-all
-                 hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 "
-              >
-                BOOK A DISCOVERY CALL{" "}
-                <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-                </span>
-              </button>{" "}
+              <div className=" group  tracking-widest    ">
+                <ArrowButton text="BOOK A DISCOVERY CALL" textSize="16px" />{" "}
+              </div>
             </div>
             <div className="flex justify-center relative z-10">
               {/* Container matching image size */}
@@ -924,23 +858,9 @@ const TrainingSection = ({ activeTab }) => {
 
             {/* Show button only if program.button exists */}
             {program.button && (
-              <button className="group text-white bg-primary flex items-center gap-2 border py-2 px-4 tracking-wide rounded-xl duration-700 transition-all hover:bg-[linear-gradient(90deg,#0F1C80_70%,#FF7C02_100%)] hover:pr-7 w-max">
-                {program.button}{" "}
-                <span className="flex items-center transition-all duration-700 group-hover:translate-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                  >
-                    <path
-                      d="M10.9445 6.08298L6.53972 1.55897C6.35994 1.37432 6.27364 1.15889 6.28083 0.912684C6.28802 0.666479 6.38181 0.451052 6.5622 0.266397C6.74198 0.0971327 6.95173 0.00849819 7.19145 0.000496864C7.43116 -0.00750446 7.64091 0.0811291 7.8207 0.266397L13.7536 6.35996C13.8435 6.45229 13.9074 6.55231 13.9451 6.66002C13.9829 6.76774 14.0011 6.88315 13.9999 7.00625C13.9987 7.12935 13.9799 7.24476 13.9433 7.35247C13.9068 7.46019 13.8432 7.56021 13.7527 7.65254L7.8198 13.7461C7.65499 13.9154 7.44884 14 7.20133 14C6.95383 14 6.74048 13.9154 6.5613 13.7461C6.38151 13.5614 6.29162 13.342 6.29162 13.0878C6.29162 12.8336 6.38151 12.6145 6.5613 12.4304L10.9445 7.92952L0.898933 7.92952C0.644237 7.92952 0.430592 7.84088 0.257997 7.66362C0.0854025 7.48635 -0.000596046 7.26723 2.86102e-06 7.00625C0.000602722 6.74527 0.0868998 6.52584 0.258895 6.34796C0.430891 6.17008 0.644237 6.08175 0.898933 6.08298L10.9445 6.08298Z"
-                      fill="white"
-                    />
-                  </svg>
-                </span>
-              </button>
+              <div className=" group  tracking-widest    ">
+                <ArrowButton text={program.button} textSize="14px" />{" "}
+              </div>
             )}
           </div>
         ))}
