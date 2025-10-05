@@ -27,7 +27,7 @@ const Navbar = () => {
               textSize="16px"
               fontWeight="600"
               arrowColor="orange"
-              hoverBg="bg-white"
+              hoverBgClass="group-hover:bg-white"
               className="!bg-white !text-secondary  flex items-center gap-2 !px-[12px] border border-primary !py-1 !rounded-none   group-hover:!pr-7 "
             />{" "}
           </div>
