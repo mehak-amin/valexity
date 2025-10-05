@@ -829,7 +829,7 @@ const TrainingSection = ({ activeTab }) => {
         {programs.map((program, index) => (
           <div
             key={index}
-            className="group h-full bg-white flex flex-col  justify-between rounded-xl px-9 py-16 text-left 
+            className=" h-full bg-white flex flex-col  justify-between rounded-xl px-9 py-16 text-left 
              shadow-[0px_4px_11px_0px_#00000040] 
              hover:border-l-4 border-[#0F1C80] 
              hover:rounded-none 
@@ -859,7 +859,12 @@ const TrainingSection = ({ activeTab }) => {
             {/* Show button only if program.button exists */}
             {program.button && (
               <div className=" group  tracking-widest    ">
-                <ArrowButton text={program.button} textSize="14px" />{" "}
+                <ArrowButton
+                  text={program.button}
+                  textSize="13px"
+                  fontWeight="500"
+                  className=" group-hover:!pr-5 "
+                />{" "}
               </div>
             )}
           </div>
