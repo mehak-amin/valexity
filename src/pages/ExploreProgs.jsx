@@ -1,6 +1,6 @@
 import { useState } from "react";
 import teamMashar from "../assets/teamMashar.png";
-import WhyMashar from "../assets/WhyMashar.png";
+import WhyMashar from "../assets/whyMashar.png";
 import whyMasharCircle from "../assets/whyMasharCircle.svg";
 import TestimonialsSlider from "../components/TestimonialsSlider";
 import LeadersSection from "../components/logos";
