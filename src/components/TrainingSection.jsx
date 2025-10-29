@@ -1,8 +1,8 @@
-import teamMashar from "../assets/teamMashar.png";
-import assessmentImg from "../assets/group 1000001862.png";
-import oursignature from "../assets/oursignature.png";
-import ellipse from "../assets/Ellipse 22.png";
-import ellipse2 from "../assets/Ellipse 21.png";
+import teamMashar from "../assets/team-mashar.png";
+import assessmentImg from "../assets/group-1000001862.png";
+import oursignature from "../assets/our-signature.png";
+import ellipse from "../assets/ellipse-22.png";
+import ellipse2 from "../assets/ellipse-21.png";
 import tick from "../assets/tick.svg";
 import { button } from "framer-motion/client";
 import ArrowButton from "./Arrowbutton";
@@ -641,7 +641,7 @@ const TrainingSection = ({ activeTab }) => {
           <section className="bg-white pt-10 pb-20 font-spartan px-16 flex flex-col lg:flex-row items-center justify-between">
             <div className="lg:w-[450px] text-left tracking-wide relative">
               <img
-                src="src\assets\netwotkgif.gif"
+                src="src/assets/netwotkgif.gif"
                 className="w-[120px] absolute left-[20%] md:left-[50px] -top-24 opacity-80 "
                 alt="lock"
               />

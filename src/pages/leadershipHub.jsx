@@ -1,4 +1,4 @@
-import WhyMashar from "../assets/whyMashar.png";
+import WhyMashar from "../assets/why-mashar.png";
 import article from "../assets/stash_article-solid.svg";
 import video from "../assets/video.svg";
 import books from "../assets/books.png";

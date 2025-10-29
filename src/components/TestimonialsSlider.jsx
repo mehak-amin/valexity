@@ -45,7 +45,7 @@ const TestimonialCarousel = () => {
               {/* Quotation Icon */}
               <div className=" mb-12">
                 {" "}
-                <img src="src\assets\inverted-coma.svg" className="w-12" />{" "}
+                <img src="src/assets/inverted-coma.svg" className="w-12" />{" "}
               </div>
 
               {/* Testimonial Text */}

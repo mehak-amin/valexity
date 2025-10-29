@@ -245,21 +245,21 @@ const Home = () => {
         <div className="md:w-1/2 flex justify-center items-center mb-10 md:mb-0 gap-4">
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src\assets\Frame 1000002847.svg"
+              src="src/assets/frame-1000002847.svg"
               alt="Person 1"
               className="w-[150px] h-[150px] object-cover rounded-full"
             />
           </div>
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src\assets\Frame 1000002844.svg"
+              src="src/assets/frame-1000002844.svg"
               alt="Person 2"
               className="w-[350px] h-[350px] object-cover rounded-full"
             />
           </div>
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src\assets\Frame 1000002845.svg"
+              src="src/assets/frame-1000002845.svg"
               alt="Person 3"
               className="w-[150px] h-[150px] object-cover rounded-full"
             />
@@ -271,7 +271,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative  flex justify-start">
           <img
-            src="src\assets\Group 1000001845.svg"
+            src="src/assets/group-1000001845.svg"
             alt="Team Collaboration"
             className="rounded-xl w-[300px] md:w-[530px] "
           />
@@ -523,7 +523,7 @@ const Home = () => {
         <div className="absolute -top-9 left-0">
           {/* First Circle */}
           <img
-            src="src\assets\Group 1000001851 (1).svg"
+            src="src/assets/group-1000001851-(1).svg"
             alt="Circle 1"
             className="opacity-full w-[150px] "
           />
@@ -678,7 +678,7 @@ const Home = () => {
       </section>
       <section className="py-6 ">
         <img
-          src="src\assets\Frame 1000002645.svg"
+          src="src/assets/frame-1000002645.svg"
           alt="frame image "
           className="w-full h-auto"
         />
@@ -1126,7 +1126,7 @@ overflow-hidden "
           {/* Right Image */}
           <div className=" justify-end flex">
             <img
-              src="src/assets/Frame 1000002297 (1).svg"
+              src="src/assets/frame-1000002297-(1).svg"
               alt="Workshop"
               className="rounded-[30px]  max-w-md md:max-w-sm "
             />

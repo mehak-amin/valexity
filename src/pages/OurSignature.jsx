@@ -1,10 +1,10 @@
-import whyMashar from "../assets/oursigHero.png";
-import teamMashar from "../assets/teamMashar.png";
+import whyMashar from "../assets/oursig-hero.png";
+import teamMashar from "../assets/team-mashar.png";
 import signitureGif from "../assets/aeb7d238c48df99c249a74c95e829285332bc6d1.gif";
 import squareAnimation from "../assets/squareAnimation.gif";
 import StepsNew from "../components/steps";
-import oursigimage from "../assets/whyMashar.png";
-import whyMasharCircle from "../assets/whyMasharCircle.svg";
+import oursigimage from "../assets/why-mashar.png";
+import whyMasharCircle from "../assets/why-mashar-circle.svg";
 import ArrowButton from "../components/Arrowbutton";
 
 export default function OurSignature() {
@@ -149,7 +149,7 @@ export default function OurSignature() {
         {/* LEFT: Images */}
         <div className="relative  flex justify-start z-20">
           <img
-            src="src\assets\Frame 1000002297 (3).svg"
+            src="src/assets/frame-1000002297-(3).svg"
             alt="Team Collaboration"
             className="rounded-xl w-[300px] md:w-[480px] "
           />
@@ -514,7 +514,7 @@ export default function OurSignature() {
             <div className="absolute top-10 right-12 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float">
                 <img
-                  src="src/assets/trophyBlue.svg"
+                  src="src/assets/trophy-blue.svg"
                   alt="icon"
                   className="w-8 h-8"
                 />
@@ -534,7 +534,7 @@ export default function OurSignature() {
             <div className="absolute top-28 left-10 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float">
                 <img
-                  src="src/assets/trophyBlue.svg"
+                  src="src/assets/trophy-blue.svg"
                   alt="icon"
                   className="w-8 h-8"
                 />
@@ -564,7 +564,7 @@ export default function OurSignature() {
             <div className="absolute bottom-36 left-60 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float-fast">
                 <img
-                  src="src/assets/trophyBlue.svg"
+                  src="src/assets/trophy-blue.svg"
                   alt="icon"
                   className="w-8 h-8"
                 />
@@ -590,7 +590,7 @@ export default function OurSignature() {
         <div className="relative flex justify-center items-center mb-16">
           {/* Lock on the left */}
           <img
-            src="src\assets\netwotkgif.gif"
+            src="src/assets/netwotkgif.gif"
             className="w-[120px] absolute left-[20%] md:left-[-170px] mt-20 opacity-80 "
             alt="lock"
           />
@@ -944,7 +944,7 @@ export default function OurSignature() {
 
           {/* Overlay GIF (Top Right) */}
           <img
-            src="src/assets/squareGif.gif"
+            src="src/assets/square-gif.gif"
             alt="Overlay Gif"
             className="absolute top-0 right-0 w-28 h-28 rotate-45"
           />
