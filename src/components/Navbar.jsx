@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   FaPhoneAlt,
@@ -21,7 +20,6 @@ const Navbar = () => {
       <div className="bg-primary text-white flex justify-between items-center px-[84px] font-poppins font-normal text-base md:flex-row flex-col">
         <div className="flex items-center gap-6 py-1 text-[14px] ">
           <span className="flex items-center gap-2 font-light ">
-
             <FaEnvelope className="text-orange-500" /> Email: abc@gmail.com
           </span>
           <span className="flex items-center gap-2 font-light">
@@ -47,9 +45,9 @@ const Navbar = () => {
         </div>
       </div>
       {/* Main Navbar */}
-      <div className="flex justify-between items-center pl-[10px] pr-6  relative">
+      <div className="flex justify-between items-center pl-[10px] pr-6  relative py-1">
         {/* Logo */}
-        <img src={logoMashar} alt="Mashar Logo" className="h-14 w-auto" />
+        <img src={logoMashar} alt="Mashar Logo" className="h-[85px] w-auto" />
 
         {/* Hamburger Icon for Mobile */}
         <button
