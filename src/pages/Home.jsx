@@ -238,6 +238,7 @@ const Home = () => {
   return (
     <>
       {showPopup && <NewsletterPopup onClose={handleClosePopup} />}
+      {/* hero section */}
 
       <section className="flex flex-col lg:flex-row items-center justify-between px-6 md:px-12 lg:px-20 py-12 lg:py-20 bg-white">
         {/* LEFT CONTENT */}
@@ -431,53 +432,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* hero section */}
-      <section className="bg-white py-12 px-6 md:px-20 flex flex-col-reverse md:flex-row items-center justify-between gap-6 ">
-        {/* Left Content */}
-        <div className="md:w-1/2 text-center md:text-left font-poppins">
-          <h1 className="text-[48px] font-medium font-spartan leading-tight mb-4">
-            Lead With <span className="text-primary">Purpose.</span>{" "}
-            <span className="text-primary">Be</span>{" "}
-            <span className="text-secondary">Future-Ready</span>
-          </h1>
-          <p className=" mb-2">
-            Globally recognised. Culturally relevant. Human-centred.
-          </p>
-          <p className=" mb-6">
-            Because growth isn’t just about success — it’s about resilience,
-            well-being, and creating lasting change.
-          </p>
-
-          <div className="group  ">
-            <ArrowButton text="LET’S GROW TOGETHER" textSize="16px" />{" "}
-          </div>
-        </div>
-
-        {/* Right Content */}
-        <div className="md:w-1/2 flex justify-center items-center mb-10 md:mb-0 gap-4">
-          <div className="flex flex-col items-center justify-center gap-6">
-            <img
-              src="src\assets\Frame 1000002847.svg"
-              alt="Person 1"
-              className="w-[150px] h-[150px] object-cover rounded-full"
-            />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-6">
-            <img
-              src="src\assets\Frame 1000002844.svg"
-              alt="Person 2"
-              className="w-[350px] h-[350px] object-cover rounded-full"
-            />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-6">
-            <img
-              src="src\assets\Frame 1000002845.svg"
-              alt="Person 3"
-              className="w-[150px] h-[150px] object-cover rounded-full"
-            />
-          </div>
-        </div>
-      </section>
       {/* evolve section */}
       <section className="px-6 md:px-10 lg:px-16 py-16 bg-white flex flex-col md:flex-row items-center justify-center gap-12 max-w-7xl mx-auto">
         {/* LEFT: Images */}
