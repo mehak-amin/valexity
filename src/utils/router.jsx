@@ -5,7 +5,7 @@ import WhyMashar from "../pages/WhyMashar";
 import ExplorePrograms from "../pages/ExploreProgs";
 import OurSignature from "../pages/OurSignature";
 import LetsTalk from "../pages/LetsTalk";
-import LeadershipHub from "../pages/LeadershipHub";
+import LeadershipHub from "../pages/leadershipHub";
 import NewsletterPopup from "../pages/NewsletterPopup";
 import CollapseExpandCard from "../pages/test";
 
