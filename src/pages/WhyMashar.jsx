@@ -78,20 +78,25 @@ const WhyMashar = () => {
   return (
     <div className="font-spartan">
       {/* Header Section */}
-      <header className="relative h-[400px] flex flex-col justify-center items-center text-white text-center p-8">
+      <header className="relative h-[400px] md:h-[400px] sm:h-[300px] flex flex-col justify-center items-center text-white text-center px-4 sm:px-6 md:px-8">
+        {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${whyMashar})` }}
         >
           <div className="absolute inset-0 bg-black opacity-70"></div>
         </div>
+
+        {/* Content */}
         <div className="relative z-10 tracking-wider">
-          <h1 className=" md:text-5xl  mb-4 ">
-            Rooted in Values. Built for <br></br>Transformation.
+          <h1 className="text-2xl sm:text-3xl md:text-5xl mb-4 leading-snug md:leading-tight ">
+            Rooted in Values. Built for <br className="hidden sm:block" />{" "}
+            Transformation.
           </h1>
-          <div className="flex justify-center items-center space-x-2 text-lg mt-10">
+
+          <div className="flex flex-wrap justify-center items-center text-sm sm:text-base md:text-lg mt-6 md:mt-10">
             <span>Home</span>
-            <span className="mx-4 text-2xl ">&gt;</span>
+            <span className="mx-2 sm:mx-4 text-xl sm:text-2xl">&gt;</span>
             <span>Why Mashar</span>
           </div>
         </div>
@@ -100,12 +105,12 @@ const WhyMashar = () => {
       {/* Roots Run Deep Section */}
       <section className="bg-white pt-24 pb-20 font-spartan px-4 md:px-20 lg:px-36 flex flex-col lg:flex-row items-center justify-between space-y-10 lg:space-y-0 lg:space-x-12">
         <div className="lg:w-[400px] text-left tracking-wide">
-          <h2 className="text-[45px] font-medium ">
+          <h2 className="text-3xl sm:text-4xl md:text-[45px] font-medium leading-snug md:leading-tight">
             Our <span className="text-[#0F1C80]">Roots</span>{" "}
             <span className="text-[#FF7C02]">Run</span>{" "}
             <span className="text-[#0F1C80]">Deep</span>
           </h2>
-          <div className="mb-6 w-80 mt-[-14px] ">
+          <div className="mb-6 w-80 mt-[-10px] ">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="100%"
@@ -154,12 +159,12 @@ const WhyMashar = () => {
             transformative.
           </p>
         </div>
-        <div className="flex justify-center relative">
+        <div className="flex justify-center relative ">
           {/* Container matching image size */}
           <div className="relative rounded-[32px] ">
             {/* Radial Gradient Background */}
             <div
-              className="absolute z-0"
+              className="absolute z-0 sm:block hidden"
               style={{
                 borderRadius: "32px",
                 border: "1px solid #000",
@@ -186,9 +191,9 @@ const WhyMashar = () => {
       </section>
 
       {/* Vision & Mission Section */}
-      <section className="font-spartan pb-9 md:px-20 lg:px-24 flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-4">
+      <section className="font-spartan pb-9 md:px-20 lg:px-24 px-5 flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-4">
         {/* Vision Card */}
-        <div className="relative group w-full md:w-1/2 h-[400px] rounded-l-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
+        <div className="relative  group w-full md:w-1/2 h-[400px] rounded-l-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
           {/* Gradient background */}
           <div className="absolute inset-0 bg-[linear-gradient(57deg,rgba(235,143,3,0.20)_53.77%,rgba(43,52,118,0.16)_89.92%)] group-hover:opacity-0 transition-opacity duration-200 rounded-l-[40px]"></div>
           <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-l-[40px]"></div>
@@ -642,14 +647,44 @@ const WhyMashar = () => {
               </p>
 
               {/* Logos */}
-              <div className="flex  items-center justify-center lg:justify-start space-x-4 mt-4 -ml-8">
-                <img src={skull1} alt="Accreditation 1" className="h-[65px]" />
-                <img src={persona} alt="Accreditation 2" className="h-[65px]" />
-                <img src={eqa} alt="Accreditation 3" className="h-[65px]" />
-                <img src={skull2} alt="Accreditation 4" className="h-[65px]" />
-                <img src={one} alt="Accreditation 5" className="h-[65px]" />
-                <img src={eqa} alt="Accreditation 4" className="h-[65px]" />
-                <img src={skull2} alt="Accreditation 5" className="h-[65px]" />
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-4 -ml-2 sm:-ml-4">
+                <img
+                  src={skull1}
+                  alt="Accreditation 1"
+                  className="h-[55px] sm:h-[60px] md:h-[65px]"
+                />
+                <img
+                  src={persona}
+                  alt="Accreditation 2"
+                  className="h-[55px] sm:h-[60px] md:h-[65px]"
+                />
+                <img
+                  src={eqa}
+                  alt="Accreditation 3"
+                  className="h-[55px] sm:h-[60px] md:h-[65px]"
+                />
+                <img
+                  src={skull2}
+                  alt="Accreditation 4"
+                  className="h-[55px] sm:h-[60px] md:h-[65px]"
+                />
+                <img
+                  src={one}
+                  alt="Accreditation 5"
+                  className="h-[55px] sm:h-[60px] md:h-[65px]"
+                />
+
+                {/* This last image shows only on lg (desktop/laptop) */}
+                {/* <img
+                  src={skull2}
+                  alt="Accreditation 7"
+                  className="h-[55px] sm:h-[60px] md:h-[65px] hidden lg:block"
+                /> */}
+                <img
+                  src={eqa}
+                  alt="Accreditation 6"
+                  className="h-[55px] sm:h-[60px] md:h-[65px] hidden lg:block"
+                />
               </div>
             </div>
           </div>
@@ -938,7 +973,7 @@ const WhyMashar = () => {
             )}
           </div>
 
-          <h2 className="relative text-5xl font-spartan font-medium text-center mb-8 mt-20">
+          <h2 className="relative text-3xl lg:text-5xl font-spartan font-medium text-center mb-8 mt-20">
             <span className="relative inline-block tracking-wide">
               Global Tools for{" "}
               <span className="text-[#2B3476]">Human-Centered</span>
