@@ -4,6 +4,8 @@ import { MdEmail, MdLocationOn } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
 import logoFooter from "../assets/logoFooter.svg";
 
+import ArrowButton from "./Arrowbutton";
+
 const Footer = () => {
   return (
     <footer className="bg-primary text-white pt-10 pb-6 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-36 border-t border-white/30">
@@ -39,69 +41,98 @@ const Footer = () => {
         </div>
 
         {/* Quick Links */}
-        <div>
-          <h3 className="text-base font-semibold mb-4">Quick Links</h3>
-          <ul className="space-y-2 text-sm">
-            {[
-              "Training",
-              "Coaching",
-              "Our Signature",
-              "Assessments",
-              "Knowledge Hub",
-              "Mentor & Supervision",
-            ].map((item) => (
-              <li
-                key={item}
-                className="hover:underline cursor-pointer transition-all duration-200"
-              >
-                {item}
-              </li>
-            ))}
+        <div className="mt-5">
+          <h3 className="text-sm  mb-4">Quick Links</h3>
+          <ul className="space-y-2 text-xs">
+            <li className="hover:text-secondary cursor-pointer">Training</li>
+            <li className="hover:text-secondary cursor-pointer">Coaching</li>
+            <li className="hover:text-secondary cursor-pointer">
+              Our Signature
+            </li>
+            <li className="hover:text-secondary cursor-pointer">Assessments</li>
+            <li className="hover:text-secondary cursor-pointer">
+              Knowledge Hub
+            </li>
+            <li className="hover:text-secondary cursor-pointer">
+              Mentor & Supervision
+            </li>
           </ul>
         </div>
 
         {/* Newsletter */}
-        <div>
-          <h3 className="text-base font-semibold mb-4">Newsletter</h3>
-          <ul className="space-y-2 text-sm mb-4">
-            {["About Us", "Contact Us", "FAQ’s"].map((item) => (
-              <li
-                key={item}
-                className="hover:underline cursor-pointer transition-all duration-200"
-              >
-                {item}
-              </li>
-            ))}
+        <div className="mt-5">
+          <h3 className="text-sm mb-4">Newsletter</h3>
+          <ul className="space-y-2 text-xs">
+            <li className="hover:text-secondary cursor-pointer">About Us</li>
+            <li className="hover:text-secondary cursor-pointer">Contact Us</li>
+            <li className="hover:text-secondary cursor-pointer">FAQ’s</li>
           </ul>
 
           {/* Subscribe */}
-          <div className="mt-2 max-w-xs">
-            <label className="block mb-2 text-sm font-medium">Subscribe</label>
-            <div className="flex bg-white rounded-xl overflow-hidden">
+          <div className="mt-4 xl:w-[270px]">
+            <label className="block mb-2 text-sm font-medium">
+              Subscribe Us
+            </label>
+            <div className="flex bg-white rounded-[12px] overflow-hidden group">
               <input
                 type="email"
                 placeholder="Your Email"
-                className="w-full px-3 py-2 text-black focus:outline-none text-sm"
+                className="w-full px-3 py-1 text-black focus:outline-none placeholder:text-[12px] placeholder:translate-y-[-3px]"
               />
-              <button className="bg-primary border-l border-white text-xs px-4 py-2 text-white hover:bg-secondary transition-all duration-300">
-                Subscribe →
-              </button>
+
+              <div className="tracking-widest">
+                <ArrowButton
+                  text="Subscribe"
+                  textSize="12px"
+                  fontWeight="300"
+                  className="border border-white !py-2 rounded-[12px] group-hover:!pr-10"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Company Details */}
-        <div>
-          <h3 className="text-base font-semibold mb-4">Company Details</h3>
-          <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2">
-              <FaPhoneAlt /> +965 - 123-765-09
+        <div className="mt-5">
+          <h3 className="text-sm mb-4">Company Details</h3>
+          <ul className="space-y-2 text-xs">
+            <li className="flex items-center gap-2 ">
+              <span
+                className="p-[3px] rounded-full inline-flex items-center justify-center text-white"
+                style={{
+                  background:
+                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
+                }}
+              >
+                <FaPhoneAlt size={9} />
+              </span>
+              +965 - 123-765-09
             </li>
-            <li className="flex items-center gap-2">
-              <MdEmail /> info@mashar.org
+
+            <li className="flex items-center gap-2 ">
+              <span
+                className="p-[3px] rounded-full inline-flex items-center justify-center text-white"
+                style={{
+                  background:
+                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
+                }}
+              >
+                <MdEmail size={9} />
+              </span>
+              info@mashar.org
             </li>
-            <li className="flex items-center gap-2">
-              <MdLocationOn /> Kuwait City, Kuwait
+
+            <li className="flex items-center gap-2 ">
+              <span
+                className="p-[2px] rounded-full inline-flex items-center justify-center text-white"
+                style={{
+                  background:
+                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
+                }}
+              >
+                <MdLocationOn size={9} />
+              </span>
+              Kuwait City, Kuwait
             </li>
           </ul>
         </div>

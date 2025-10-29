@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import logoMashar from "../assets/logoMashar.svg";
 import { NavLink } from "react-router-dom";
-
+import ArrowButton from "./Arrowbutton";
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -31,14 +31,22 @@ const Navbar = () => {
           <button className="font-medium py-1 text-[14px] hover:underline">
             Login/Register
           </button>
-          <button className="bg-white text-secondary font-semibold flex items-center gap-2 px-[12px] border border-primary py-1 text-[14px] rounded-md hover:bg-secondary hover:text-white transition">
-            Login as Alumni →
-          </button>
+
+          <div className=" group  tracking-wide ">
+            <ArrowButton
+              text="Login as Alumni "
+              textSize="16px"
+              fontWeight="600"
+              arrowColor="orange"
+              hoverBgClass="group-hover:bg-white"
+              className="!bg-white !text-secondary  flex items-center gap-2 !px-[12px] border border-primary !py-1 !rounded-none   group-hover:!pr-7 "
+            />{" "}
+          </div>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <div className="shadow-md flex justify-between items-center px-4 md:px-20 py-3 relative">
+      {/* Main Navbar nav */}
+      <div className="flex justify-between items-center pl-[10px] pr-6 shadow">
         {/* Logo */}
         <img src={logoMashar} alt="Mashar Logo" className="h-14 w-auto" />
 
