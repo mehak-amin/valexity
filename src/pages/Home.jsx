@@ -9,6 +9,18 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import LeadersSection from "../components/logos";
 import TestimonialsSlider from "../components/TestimonialsSlider";
 import squareAnimation from "../assets/squareAnimation.gif";
+import frame2847 from "../assets/frame-1000002847.svg";
+import frame2844 from "../assets/frame-1000002844.svg";
+import frame2845 from "../assets/frame-1000002845.svg";
+import group1845 from "../assets/group-1000001845.svg";
+import group1851 from "../assets/group-1000001851-(1).svg";
+import frame2645 from "../assets/frame-1000002645.svg";
+import founderImg from "../assets/founder.svg";
+import frame2297_1 from "../assets/frame-1000002297-(1).svg";
+import chessIcon from "../assets/mingcute_chess-fill.svg";
+import brainIcon from "../assets/flowbite_brain-solid.svg";
+import handshakeFillIcon from "../assets/ph_handshake-fill.svg";
+import handshakeIcon from "../assets/ph_handshake.svg";
 
 import ArrowButton from "../components/Arrowbutton";
 const faqs = [
@@ -39,25 +51,25 @@ const impactData = [
     title: "Leadership Excellence",
     description:
       "Build resilient, ethical, people-first leaders at every level.",
-    image: "src/assets/mingcute_chess-fill.svg",
+    image: chessIcon,
   },
   {
     title: "Skills Development",
     description:
       "Build resilient, ethical, people-first leaders at every level.",
-    image: "src/assets/flowbite_brain-solid.svg",
+    image: brainIcon,
   },
   {
     title: "Team Effectiveness",
     description:
       "Transform groups into high-impact teams through tailored strategies.",
-    image: "src/assets/ph_handshake-fill.svg",
+    image: handshakeFillIcon,
   },
   {
     title: "Emotional Intelligence",
     description:
       "Equip teams with skills to navigate emotions and relationships effectively.",
-    image: "src/assets/ph_handshake.svg",
+    image: handshakeIcon,
   },
 ];
 
@@ -245,21 +257,21 @@ const Home = () => {
         <div className="md:w-1/2 flex justify-center items-center mb-10 md:mb-0 gap-4">
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src/assets/frame-1000002847.svg"
+              src={frame2847}
               alt="Person 1"
               className="w-[150px] h-[150px] object-cover rounded-full"
             />
           </div>
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src/assets/frame-1000002844.svg"
+              src={frame2844}
               alt="Person 2"
               className="w-[350px] h-[350px] object-cover rounded-full"
             />
           </div>
           <div className="flex flex-col items-center justify-center gap-6">
             <img
-              src="src/assets/frame-1000002845.svg"
+              src={frame2845}
               alt="Person 3"
               className="w-[150px] h-[150px] object-cover rounded-full"
             />
@@ -271,7 +283,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative  flex justify-start">
           <img
-            src="src/assets/group-1000001845.svg"
+            src={group1845}
             alt="Team Collaboration"
             className="rounded-xl w-[300px] md:w-[530px] "
           />
@@ -523,7 +535,7 @@ const Home = () => {
         <div className="absolute -top-9 left-0">
           {/* First Circle */}
           <img
-            src="src/assets/group-1000001851-(1).svg"
+            src={group1851}
             alt="Circle 1"
             className="opacity-full w-[150px] "
           />
@@ -677,11 +689,7 @@ const Home = () => {
         </div>
       </section>
       <section className="py-6 ">
-        <img
-          src="src/assets/frame-1000002645.svg"
-          alt="frame image "
-          className="w-full h-auto"
-        />
+        <img src={frame2645} alt="frame image " className="w-full h-auto" />
       </section>
 
       {/* Areas of impact */}
@@ -949,7 +957,7 @@ overflow-hidden "
                xl:col-span-2 xl:pr-10 xl:border-r xl:border-primary"
           >
             <img
-              src="src/assets/founder.svg"
+              src={founderImg}
               alt="Founder"
               className="w-[18rem] h-[18rem] object-cover rounded-full z-20"
             />
@@ -1126,7 +1134,7 @@ overflow-hidden "
           {/* Right Image */}
           <div className=" justify-end flex">
             <img
-              src="src/assets/frame-1000002297-(1).svg"
+              src={frame2297_1}
               alt="Workshop"
               className="rounded-[30px]  max-w-md md:max-w-sm "
             />

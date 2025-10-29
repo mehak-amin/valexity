@@ -6,6 +6,7 @@ import ellipse2 from "../assets/ellipse-21.png";
 import tick from "../assets/tick.svg";
 import { button } from "framer-motion/client";
 import ArrowButton from "./Arrowbutton";
+import netwotkgif from "../assets/netwotkgif.gif";
 
 // TrainingSection.jsx
 const TrainingSection = ({ activeTab }) => {
@@ -641,7 +642,7 @@ const TrainingSection = ({ activeTab }) => {
           <section className="bg-white pt-10 pb-20 font-spartan px-16 flex flex-col lg:flex-row items-center justify-between">
             <div className="lg:w-[450px] text-left tracking-wide relative">
               <img
-                src="src/assets/netwotkgif.gif"
+                src={netwotkgif}
                 className="w-[120px] absolute left-[20%] md:left-[50px] -top-24 opacity-80 "
                 alt="lock"
               />

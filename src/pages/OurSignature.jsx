@@ -5,6 +5,17 @@ import squareAnimation from "../assets/squareAnimation.gif";
 import StepsNew from "../components/steps";
 import oursigimage from "../assets/why-mashar.png";
 import whyMasharCircle from "../assets/why-mashar-circle.svg";
+import frame2297_3 from "../assets/frame-1000002297-(3).svg";
+import solarCupStar from "../assets/solar_cup-star-bold.svg";
+import lucideDna from "../assets/lucide_dna.svg";
+import solarCupStar1 from "../assets/solar_cup-star-bold (1).svg";
+import sigicon from "../assets/sigicon.svg";
+import trophyBlue from "../assets/trophy-blue.svg";
+import netwotkgif from "../assets/netwotkgif.gif";
+import lockGif from "../assets/lock.gif";
+import mediumShot from "../assets/medium-shot-smiley-islamic-couple-with-laptop-removebg-preview 1.svg";
+import squareGif from "../assets/square-gif.gif";
+import f58205f from "../assets/f58205f4e47aba2ca0d2e44f1bbc6425c55084cc.gif";
 import ArrowButton from "../components/Arrowbutton";
 
 export default function OurSignature() {
@@ -149,7 +160,7 @@ export default function OurSignature() {
         {/* LEFT: Images */}
         <div className="relative  flex justify-start z-20">
           <img
-            src="src/assets/frame-1000002297-(3).svg"
+            src={frame2297_3}
             alt="Team Collaboration"
             className="rounded-xl w-[300px] md:w-[480px] "
           />
@@ -386,11 +397,7 @@ export default function OurSignature() {
               {/* Content */}
               <div className="relative flex gap-4 items-center">
                 <div className="bg-[#E2E2E5] rounded-full p-3">
-                  <img
-                    src="src/assets/solar_cup-star-bold.svg"
-                    alt="ICF"
-                    className="w-8 h-8"
-                  />
+                  <img src={solarCupStar} alt="ICF" className="w-8 h-8" />
                 </div>
                 <div>
                   <h4 className="font-medium text-primary font-poppins text-[14px] mb-1 transition-colors duration-300 group-hover:text-black group-hover:font-normal">
@@ -411,11 +418,7 @@ export default function OurSignature() {
               {/* Content */}
               <div className="relative flex gap-4 items-center">
                 <div className="bg-[#E2E2E5] rounded-full p-3">
-                  <img
-                    src="src/assets/lucide_dna.svg"
-                    alt="Neuroscience"
-                    className="w-8 h-8"
-                  />
+                  <img src={lucideDna} alt="Neuroscience" className="w-8 h-8" />
                 </div>
                 <div>
                   <h4 className="font-medium text-primary font-poppins text-[14px] mb-1 transition-colors duration-300 group-hover:text-black group-hover:font-normal">
@@ -437,7 +440,7 @@ export default function OurSignature() {
               <div className="relative flex gap-4 items-center">
                 <div className="bg-[#E2E2E5] rounded-full p-3">
                   <img
-                    src="src/assets/solar_cup-star-bold (1).svg"
+                    src={solarCupStar1}
                     alt="Adult Learning"
                     className="w-8 h-8"
                   />
@@ -503,81 +506,49 @@ export default function OurSignature() {
             {/* Circle 1 */}
             <div className="absolute top-0 left-28 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float-fast">
-                <img
-                  src="src/assets/sigicon.svg"
-                  alt="icon"
-                  className="w-6 h-6"
-                />
+                <img src={sigicon} alt="icon" className="w-6 h-6" />
               </div>
             </div>
             {/* Circle 2 */}
             <div className="absolute top-10 right-12 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float">
-                <img
-                  src="src/assets/trophy-blue.svg"
-                  alt="icon"
-                  className="w-8 h-8"
-                />
+                <img src={trophyBlue} alt="icon" className="w-8 h-8" />
               </div>
             </div>
             {/* Circle 3 */}
             <div className="absolute top-28 left-40 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float">
-                <img
-                  src="src/assets/lucide_dna.svg"
-                  alt="icon"
-                  className="w-6 h-6"
-                />
+                <img src={lucideDna} alt="icon" className="w-6 h-6" />
               </div>
             </div>
             {/* Circle 4 */}
             <div className="absolute top-28 left-10 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float">
-                <img
-                  src="src/assets/trophy-blue.svg"
-                  alt="icon"
-                  className="w-8 h-8"
-                />
+                <img src={trophyBlue} alt="icon" className="w-8 h-8" />
               </div>
             </div>
             {/* Circle 5 */}
             <div className="absolute top-64 left-12 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float-fast">
-                <img
-                  src="src/assets/lucide_dna.svg"
-                  alt="icon"
-                  className="w-6 h-6"
-                />
+                <img src={lucideDna} alt="icon" className="w-6 h-6" />
               </div>
             </div>
             {/* Circle 6 */}
             <div className="absolute bottom-16 right-32 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float-slow">
-                <img
-                  src="src/assets/lucide_dna.svg"
-                  alt="icon"
-                  className="w-6 h-6"
-                />
+                <img src={lucideDna} alt="icon" className="w-6 h-6" />
               </div>
             </div>
             {/* Circle 7 */}
             <div className="absolute bottom-36 left-60 flex flex-col items-center border-conic-b">
               <div className="bg-orange-500 text-white w-20 h-20 flex items-center justify-center rounded-full shadow-md animate-float-fast">
-                <img
-                  src="src/assets/trophy-blue.svg"
-                  alt="icon"
-                  className="w-8 h-8"
-                />
+                <img src={trophyBlue} alt="icon" className="w-8 h-8" />
               </div>
             </div>
             {/* Circle 8 */}
             <div className="absolute bottom-36 right-10 flex flex-col items-center border-conic-b">
               <div className="bg-indigo-900 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md animate-float-slow">
-                <img
-                  src="src/assets/sigicon.svg"
-                  alt="icon"
-                  className="w-6 h-6"
-                />
+                <img src={sigicon} alt="icon" className="w-6 h-6" />
               </div>
             </div>
           </div>
@@ -590,7 +561,7 @@ export default function OurSignature() {
         <div className="relative flex justify-center items-center mb-16">
           {/* Lock on the left */}
           <img
-            src="src/assets/netwotkgif.gif"
+            src={netwotkgif}
             className="w-[120px] absolute left-[20%] md:left-[-170px] mt-20 opacity-80 "
             alt="lock"
           />
@@ -689,7 +660,7 @@ export default function OurSignature() {
           <div className="relative flex justify-center items-center mb-16">
             {/* Lock on the left */}
             <img
-              src="src/assets/lock.gif"
+              src={lockGif}
               className="w-[80px] absolute left-[20%] md:left-[-150px] mt-4"
               alt="lock"
             />
@@ -937,14 +908,14 @@ export default function OurSignature() {
         <div className="relative flex justify-start">
           {/* Main Image */}
           <img
-            src="src/assets/medium-shot-smiley-islamic-couple-with-laptop-removebg-preview 1.svg"
+            src={mediumShot}
             alt="Team Collaboration"
             className="w-[300px] md:w-[660px] mb-4"
           />
 
           {/* Overlay GIF (Top Right) */}
           <img
-            src="src/assets/square-gif.gif"
+            src={squareGif}
             alt="Overlay Gif"
             className="absolute top-0 right-0 w-28 h-28 rotate-45"
           />
@@ -994,7 +965,7 @@ export default function OurSignature() {
 
             {/* Overlay GIF */}
             <img
-              src="src/assets/f58205f4e47aba2ca0d2e44f1bbc6425c55084cc.gif"
+              src={f58205f}
               className="absolute -top-12 right-8 w-24 h-24 opacity-35"
               alt="Decorative Gif"
             />
