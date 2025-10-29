@@ -8,41 +8,37 @@ import ArrowButton from "./Arrowbutton";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-white pt-10 pb-5 px-36 border-t-[1px] border-white/30">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8">
+    <footer className="bg-primary text-white pt-10 pb-6 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-36 border-t border-white/30">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
         {/* Logo & Description */}
-        <div className="mr-10">
+        <div className="lg:col-span-2">
           <div className="mb-5">
             <img
               src={logoFooter}
               alt="Mashar Logo"
-              className="h-[57px] w-auto"
+              className="h-[50px] sm:h-[57px] w-auto"
             />
           </div>
-          <p className="text-sm leading-relaxed w-60">
+          <p className="text-sm leading-relaxed max-w-xs">
             Our partner in purposeful leadership and sustainable growth.
             Accredited coaching, training, and mentoring tailored to your people
             and goals.
           </p>
+
           {/* Social Icons */}
           <div className="flex gap-4 mt-4">
-            <div className="p-2 rounded-full hover:bg-secondary transition-colors">
-              <FaInstagram className="cursor-pointer " />
-            </div>
-            <div className="p-2 rounded-full hover:bg-secondary transition-colors">
-              <FaTwitter className="cursor-pointer " />
-            </div>
-            <div className="p-2 rounded-full hover:bg-secondary transition-colors">
-              <FaYoutube className="cursor-pointer " />
-            </div>
-            <div className="p-2 rounded-full hover:bg-secondary transition-colors">
-              <FaPinterest className="cursor-pointer " />
-            </div>
+            {[FaInstagram, FaTwitter, FaYoutube, FaPinterest].map(
+              (Icon, index) => (
+                <div
+                  key={index}
+                  className="p-2 rounded-full bg-white/10 hover:bg-secondary transition-colors duration-300"
+                >
+                  <Icon className="cursor-pointer text-lg" />
+                </div>
+              )
+            )}
           </div>
         </div>
-
-        {/* Empty Column for Space */}
-        <div></div>
 
         {/* Quick Links */}
         <div className="mt-5">
@@ -71,6 +67,7 @@ const Footer = () => {
             <li className="hover:text-secondary cursor-pointer">Contact Us</li>
             <li className="hover:text-secondary cursor-pointer">FAQ’s</li>
           </ul>
+
           {/* Subscribe */}
           <div className="mt-4 xl:w-[270px]">
             <label className="block mb-2 text-sm font-medium">
@@ -142,8 +139,8 @@ const Footer = () => {
       </div>
 
       {/* Bottom Section */}
-      <div className="border-t-[3px] border-[#313d9a] mt-16 pt-4 text-center text-sm ">
-        © 2025 Mashar All Rights Reserved.{" "}
+      <div className="border-t border-[#313d9a] mt-10 pt-4 text-center text-xs sm:text-sm">
+        © 2025 Mashar. All Rights Reserved.{" "}
         <a href="#" className="hover:underline">
           Privacy Policy
         </a>{" "}
