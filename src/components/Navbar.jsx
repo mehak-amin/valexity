@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -9,17 +9,17 @@ import {
 import logoMashar from "../assets/logo-mashar.svg";
 import { NavLink } from "react-router-dom";
 import ArrowButton from "./Arrowbutton";
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const toggleMenu = () => setMenuOpen(!menuOpen);
 
   return (
     <div className="w-full font-poppins">
       {/* Top bar */}
-      <div className="bg-primary text-white flex flex-col md:flex-row justify-between items-center px-4 md:px-20 py-2 text-sm">
-        <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6">
-          <span className="flex items-center gap-2 font-light">
+
+      <div className="bg-primary text-white flex justify-between items-center px-[84px] font-poppins font-normal text-base md:flex-row flex-col">
+        <div className="flex items-center gap-6 py-1 text-[14px] ">
+          <span className="flex items-center gap-2 font-light ">
             <FaEnvelope className="text-orange-500" /> Email: abc@gmail.com
           </span>
           <span className="flex items-center gap-2 font-light">
@@ -44,90 +44,187 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-
-      {/* Main Navbar nav */}
-      <div className="flex justify-between items-center pl-[10px] pr-6 shadow">
+      {/* Main Navbar */}
+      <div className="flex justify-between items-center pl-[10px] pr-6  relative py-1">
         {/* Logo */}
-        <img src={logoMashar} alt="Mashar Logo" className="h-14 w-auto" />
+        <img src={logoMashar} alt="Mashar Logo" className="h-[85px] w-auto" />
+
+        {/* Hamburger Icon for Mobile */}
+        <button
+          className="text-primary text-2xl md:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-6 font-normal text-[16px]">
-          {[
-            { to: "/", label: "Home" },
-            { to: "/whyMashar", label: "Why Mashar" },
-            { to: "/ourSignature", label: "Our Signature" },
-            { to: "/explorePrograms", label: "Explore Programs" },
-            { to: "/leadership-hub", label: "Leadership Hub ▾" },
-            { to: "/lets-talk", label: "Let’s Talk" },
-          ].map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                className={({ isActive }) =>
-                  isActive
-                    ? "text-secondary border-b-2 border-secondary pb-1"
-                    : "hover:text-secondary hover:border-b-2 hover:border-secondary pb-1"
-                }
-              >
-                {link.label}
-              </NavLink>
-            </li>
-          ))}
+        <ul className="hidden md:flex gap-6 font-normal text-[17px] font-poppins leading-[42px] py-4">
+          <li>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
+              }
+            >
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/whyMashar"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
+              }
+            >
+              Why Mashar
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/ourSignature"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
+              }
+            >
+              Our Signature
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/explorePrograms"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover:border-b hover-border-secondary pb-3"
+              }
+            >
+              Explore Programs
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/leadership-hub"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover-border-b hover-border-secondary pb-3"
+              }
+            >
+              Leadership Hub ▾
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/lets-talk"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-secondary border-b border-secondary pb-3"
+                  : "hover:text-secondary hover-border-b hover-border-secondary pb-3"
+              }
+            >
+              Let’s Talk
+            </NavLink>
+          </li>
         </ul>
 
-        {/* Right Section */}
-        <div className="hidden md:flex items-center gap-4">
-          <FaSearch className="text-primary cursor-pointer" />
-          <select className="border border-primary rounded-[24px] px-2 py-1 text-sm cursor-pointer">
+        {/* Right Section (Desktop) */}
+        <div className="hidden md:flex items-center gap-4 py-4">
+          <FaSearch className="text-primary" />
+          <select className="border border-primary rounded-[24px] px-2 py-1 text-sm">
             <option>English</option>
             <option>Arabic</option>
           </select>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-primary text-2xl"
-          onClick={toggleMenu}
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
-
         {/* Mobile Menu */}
-        {menuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-lg flex flex-col items-start px-6 py-4 gap-3 md:hidden z-50">
-            {[
-              { to: "/", label: "Home" },
-              { to: "/whyMashar", label: "Why Mashar" },
-              { to: "/ourSignature", label: "Our Signature" },
-              { to: "/explorePrograms", label: "Explore Programs" },
-              { to: "/leadership-hub", label: "Leadership Hub ▾" },
-              { to: "/lets-talk", label: "Let’s Talk" },
-            ].map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block w-full text-base font-medium ${
-                    isActive
-                      ? "text-secondary"
-                      : "text-primary hover:text-secondary"
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+        <div
+          className={`absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-start gap-4 p-6 font-poppins text-[16px] font-medium text-primary transition-all duration-300 md:hidden ${
+            menuOpen
+              ? "opacity-100 visible translate-y-0"
+              : "opacity-0 invisible -translate-y-4"
+          }`}
+        >
+          <NavLink
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/whyMashar"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Why Mashar
+          </NavLink>
+          <NavLink
+            to="/ourSignature"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Our Signature
+          </NavLink>
+          <NavLink
+            to="/explorePrograms"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Explore Programs
+          </NavLink>
+          <NavLink
+            to="/leadership-hub"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Leadership Hub ▾
+          </NavLink>
+          <NavLink
+            to="/lets-talk"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              isActive
+                ? "text-secondary border-b border-secondary"
+                : "hover:text-secondary"
+            }
+          >
+            Let’s Talk
+          </NavLink>
 
-            <div className="mt-4 flex items-center gap-2">
-              <FaSearch className="text-primary" />
-              <select className="border border-primary rounded-[24px] px-2 py-1 text-sm cursor-pointer">
-                <option>English</option>
-                <option>Arabic</option>
-              </select>
-            </div>
+          <div className="flex items-center gap-4 mt-3 border-t pt-3 w-full justify-between">
+            <FaSearch className="text-primary" />
+            <select className="border border-primary rounded-[24px] px-2 py-1 text-sm">
+              <option>English</option>
+              <option>Arabic</option>
+            </select>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
