@@ -21,6 +21,9 @@ import chessIcon from "../assets/mingcute_chess-fill.svg";
 import brainIcon from "../assets/flowbite_brain-solid.svg";
 import handshakeFillIcon from "../assets/ph_handshake-fill.svg";
 import handshakeIcon from "../assets/ph_handshake.svg";
+import teamHomeImg from "../assets/teamHome.svg";
+import heroNetworkImg from "../assets/hero network.svg";
+import heroImg from "../assets/heroimg.jpg";
 
 import ArrowButton from "../components/Arrowbutton";
 const faqs = [
@@ -363,7 +366,7 @@ const Home = () => {
                     </p>
                   </div>
                   <img
-                    src="src/assets/hero network.svg"
+                    src={heroNetworkImg}
                     alt="arrow"
                     className="w-9 h-9 object-contain"
                   />
@@ -418,7 +421,7 @@ const Home = () => {
             {/* BOTTOM IMAGE */}
             <div className="mt-2 rounded-xl overflow-hidden h-[130px] sm:h-[144px]">
               <img
-                src="src\assets\heroimg.jpg"
+                src={heroImg}
                 alt="Team meeting"
                 className="object-cover w-full h-full"
               />
@@ -448,7 +451,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
           <img
-            src="src\assets\teamHome.svg"
+            src={teamHomeImg}
             alt="Team Collaboration"
             className="rounded-xl w-[280px] sm:w-[350px] md:w-[530px] mx-auto md:mx-0"
           />
