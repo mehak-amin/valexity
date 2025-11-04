@@ -24,6 +24,10 @@ import handshakeIcon from "../assets/ph_handshake.svg";
 import teamHomeImg from "../assets/teamHome.svg";
 import heroNetworkImg from "../assets/hero network.svg";
 import heroImg from "../assets/heroimg.jpg";
+import component217 from "../assets/Property 1=Component 217.png";
+import component216 from "../assets/Property 1=Component 216.png";
+import component215 from "../assets/Property 1=Component 215.png";
+import component214 from "../assets/Property 1=Component 214.png";
 
 import ArrowButton from "../components/Arrowbutton";
 const faqs = [
@@ -124,12 +128,7 @@ const points = [
   "Global network of certified coaches ensuring diverse perspectives.",
 ];
 
-const images = [
-  "src/assets/Property 1=Component 217.png",
-  "src/assets/Property 1=Component 216.png",
-  "src/assets/Property 1=Component 215.png",
-  "src/assets/Property 1=Component 214.png",
-];
+const images = [component217, component216, component215, component214];
 
 const Home = () => {
   const [showPopup, setShowPopup] = useState(false);
