@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./slider.css";
+import invertedComa from "../assets/inverted-coma.svg";
 
 const testimonials = [
   {
@@ -45,7 +46,7 @@ const TestimonialCarousel = () => {
               {/* Quotation Icon */}
               <div className=" mb-12">
                 {" "}
-                <img src="src\assets\inverted-coma.svg" className="w-12" />{" "}
+                <img src={invertedComa} className="w-12" />{" "}
               </div>
 
               {/* Testimonial Text */}

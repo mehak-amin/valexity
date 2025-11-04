@@ -2,13 +2,13 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-import logo1 from "../assets/Frame 1.svg";
-import logo2 from "../assets/Frame 2.svg";
-import logo3 from "../assets/Frame 1000002345 1 (1).svg";
-import logo4 from "../assets/Frame 1000002345 1.svg";
+import logo1 from "../assets/frame-1.svg";
+import logo2 from "../assets/frame-2.svg";
+import logo3 from "../assets/frame-1000002345-1-(1).svg";
+import logo4 from "../assets/frame-1000002345-1.svg";
 
-import logo5 from "../assets/Frame 1000002349.svg";
-import logo6 from "../assets/Frame 1000002347.svg";
+import logo5 from "../assets/frame-1000002349.svg";
+import logo6 from "../assets/frame-1000002347.svg";
 import logo7 from "../assets/gulf-bank-logo-EC3E102E69-seeklogo.com 1.svg";
 
 export default function LeadersSection() {

@@ -6,7 +6,7 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
-import logoMashar from "../assets/logoMashar.svg";
+import logoMashar from "../assets/logo-mashar.svg";
 import { NavLink } from "react-router-dom";
 import ArrowButton from "./Arrowbutton";
 

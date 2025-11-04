@@ -2,7 +2,7 @@ import React from "react";
 import { FaInstagram, FaTwitter, FaYoutube, FaPinterest } from "react-icons/fa";
 import { MdEmail, MdLocationOn } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
-import logoFooter from "../assets/logoFooter.svg";
+import logoFooter from "../assets/logo-footer.svg";
 
 import ArrowButton from "./Arrowbutton";
 
