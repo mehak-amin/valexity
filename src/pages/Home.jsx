@@ -449,7 +449,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
           <img
-            src="src/assets/Group 1000001845.svg"
+            src="src\assets\group-1000001845.svg"
             alt="Team Collaboration"
             className="rounded-xl w-[280px] sm:w-[350px] md:w-[530px] mx-auto md:mx-0"
           />
