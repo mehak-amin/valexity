@@ -437,7 +437,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
           <img
-            src="src/assets/Group 1000001845.svg"
+            src="src\assets\teamHome.svg"
             alt="Team Collaboration"
             className="rounded-xl w-[280px] sm:w-[350px] md:w-[530px] mx-auto md:mx-0"
           />
@@ -1298,11 +1298,11 @@ overflow-hidden "
           </div>
 
           {/* Right Image */}
-          <div className=" justify-end flex">
+          <div className=" justify-end 773:flex hidden ">
             <img
               src="src/assets/Frame 1000002297 (1).svg"
               alt="Workshop"
-              className="rounded-[30px]  max-w-md md:max-w-sm "
+              className="rounded-[30px]  max-w-xs 924:max-w-sm "
             />
           </div>
         </div>
