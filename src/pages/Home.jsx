@@ -13,7 +13,6 @@ import { ArrowRight, Globe, GraduationCap, Award } from "lucide-react";
 import frame2847 from "../assets/frame-1000002847.svg";
 import frame2844 from "../assets/frame-1000002844.svg";
 import frame2845 from "../assets/frame-1000002845.svg";
-import group1845 from "../assets/group-1000001845.svg";
 import group1851 from "../assets/group-1000001851-(1).svg";
 import frame2645 from "../assets/frame-1000002645.svg";
 import founderImg from "../assets/founder.svg";
@@ -449,7 +448,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
           <img
-            src="src\assets\group-1000001845.svg"
+            src="src\assets\teamHome.svg"
             alt="Team Collaboration"
             className="rounded-xl w-[280px] sm:w-[350px] md:w-[530px] mx-auto md:mx-0"
           />
