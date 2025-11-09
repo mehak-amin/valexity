@@ -15,7 +15,7 @@ import { ArrowRight, Globe, GraduationCap, Award } from "lucide-react";
 // import frame2845 from "../assets/frame-1000002845.svg";
 import group1851 from "../assets/group-1000001851-(1).svg";
 import frame2645 from "../assets/frame-1000002645.svg";
-import founderImg from "../assets/founder.svg";
+import founderImg from "../assets/foundernew.jpg";
 import frame2297_1 from "../assets/frame-1000002297-(1).svg";
 import chessIcon from "../assets/mingcute_chess-fill.svg";
 import brainIcon from "../assets/flowbite_brain-solid.svg";
@@ -76,7 +76,7 @@ const impactData = [
     title: "Emotional Intelligence",
     description:
       "Equip teams with skills to navigate emotions and relationships effectively.",
-    image: "src/assets/ph_handshake-fill.svg",
+    image: handshakeFillIcon,
   },
 ];
 
@@ -450,7 +450,7 @@ const Home = () => {
         {/* LEFT: Images */}
         <div className="relative flex justify-center md:justify-start w-full md:w-1/2">
           <img
-            src="src\assets\teamHome.svg"
+            src={teamHomeImg}
             alt="Team Collaboration"
             className="rounded-xl w-[280px] sm:w-[350px] md:w-[530px] mx-auto md:mx-0"
           />
@@ -1132,7 +1132,7 @@ overflow-hidden "
                xl:col-span-2 xl:pr-10 xl:border-r xl:border-primary"
           >
             <img
-              src="\src\assets\foundernew.jpg"
+              src={founderImg}
               alt="Founder"
               className="w-72 h-72 object-cover rounded-full z-20"
             />
