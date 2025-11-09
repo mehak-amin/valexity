@@ -10,6 +10,24 @@ import LeadersSection from "../components/logos";
 import TestimonialsSlider from "../components/TestimonialsSlider";
 import squareAnimation from "../assets/squareAnimation.gif";
 import { ArrowRight, Globe, GraduationCap, Award } from "lucide-react";
+// import frame2847 from "../assets/frame-1000002847.svg";
+// import frame2844 from "../assets/frame-1000002844.svg";
+// import frame2845 from "../assets/frame-1000002845.svg";
+import group1851 from "../assets/group-1000001851-(1).svg";
+import frame2645 from "../assets/frame-1000002645.svg";
+import founderImg from "../assets/founder.svg";
+import frame2297_1 from "../assets/frame-1000002297-(1).svg";
+import chessIcon from "../assets/mingcute_chess-fill.svg";
+import brainIcon from "../assets/flowbite_brain-solid.svg";
+import handshakeFillIcon from "../assets/ph_handshake-fill.svg";
+import handshakeIcon from "../assets/ph_handshake.svg";
+import teamHomeImg from "../assets/teamHome.svg";
+import heroNetworkImg from "../assets/hero network.svg";
+import heroImg from "../assets/heroimg.jpg";
+import component217 from "../assets/Property 1=Component 217.png";
+import component216 from "../assets/Property 1=Component 216.png";
+import component215 from "../assets/Property 1=Component 215.png";
+import component214 from "../assets/Property 1=Component 214.png";
 
 import ArrowButton from "../components/Arrowbutton";
 const faqs = [
@@ -40,19 +58,19 @@ const impactData = [
     title: "Leadership Excellence",
     description:
       "Build resilient, ethical, people-first leaders at every level.",
-    image: "src/assets/mingcute_chess-fill.svg",
+    image: chessIcon,
   },
   {
     title: "Skills Development",
     description:
       "Build resilient, ethical, people-first leaders at every level.",
-    image: "src/assets/flowbite_brain-solid.svg",
+    image: brainIcon,
   },
   {
     title: "Team Effectiveness",
     description:
       "Transform groups into high-impact teams through tailored strategies.",
-    image: "src/assets/ph_handshake-fill.svg",
+    image: handshakeFillIcon,
   },
   {
     title: "Emotional Intelligence",
@@ -110,12 +128,7 @@ const points = [
   "Global network of certified coaches ensuring diverse perspectives.",
 ];
 
-const images = [
-  "src/assets/Property 1=Component 217.png",
-  "src/assets/Property 1=Component 216.png",
-  "src/assets/Property 1=Component 215.png",
-  "src/assets/Property 1=Component 214.png",
-];
+const images = [component217, component216, component215, component214];
 
 const Home = () => {
   const [showPopup, setShowPopup] = useState(false);
@@ -352,7 +365,7 @@ const Home = () => {
                     </p>
                   </div>
                   <img
-                    src="src/assets/hero network.svg"
+                    src={heroNetworkImg}
                     alt="arrow"
                     className="w-9 h-9 object-contain"
                   />
@@ -407,7 +420,7 @@ const Home = () => {
             {/* BOTTOM IMAGE */}
             <div className="mt-2 rounded-xl overflow-hidden h-[130px] sm:h-[144px]">
               <img
-                src="src\assets\heroimg.jpg"
+                src={heroImg}
                 alt="Team meeting"
                 className="object-cover w-full h-full"
               />
@@ -688,7 +701,7 @@ const Home = () => {
         <div className="absolute -top-9 left-0">
           {/* First Circle */}
           <img
-            src="src\assets\Group 1000001851 (1).svg"
+            src={group1851}
             alt="Circle 1"
             className="opacity-full w-[150px] "
           />
@@ -848,11 +861,7 @@ const Home = () => {
         </div>
       </section>
       <section className="py-6 ">
-        <img
-          src="src\assets\Frame 1000002645.svg"
-          alt="frame image "
-          className="w-full h-auto"
-        />
+        <img src={frame2645} alt="frame image " className="w-full h-auto" />
       </section>
 
       {/* Areas of impact */}
@@ -1300,7 +1309,7 @@ overflow-hidden "
           {/* Right Image */}
           <div className=" justify-end 773:flex hidden ">
             <img
-              src="src/assets/Frame 1000002297 (1).svg"
+              src={frame2297_1}
               alt="Workshop"
               className="rounded-[30px]  max-w-xs 924:max-w-sm "
             />

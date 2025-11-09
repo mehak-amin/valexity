@@ -81,6 +81,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./slider.css";
+import invertedComa from "../assets/inverted-coma.svg";
 
 const testimonials = [
   {

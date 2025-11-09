@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 
 // For local image, place image_622ebd.jpg in the src folder
-import teamMashar from "../assets/teamMashar.png";
-import whyMashar from "../assets/whyMashar.png";
-import whyMasharCircle from "../assets/whyMasharCircle.svg";
+import teamMashar from "../assets/team-mashar.png";
+import whyMashar from "../assets/why-mashar.png";
+import whyMasharCircle from "../assets/why-mashar-circle.svg";
 import squareAnimation from "../assets/squareAnimation.gif";
 import globe from "../assets/globe.svg";
 import founder from "../assets/foundernew.jpg";

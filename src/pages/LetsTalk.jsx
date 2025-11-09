@@ -1,5 +1,5 @@
 import { useState } from "react";
-import whyMashar from "../assets/oursigHero.png";
+import whyMashar from "../assets/oursig-hero.png";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaInstagram, FaTwitter, FaYoutube, FaFacebook } from "react-icons/fa";
