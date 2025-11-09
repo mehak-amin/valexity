@@ -9,7 +9,7 @@ import whyMashar from "../assets/whyMashar.png";
 import whyMasharCircle from "../assets/whyMasharCircle.svg";
 import squareAnimation from "../assets/squareAnimation.gif";
 import globe from "../assets/globe.svg";
-import founder from "../assets/founder.png";
+import founder from "../assets/foundernew.jpg";
 import skull1 from "../assets/skull1.svg";
 import skull2 from "../assets/skull2.svg";
 import eqa from "../assets/eqa.svg";
@@ -165,12 +165,11 @@ const WhyMashar = () => {
           <div className="relative rounded-[32px] ">
             {/* Radial Gradient Background */}
             <div
-              className="absolute z-0 sm:block hidden"
+              className="absolute z-0 sm:block hidden bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
               style={{
                 borderRadius: "32px",
                 border: "1px solid #000",
-                background:
-                  "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+
                 width: "410px", // slightly larger for translate
                 height: "460px",
                 top: "-50px",
@@ -301,13 +300,7 @@ const WhyMashar = () => {
       </section>
 
       {/* our values Section */}
-      <div
-        className="font-spartan relative p-20 flex justify-center items-center text-center text-white overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
-        }}
-      >
+      <div className="font-spartan relative p-20 flex justify-center items-center text-center text-white overflow-hidden  bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]">
         <div className="absolute top-[-25px] left-1 ">
           <img
             src={whyMasharCircle}
@@ -343,7 +336,7 @@ const WhyMashar = () => {
                   y2="10"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop offset="0.7" stop-color="#EB8F03" />
+                  <stop offset="0.7" stop-color="#0F1C80" />
                   <stop offset="0.71" stop-color="#D9D9D9" />
                 </linearGradient>
               </defs>
@@ -1077,13 +1070,7 @@ const WhyMashar = () => {
       </div>
 
       {/* lets grow together Section */}
-      <div
-        className="font-spartan relative pt-20 pb-16 mt-24 flex justify-center items-center text-center text-white overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
-        }}
-      >
+      <div className="font-spartan relative pt-20 pb-16 mt-24 flex bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)] justify-center items-center text-center text-white overflow-hidden">
         <div className="absolute top-[-25px] left-1">
           <img
             src={whyMasharCircle}

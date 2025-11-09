@@ -76,13 +76,7 @@ const ExplorePrograms = () => {
       {activeTab && <TrainingSection activeTab={activeTab} />}
 
       {/* custom solutions */}
-      <div
-        className="font-spartan relative px-20 py-12 flex justify-center items-center text-center text-white overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
-        }}
-      >
+      <div className="font-spartan relative px-20 py-12 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)] flex justify-center items-center text-center text-white overflow-hidden">
         <div className="absolute top-[-25px] left-1 ">
           <img
             src={whyMasharCircle}
@@ -92,7 +86,7 @@ const ExplorePrograms = () => {
         </div>
         <div className="relative z-10 p-6 max-w-4xl ">
           <h1 className="text-5xl font-medium mb-2  tracking-wide">
-            Custom <span className="text-secondary">Solutions</span>
+            Custom <span className="">Solutions</span>
           </h1>
           <div className="my-3 w-80 flex justify-center items-center mx-auto">
             {/* SVG */}
@@ -118,15 +112,15 @@ const ExplorePrograms = () => {
                   y2="10"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop offset="0.7" stop-color="#EB8F03" />
+                  <stop offset="0.7" stop-color="#0F1C80" />
                   <stop offset="0.71" stop-color="#D9D9D9" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
           <h2 className="text-xl  font-poppins mb-6 tracking-wider">
-            Designed <span className="text-secondary">Around You.</span> Built
-            for Lasting Change.
+            Designed <span className="">Around You.</span> Built for Lasting
+            Change.
           </h2>
           <p className="text-xl font-poppins leading-loose mb-12">
             Every organization is unique — so are our solutions. From leadership
@@ -233,13 +227,7 @@ const ExplorePrograms = () => {
       </section>
 
       {/* where to start */}
-      <div
-        className="font-spartan relative px-20 py-12 flex justify-center items-center text-center text-white overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
-        }}
-      >
+      <div className="font-spartan relative px-20 py-12 flex bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)] justify-center items-center text-center text-white overflow-hidden">
         <div className="absolute top-[-25px] left-1 ">
           <img
             src={whyMasharCircle}
@@ -249,7 +237,7 @@ const ExplorePrograms = () => {
         </div>
         <div className="relative z-10 p-6 max-w-4xl ">
           <h1 className="text-5xl font-medium mb-4 tracking-wide">
-            Not Sure <span className="text-secondary">Where to Start?</span>
+            Not Sure <span className="">Where to Start?</span>
           </h1>
           <div className="my-3 w-80 flex justify-center items-center mx-auto">
             {/* SVG */}

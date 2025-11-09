@@ -366,7 +366,7 @@ export default function LetsTalk() {
 
             <button
               type="submit"
-              className="bg-primary text-sm text-white px-6 py-3 rounded-lg shadow transition border border-secondary"
+              className="bg-primary text-sm text-white px-6 py-3 rounded-lg shadow transition border "
             >
               SUBMIT & SEND
             </button>

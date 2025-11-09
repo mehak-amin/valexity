@@ -65,7 +65,7 @@ const FloatingCircle = ({
 
   return (
     <motion.div
-      className="absolute text-white flex items-center justify-center rounded-full  shadow-lg text-center"
+      className="absolute text-[#6A71A9]  font-semibold flex items-center justify-center rounded-full  shadow-lg text-center"
       style={{
         width: `${size}px`,
         height: `${size}px`,

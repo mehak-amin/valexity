@@ -27,6 +27,7 @@ export default {
         "float-fast": "float 3s ease-in-out infinite",
       },
       screens: {
+        500: "500px",
         773: "773px",
         803: "803px",
         881: "881px",

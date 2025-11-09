@@ -116,7 +116,7 @@ const Navbar = () => {
                   : "hover:text-secondary hover-border-b hover-border-secondary pb-3"
               }
             >
-              Leadership Hub ▾
+              Leadership Hub
             </NavLink>
           </li>
           <li>

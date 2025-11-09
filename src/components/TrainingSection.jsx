@@ -236,12 +236,12 @@ const TrainingSection = ({ activeTab }) => {
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
                 <div
-                  className="absolute z-0"
+                  className="absolute z-0 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
                   style={{
                     borderRadius: "32px",
                     border: "1px solid #000",
-                    background:
-                      "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+                    // background:
+                    //   "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
                     width: "420px", // slightly larger for translate
                     height: "470px",
                     top: "-50px",
@@ -404,12 +404,12 @@ const TrainingSection = ({ activeTab }) => {
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
                 <div
-                  className="absolute z-0"
+                  className="absolute z-0 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
                   style={{
                     borderRadius: "32px",
                     border: "1px solid #000",
-                    background:
-                      "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+                    // background:
+                    //   "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
                     width: "420px", // slightly larger for translate
                     height: "470px",
                     top: "-50px",
@@ -564,12 +564,12 @@ const TrainingSection = ({ activeTab }) => {
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
                 <div
-                  className="absolute z-0"
+                  className="absolute z-0 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
                   style={{
                     borderRadius: "32px",
                     border: "1px solid #000",
-                    background:
-                      "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+                    // background:
+                    //   "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
                     width: "420px", // slightly larger for translate
                     height: "470px",
                     top: "-50px",
@@ -732,12 +732,12 @@ const TrainingSection = ({ activeTab }) => {
               <div className="relative rounded-[32px] ">
                 {/* Radial Gradient Background */}
                 <div
-                  className="absolute z-0"
+                  className="absolute z-0 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
                   style={{
                     borderRadius: "32px",
                     border: "1px solid #000",
-                    background:
-                      "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+                    // background:
+                    //   "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
                     width: "420px", // slightly larger for translate
                     height: "470px",
                     top: "-50px",

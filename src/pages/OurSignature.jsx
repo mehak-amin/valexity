@@ -114,15 +114,15 @@ export default function OurSignature() {
           </div>
           <div className="flex justify-center relative">
             {/* Container matching image size */}
-            <div className="relative rounded-[32px] ">
+            <div className="relative rounded-[32px]  ">
               {/* Radial Gradient Background */}
               <div
-                className="absolute z-0"
+                className="absolute z-0 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
                 style={{
                   borderRadius: "32px",
                   border: "1px solid #000",
-                  background:
-                    "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
+                  // background:
+                  //   "radial-gradient(609.29% 60.63% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
                   width: "410px", // slightly larger for translate
                   height: "460px",
                   top: "-50px",
@@ -1137,13 +1137,7 @@ export default function OurSignature() {
       </section>
 
       {/* lets design*/}
-      <div
-        className="font-spartan relative pt-20 pb-16 mt-24 flex justify-center items-center text-center text-white overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)",
-        }}
-      >
+      <div className="font-spartan relative pt-20 pb-16 mt-24 flex bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)] justify-center items-center text-center text-white overflow-hidden">
         <div className="absolute top-[-25px] left-1">
           <img
             src={whyMasharCircle}
@@ -1155,7 +1149,7 @@ export default function OurSignature() {
         <div className="relative z-10 p-6 max-w-4xl">
           <h1 className="text-[46px] font-medium mb-2 tracking-wider font-spartan">
             Let’s Design The <br />
-            <span className="text-secondary">Transformation</span> You Need
+            <span className="">Transformation</span> You Need
           </h1>
 
           <div className="my-3 w-80 flex justify-center items-center mx-auto">
@@ -1181,7 +1175,7 @@ export default function OurSignature() {
                   y2="10"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop offset="0.7" stopColor="#EB8F03" />
+                  <stop offset="0.7" stopColor="#0F1C80" />
                   <stop offset="0.71" stopColor="#D9D9D9" />
                 </linearGradient>
               </defs>

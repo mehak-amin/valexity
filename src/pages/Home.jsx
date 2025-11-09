@@ -58,7 +58,7 @@ const impactData = [
     title: "Emotional Intelligence",
     description:
       "Equip teams with skills to navigate emotions and relationships effectively.",
-    image: "src/assets/ph_handshake.svg",
+    image: "src/assets/ph_handshake-fill.svg",
   },
 ];
 
@@ -326,7 +326,7 @@ const Home = () => {
         </div>
 
         {/* RIGHT IMAGE GRID */}
-        <div className="flex-1">
+        <div className="flex-1 max-w-[18rem] 500:max-w-none">
           <div className="relative w-full max-w-sm mx-auto">
             {/* GRID LAYOUT */}
             <div className="grid grid-cols-[0.8fr_1fr] gap-2 items-stretch">
@@ -815,7 +815,7 @@ const Home = () => {
             {/* Floating Circles */}
             <FloatingCircle
               size="125"
-              gradient="radial-gradient(60.63% 609.29% at 50% 50%, #0F1C80 44.56%, #FF7C02 100%)"
+              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
               duration={5}
             >
               Future-Ready Growth
@@ -823,7 +823,7 @@ const Home = () => {
 
             <FloatingCircle
               size="128"
-              gradient="linear-gradient(180deg, #B2B2B2 0%, #0F1C80 100%)"
+              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
               duration={8}
             >
               Neuroscience
@@ -831,7 +831,7 @@ const Home = () => {
 
             <FloatingCircle
               size="80"
-              gradient="linear-gradient(180deg, #0F1C80 0%, #FF7C02 100%)"
+              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
               duration={7}
             >
               Cultural Wisdom
@@ -839,7 +839,7 @@ const Home = () => {
 
             <FloatingCircle
               size="110"
-              gradient="linear-gradient(180deg, #B2B2B2 0%, #0F1C80 100%)"
+              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
               duration={9}
             >
               Psychology
@@ -1123,9 +1123,9 @@ overflow-hidden "
                xl:col-span-2 xl:pr-10 xl:border-r xl:border-primary"
           >
             <img
-              src="src/assets/founder.svg"
+              src="\src\assets\foundernew.jpg"
               alt="Founder"
-              className="w-[18rem] h-[18rem] object-cover rounded-full z-20"
+              className="w-72 h-72 object-cover rounded-full z-20"
             />
             <h3 className="mt-6 text-[22px] font-medium font-poppins text-primary">
               Mrs. Raja’a Yousef Allaho
@@ -1200,7 +1200,7 @@ overflow-hidden "
 
       {/* 15+ global */}
 
-      <section className="py-16 px-6 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#0F1C80_44.56%,#FF7C02_100%)]">
+      <section className="py-16 px-6 bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]">
         <div className="px-[30px] grid gap-6 md:grid-cols-2 lg:grid-cols-5">
           {stats.map((item, index) => (
             <div
@@ -1497,7 +1497,7 @@ overflow-hidden "
       </section>
 
       {/* start conversation */}
-      <section className="relative py-16 px-6 md:px-12 text-center text-white bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#0F1C80_44.56%,#FF7C02_100%)]">
+      <section className="relative py-16 px-6 md:px-12 text-center text-white bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]">
         <div className=" mx-auto">
           {/* Heading */}
           <h2 className="text-3xl md:text-[46px] font-medium mb-6 font-spartan">
@@ -1526,7 +1526,7 @@ overflow-hidden "
                     y2="10"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop offset="0.7" stopColor="#EB8F03" />
+                    <stop offset="0.7" stopColor="#0F1C80" />
                     <stop offset="0.71" stopColor="#D9D9D9" />
                   </linearGradient>
                 </defs>
