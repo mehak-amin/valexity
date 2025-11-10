@@ -20,7 +20,7 @@ import frame2297_1 from "../assets/frame-1000002297-(1).svg";
 import chessIcon from "../assets/mingcute_chess-fill.svg";
 import brainIcon from "../assets/flowbite_brain-solid.svg";
 import handshakeFillIcon from "../assets/ph_handshake-fill.svg";
-import handshakeIcon from "../assets/ph_handshake.svg";
+import handshakeIcon from "../assets/handshakenew.svg";
 import teamHomeImg from "../assets/teamHome.svg";
 import heroNetworkImg from "../assets/hero network.svg";
 import heroImg from "../assets/heroimg.jpg";
@@ -76,7 +76,7 @@ const impactData = [
     title: "Emotional Intelligence",
     description:
       "Equip teams with skills to navigate emotions and relationships effectively.",
-    image: handshakeFillIcon,
+    image: handshakeIcon,
   },
 ];
 
@@ -828,7 +828,7 @@ const Home = () => {
             {/* Floating Circles */}
             <FloatingCircle
               size="125"
-              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
+              gradient="linear-gradient(180deg, #FFD166 0%, #EB8F03 100%)"
               duration={5}
             >
               Future-Ready Growth
@@ -836,7 +836,7 @@ const Home = () => {
 
             <FloatingCircle
               size="128"
-              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
+              gradient="linear-gradient(180deg, #FFD166 0%, #EB8F03 100%)"
               duration={8}
             >
               Neuroscience
@@ -844,7 +844,7 @@ const Home = () => {
 
             <FloatingCircle
               size="80"
-              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
+              gradient="linear-gradient(180deg, #FFD166 0%, #EB8F03 100%)"
               duration={7}
             >
               Cultural Wisdom
@@ -852,7 +852,7 @@ const Home = () => {
 
             <FloatingCircle
               size="110"
-              gradient="linear-gradient(180deg, #FFF6ED 0%, #FFAC5F 100%)"
+              gradient="linear-gradient(180deg, #FFD166 0%, #EB8F03 100%)"
               duration={9}
             >
               Psychology
