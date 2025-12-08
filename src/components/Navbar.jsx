@@ -17,8 +17,8 @@ const Navbar = () => {
     <div className="w-full font-poppins">
       {/* Top bar */}
 
-      <div className="bg-primary text-white flex justify-between items-center px-[84px] font-poppins font-normal text-base md:flex-row flex-col">
-        <div className="flex items-center gap-6 py-1 text-[14px] ">
+      <div className="bg-primary text-white flex justify-between items-center sm:px-[84px] px-2 font-poppins font-normal text-base md:flex-row flex-col">
+        <div className="flex items-center gap-6 py-1 sm:text-[14px] text-[12px] ">
           <span className="flex items-center gap-2 font-light ">
             <FaEnvelope className="text-orange-500" /> Email: abc@gmail.com
           </span>
@@ -51,14 +51,14 @@ const Navbar = () => {
 
         {/* Hamburger Icon for Mobile */}
         <button
-          className="text-primary text-2xl md:hidden"
+          className="text-primary text-2xl 890:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-6 font-normal text-[17px] font-poppins leading-[42px] py-4">
+        <ul className="hidden 890:flex gap-6 font-normal 1033:text-[17px]  text-[13px] font-poppins leading-[42px] py-4">
           <li>
             <NavLink
               to="/"
@@ -134,7 +134,7 @@ const Navbar = () => {
         </ul>
 
         {/* Right Section (Desktop) */}
-        <div className="hidden md:flex items-center gap-4 py-4">
+        <div className="hidden 890:flex items-center gap-4 py-4">
           <FaSearch className="text-primary" />
           <select className="border border-primary rounded-[24px] px-2 py-1 text-sm">
             <option>English</option>
@@ -144,7 +144,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-start gap-4 p-6 font-poppins text-[16px] font-medium text-primary transition-all duration-300 md:hidden ${
+          className={`absolute z-50 top-full left-0 w-full bg-white shadow-md flex flex-col items-start gap-4 p-6 font-poppins text-[16px] font-medium text-primary transition-all duration-300 890:hidden ${
             menuOpen
               ? "opacity-100 visible translate-y-0"
               : "opacity-0 invisible -translate-y-4"
@@ -203,7 +203,7 @@ const Navbar = () => {
                 : "hover:text-secondary"
             }
           >
-            Leadership Hub ▾
+            Leadership Hub
           </NavLink>
           <NavLink
             to="/lets-talk"

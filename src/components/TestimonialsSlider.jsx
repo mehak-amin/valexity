@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -24,46 +24,51 @@ const testimonials = [
 ];
 
 const TestimonialCarousel = () => {
-  const settings = {
-    infinite: true,
-    centerMode: true,
-    centerPadding: "25%",
-    slidesToShow: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    speed: 600,
-    arrows: false,
-    pauseOnHover: false,
-    focusOnSelect: true,
-    responsive: [
-      {
-        breakpoint: 1280,
-        settings: {
-          centerPadding: "18%",
-        },
-      },
-      {
-        breakpoint: 1024,
-        settings: {
-          centerPadding: "12%",
-        },
-      },
-      {
-        breakpoint: 768,
-        settings: {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    const updateSettings = () => {
+      const width = window.innerWidth;
+
+      // If screen width < 768px → disable centerMode
+      if (width < 700) {
+        setSettings({
+          infinite: true,
           centerMode: false,
           centerPadding: "0px",
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          centerMode: false,
-          centerPadding: "0px",
-        },
-      },
-    ],
-  };
+          slidesToShow: 1,
+          autoplay: true,
+          autoplaySpeed: 3000,
+          speed: 600,
+          arrows: false,
+          pauseOnHover: false,
+          focusOnSelect: true,
+        });
+      } else {
+        // Desktop/tablet config
+        setSettings({
+          infinite: true,
+          centerMode: true,
+          centerPadding: width >= 1280 ? "25%" : width >= 1024 ? "18%" : "12%",
+          slidesToShow: 1,
+          autoplay: true,
+          autoplaySpeed: 3000,
+          speed: 600,
+          arrows: false,
+          pauseOnHover: false,
+          focusOnSelect: true,
+        });
+      }
+    };
+
+    updateSettings(); // Run once on mount
+    window.addEventListener("resize", updateSettings);
+
+    return () => window.removeEventListener("resize", updateSettings);
+  }, []);
+
+  // Prevent render until settings are ready
+  if (!settings) return null;
 
   return (
     <div className="testimonial-slider w-full mx-auto px-2 sm:px-4 md:px-0">

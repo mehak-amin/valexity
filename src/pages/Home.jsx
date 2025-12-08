@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import LeadersSection from "../components/logos";
 import TestimonialsSlider from "../components/TestimonialsSlider";
 import squareAnimation from "../assets/squareAnimation.gif";
-import { ArrowRight, Globe, GraduationCap, Award } from "lucide-react";
+
 // import frame2847 from "../assets/frame-1000002847.svg";
 // import frame2844 from "../assets/frame-1000002844.svg";
 // import frame2845 from "../assets/frame-1000002845.svg";
@@ -133,6 +133,23 @@ const images = [component217, component216, component215, component214];
 const Home = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
+  const [slidesToShow, setSlidesToShow] = useState(3);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setSlidesToShow(1);
+      } else if (window.innerWidth < 1024) {
+        setSlidesToShow(2);
+      } else {
+        setSlidesToShow(3);
+      }
+    };
+    handleResize(); // ✅ Run once on mount
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -214,26 +231,12 @@ const Home = () => {
     dots: false,
     infinite: true,
     speed: 600,
-    slidesToShow: 3,
+    slidesToShow,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-        },
-      },
-    ],
   };
   const settingsHero = {
     dots: false,
@@ -253,9 +256,9 @@ const Home = () => {
       {showPopup && <NewsletterPopup onClose={handleClosePopup} />}
       {/* hero section */}
 
-      <section className="flex flex-col lg:flex-row items-center justify-between px-6 md:px-12 lg:px-20 py-12 lg:py-20 bg-white">
+      <section className="flex flex-col 924:flex-row items-center justify-between px-6 md:px-12 lg:px-20 py-12 lg:py-20 bg-white">
         {/* LEFT CONTENT */}
-        <div className="flex-1 text-center lg:text-left space-y-6  relative">
+        <div className="flex-1 sm:text-left text-center space-y-6  relative mb-[20px] 924:mb-0">
           <div className="absolute right-2 md:-right-8 top-[90%] md:top-48 -mt-16 lg:-mt-24 opacity-65">
             <img
               src={squareAnimation}
@@ -333,13 +336,13 @@ const Home = () => {
 
           {/* BUTTON */}
 
-          <div className="group  ">
+          <div className="group  flex justify-center sm:justify-start mt-4">
             <ArrowButton text="START YOUR JOURNEY" textSize="16px" />{" "}
           </div>
         </div>
 
         {/* RIGHT IMAGE GRID */}
-        <div className="flex-1 max-w-[18rem] 500:max-w-none">
+        <div className="flex-1 max-w-[13rem] 410:max-w-[18rem] 500:max-w-none">
           <div className="relative w-full max-w-sm mx-auto">
             {/* GRID LAYOUT */}
             <div className="grid grid-cols-[0.8fr_1fr] gap-2 items-stretch">
@@ -691,7 +694,7 @@ const Home = () => {
         <div className="relative inline-flex items-center group  tracking-wide  ">
           <ArrowButton
             text=" → LET’S TALK ABOUT YOUR CHALLENGES"
-            textSize="16px"
+            textSize={window.innerWidth < 640 ? "12px" : "16px"}
           />{" "}
         </div>
       </section>
@@ -867,7 +870,7 @@ const Home = () => {
       {/* Areas of impact */}
       <section>
         <div className="text-center  px-6 pt-12 ">
-          <h2 className="text-[46px] font-medium font-spartan mb-7">
+          <h2 className="md:text-[46px]  text-3xl font-medium font-spartan mb-7">
             Our{" "}
             <span className="text-primary relative">
               Areas of{" "}
@@ -1149,8 +1152,9 @@ overflow-hidden "
           {/* Right */}
           <div className="xl:col-span-3">
             <div className="space-y-6 mb-6">
-              <h2 className="text-[46px] font-medium font-spartan leading-snug">
-                Meet <span className="text-primary">Our Founder</span> & <br />{" "}
+              <h2 className=" text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-medium font-spartan leading-snug">
+                Meet <span className="text-primary">Our Founder</span> &{" "}
+                <br className="md:block hidden" />{" "}
                 <span className="text-secondary relative inline-block">
                   Lead Coach
                   <svg
@@ -1237,7 +1241,7 @@ overflow-hidden "
           <span className="text-primary relative">
             Baked by{" "}
             <svg
-              className="absolute left-[-62px] bottom-[-26px] w-[calc(100%-12px)] h-[20px] overflow-visible"
+              className="absolute left-[-62px] sm:bottom-[-26px] bottom-[-61px] w-[calc(100%-12px)] h-[20px] overflow-visible"
               viewBox="0 0 250 60"
               preserveAspectRatio="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -1298,7 +1302,7 @@ overflow-hidden "
               ))}
             </ul>
 
-            <div className=" ml-[69px] group  tracking-wide ">
+            <div className=" sm:ml-[69px] group  tracking-wide ">
               <ArrowButton
                 text="  LISTEN TO OUR STORY [SEND TO ABOUT]"
                 textSize="16px"
@@ -1364,7 +1368,7 @@ overflow-hidden "
             <span className="text-primary relative">
               Asked{" "}
               <svg
-                className="absolute left-[-10px] bottom-[-32px] w-[calc(100%+43px)] h-[20px] overflow-visible"
+                className="absolute sm:left-[-10px] left-[-51px]  sm:bottom-[-32px] bottom-[-51px] w-[calc(100%+43px)] h-[20px] overflow-visible"
                 viewBox="0 0 250 60"
                 preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1447,7 +1451,7 @@ overflow-hidden "
                 aria-expanded={openIndex === index}
                 aria-controls={`faq-${index}`}
                 onClick={() => toggleFAQ(index)}
-                className={`w-full flex justify-between items-center font-poppins p-6 text-left font-medium transition text-[20px] ${
+                className={`w-full flex justify-between items-center font-poppins p-6 text-left font-medium transition text-[17px] sm:text-[20px] ${
                   openIndex === index
                     ? "bg-primary text-white font-normal"
                     : "bg-[#2B347608] text-primary"
@@ -1485,7 +1489,7 @@ overflow-hidden "
       {/* still questions */}
       <section className="py-12 text-center mx-auto px-6 md:px-12 lg:px-[130px]   max-w-7xl ">
         {/* Heading */}
-        <h2 className="text-[48px] font-medium font-spartan mb-4  ">
+        <h2 className=" md:text-5xl sm:text-5xl text-3xl lg:text-[48px] font-medium font-spartan mb-4  ">
           <span className="text-primary">Still have </span>
 
           <span className="bg-[linear-gradient(90deg,#00208A_40.54%,#FF7C02_100%)] text-transparent bg-clip-text">

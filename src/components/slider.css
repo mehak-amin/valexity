@@ -3,10 +3,15 @@
   background-color: #ff7c02; /* secondary (orange) */
   color: white;
   transition: all 0.5s ease;
-
-  transform: scale(0.8) translateY(-30px);
-  filter: blur(2px);
   height: 366px;
+}
+
+/* Apply blur and transform only for screens >= 768px */
+@media (min-width: 768px) {
+  .testimonial-slider .slick-slide .testimonial-card {
+    transform: scale(0.8) translateY(-30px);
+    filter: blur(2px);
+  }
 }
 
 /* Active center card */

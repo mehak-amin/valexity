@@ -56,7 +56,7 @@ const WhyMashar = () => {
 
     return (
       <motion.div
-        className="w-96 h-[400px] flex flex-col items-center justify-center rounded-xl shadow-lg cursor-pointer relative overflow-hidden"
+        className="410:w-96 w-[19rem] h-[400px] flex flex-col items-center justify-center rounded-xl shadow-lg cursor-pointer relative overflow-hidden"
         animate={controls}
         onMouseEnter={() => handleHover(true)}
         onMouseLeave={() => handleHover(false)}
@@ -104,7 +104,7 @@ const WhyMashar = () => {
       </header>
 
       {/* Roots Run Deep Section */}
-      <section className="bg-white pt-24 pb-20 font-spartan px-4 md:px-20 lg:px-36 flex flex-col lg:flex-row items-center justify-between space-y-10 lg:space-y-0 lg:space-x-12">
+      <section className="bg-white pt-24 pb-20 font-spartan px-4 md:px-20 lg:px-36 flex flex-col lg:flex-row items-center  space-y-10 lg:space-y-0 lg:space-x-12 mx-auto max-w-7xl">
         <div className="lg:w-[400px] text-left tracking-wide">
           <h2 className="text-3xl sm:text-4xl md:text-[45px] font-medium leading-snug md:leading-tight">
             Our <span className="text-[#0F1C80]">Roots</span>{" "}
@@ -165,12 +165,12 @@ const WhyMashar = () => {
           <div className="relative rounded-[32px] ">
             {/* Radial Gradient Background */}
             <div
-              className="absolute z-0 sm:block hidden bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
+              className="absolute z-0 1140:block hidden bg-[radial-gradient(60.63%_609.29%_at_50%_50%,#EB8F03_45.56%,#FFD166_100%)]"
               style={{
                 borderRadius: "32px",
                 border: "1px solid #000",
 
-                width: "410px", // slightly larger for translate
+                width: "410px",
                 height: "460px",
                 top: "-50px",
                 left: "50px",
@@ -191,23 +191,23 @@ const WhyMashar = () => {
       </section>
 
       {/* Vision & Mission Section */}
-      <section className="font-spartan pb-9 md:px-20 lg:px-24 px-5 flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-4">
+      <section className="font-spartan pb-9 954:px-20 lg:px-24 px-5 flex flex-col 954:flex-row justify-center items-center space-y-6 954:space-y-0 md:space-x-4">
         {/* Vision Card */}
-        <div className="relative  group w-full md:w-1/2 h-[400px] rounded-l-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
+        <div className="relative  group w-full 954:w-1/2 h-[400px] rounded-l-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
           {/* Gradient background */}
           <div className="absolute inset-0 bg-[linear-gradient(57deg,rgba(235,143,3,0.20)_53.77%,rgba(43,52,118,0.16)_89.92%)] group-hover:opacity-0 transition-opacity duration-200 rounded-l-[40px]"></div>
           <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-l-[40px]"></div>
 
           {/* Content */}
           <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-16 transition-all duration-200">
-            <h2 className="text-5xl font-semibold mb-6 transition-all duration-200 group-hover:mb-0 group-hover:text-[#FF7C02]">
+            <h2 className="text-5xl font-semibold md:mb-6 transition-all duration-200 group-hover:mb-0 group-hover:text-[#FF7C02]">
               Our{" "}
               <span className="text-[#FF7C02] group-hover:text-black px-2 rounded transition-all duration-200">
                 Vision
               </span>
             </h2>
 
-            <div className="my-8 w-80">
+            <div className="md:my-8 w-80">
               {/* SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -248,19 +248,19 @@ const WhyMashar = () => {
         </div>
 
         {/* Mission Card */}
-        <div className="relative group w-full md:w-1/2 h-[400px] rounded-r-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
+        <div className="relative group w-full 954:w-1/2 h-[400px] rounded-r-[40px] border-l border-[#FF7C02] shadow-[0_4px_4px_2px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-200 hover:border-l-4 hover:border-[#FF7C02] hover:rounded-[20px]">
           <div className="absolute inset-0 bg-[linear-gradient(57deg,rgba(235,143,3,0.20)_53.77%,rgba(43,52,118,0.16)_89.92%)] group-hover:opacity-0 transition-opacity duration-200 rounded-r-[40px]"></div>
           <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-r-[40px]"></div>
 
           <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-16 transition-all duration-200">
-            <h2 className="text-5xl font-semibold mb-6 transition-all duration-200 group-hover:mb-0 group-hover:text-[#FF7C02]">
+            <h2 className="text-5xl font-semibold md:mb-6 transition-all duration-200 group-hover:mb-0 group-hover:text-[#FF7C02]">
               Our{" "}
               <span className="text-[#FF7C02] group-hover:text-black px-2 rounded transition-all duration-200">
                 Mission
               </span>
             </h2>
 
-            <div className="my-8 w-80">
+            <div className="md:my-8 w-80">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="100%"
@@ -354,7 +354,7 @@ const WhyMashar = () => {
       </div>
 
       {/* Goals Section */}
-      <div className=" py-24 ">
+      <div className=" py-24  ">
         <div className="container mx-auto max-w-6xl">
           {/* Heading + Animation */}
           <div className="relative flex justify-center items-center mb-12">
@@ -442,7 +442,7 @@ const WhyMashar = () => {
               ></div>
             </div>
           </div>
-          <div className="mx-11 px-6 flex flex-col lg:flex-row justify-center items-center space-y-8 lg:space-y-0 lg:space-x-7">
+          <div className="sm:mx-11 px-6 flex flex-col lg:flex-row justify-center items-center space-y-8 lg:space-y-0 lg:space-x-7">
             {/* Goal Card 1 */}
             <div
               className="group bg-[#F4F5F8] px-2 py-5 rounded-lg shadow-[0px_4px_20.2px_0px_#0000001A] border-t border-l border-b border-[#2B347626] max-w-lg flex-1 text-center
@@ -538,15 +538,15 @@ const WhyMashar = () => {
             }}
           ></div>
         </div>
-        <div className="container mx-auto max-w-5xl">
-          <div className="flex mt-10 flex-col lg:flex-row items-center justify-center lg:items-start space-y-8 lg:space-y-0 lg:space-x-8 relative">
+        <div className="container mx-auto max-w-5xl  md:px-20 lg:px-0 p-9">
+          <div className="flex mt-10 flex-col 1140:flex-row items-center justify-center lg:items-start space-y-8 lg:space-y-0 lg:space-x-8 relative">
             {/* Left Side - Founder Image */}
-            <div className="w-full lg:w-[380px] text-center mt-8 lg:text-left flex-shrink-0 border-r-[1.4px]  border-[#181A6C] ">
+            <div className="w-full 1140:w-[380px] text-center mt-8 1140:text-left flex-shrink-0 1140:border-r-[1.4px]  border-[#181A6C] ">
               <div className="relative">
                 <img
                   src={founder}
                   alt="Mrs. Raja'a Yousef Allaho"
-                  className="w-72 h-72 rounded-full object-cover mx-auto mt-4 lg:mx-0 shadow-md"
+                  className="w-72 h-72 rounded-full object-cover mx-auto mt-4 1140:mx-0 shadow-md"
                 />
               </div>
               <h3 className="mt-16 text-[22px] font-medium mb-4 font-poppins tracking-wide text-[#181A6C]">
@@ -559,10 +559,10 @@ const WhyMashar = () => {
 
             {/* Right Side - Bio */}
             <div className="w-full lg:w-2/3">
-              <h2 className="text-5xl font-medium font-spartan mb-4 leading-snug relative inline-block">
+              <h2 className="md:text-5xl text-3xl font-medium font-spartan mb-4 leading-snug relative inline-block">
                 Meet <span className="text-[#0F1C80]">Our Founder</span> &{" "}
                 <span className="text-[#FF7C02] relative ">
-                  <br />
+                  <br className="md:block hidden" />
                   Lead Coach
                 </span>
                 {/* SVG underline */}
@@ -687,7 +687,7 @@ const WhyMashar = () => {
 
       {/* team section */}
       <section className="relative pt-8  pb-10 bg-white overflow-hidden">
-        <div className="container mx-auto max-w-[980px] flex flex-col lg:flex-row items-center justify-between gap-12">
+        <div className="container mx-auto max-w-[980px] flex flex-col lg:flex-row items-center justify-between gap-12 px-5 lg:px-0">
           {/* Right: Animation (absolutely positioned) */}
           <div className="absolute left-10 top-24 -mt-16 lg:-mt-24">
             <img
@@ -698,9 +698,9 @@ const WhyMashar = () => {
           </div>
 
           {/* Left Side */}
-          <div className="w-1/2 relative z-10 text-center lg:text-left">
+          <div className="md:w-1/2 relative z-10 text-center lg:text-left">
             {/* Heading */}
-            <h2 className="text-5xl font-spartan font-medium ">
+            <h2 className="md:text-5xl text-3xl font-spartan font-medium ">
               Our <span className="text-[#FF7C02]">Team</span>
             </h2>
 
@@ -811,7 +811,7 @@ const WhyMashar = () => {
       {/* Certifications Section */}
       <div className="min-h-screen">
         <section className="max-w-[70rem] mx-auto px-4 pt-16 ">
-          <h2 className="relative text-5xl font-spartan font-medium text-center text-[#2B3476] mb-8">
+          <h2 className="relative md:text-5xl text-3xl font-spartan font-medium text-center text-[#2B3476] mb-8">
             <span className="relative inline-block tracking-wide">
               We are certified, credible, and{" "}
               <span className="text-[#FF7C02]">recognised</span>
@@ -856,7 +856,7 @@ const WhyMashar = () => {
             Trusted by leaders across the region.
           </p>
 
-          <div className="flex justify-center mt-16 gap-8 max-w-3xl mx-auto">
+          <div className="flex justify-center mt-16 gap-8 max-w-3xl mx-auto 645:flex-row flex-col items-center">
             {/* Card 1 */}
             {createCard(
               <>
@@ -970,7 +970,7 @@ const WhyMashar = () => {
           <h2 className="relative text-3xl lg:text-5xl font-spartan font-medium text-center mb-8 mt-20">
             <span className="relative inline-block tracking-wide">
               Global Tools for{" "}
-              <span className="text-[#2B3476]">Human-Centered</span>
+              <span className="text-[#2B3476]">Human-Centered &nbsp;</span>
               <span className="text-[#FF7C02]">Leadership</span>
             </span>
             <svg
@@ -1003,7 +1003,7 @@ const WhyMashar = () => {
             </svg>
           </h2>
 
-          <div className="flex justify-center mt-16 gap-8 mx-auto max-w-5xl">
+          <div className="flex justify-center mt-16 gap-8 mx-auto max-w-5xl 645:flex-row flex-col items-center">
             {/* Card 1 */}
             {createCard(
               // Front content
