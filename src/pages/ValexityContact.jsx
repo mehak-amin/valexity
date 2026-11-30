@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -241,8 +242,8 @@ export default function ValexityContact() {
       {/* ========================================================= */}
       {/* 1. HERO BANNER SECTION (Exact Reference: media_1796055950305_93af1619.jpg) */}
       {/* ========================================================= */}
-      <section className="pt-6 sm:pt-10 pb-4 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[190px] sm:h-[240px] md:h-[270px] bg-[#170425] border border-purple-900/30">
+      <section className="pt-8 sm:pt-12 pb-6 sm:pb-8 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl min-h-[220px] sm:min-h-[260px] md:min-h-[290px] bg-[#170425] border border-purple-900/30 flex items-center">
           {/* Seamless High-Resolution Modern Tech Collaboration Background */}
           <img
             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
@@ -300,38 +301,41 @@ export default function ValexityContact() {
             />
           </svg>
 
-          {/* Banner Content Layer */}
-          <div className="relative z-10 w-full h-full flex flex-col justify-between p-6 sm:p-8 md:p-10">
-            {/* Top Row: Pill on the left, Valexity Logo on the right */}
-            <div className="flex items-center justify-between">
-              {/* Frosted Glass Pill Badge */}
-              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-1.5 rounded-full border border-white/20 text-[11px] sm:text-xs font-semibold text-white shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#d978fc] shadow-[0_0_8px_#d978fc]" />
-                <span>We're Here For You 24/7/365</span>
-              </div>
+          {/* Top-Right Valexity Logo */}
+          <div className="absolute top-5 sm:top-7 right-6 sm:right-10 z-20 drop-shadow-lg">
+            <img
+              src="https://www.valexity.com/assets/valexitylogowhite.png"
+              alt="Valexity Technologies"
+              className="h-6 sm:h-8 md:h-9 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "https://www.valexity.com/assets/valexitylogo.png";
+                e.currentTarget.className =
+                  "h-6 sm:h-8 md:h-9 w-auto object-contain brightness-0 invert opacity-95";
+              }}
+            />
+          </div>
 
-              {/* Top-Right Valexity Logo */}
-              <div className="drop-shadow-lg">
-                <img
-                  src="https://www.valexity.com/assets/valexitylogowhite.png"
-                  alt="Valexity Technologies"
-                  className="h-6 sm:h-8 md:h-9 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "https://www.valexity.com/assets/valexitylogo.png";
-                    e.currentTarget.className =
-                      "h-6 sm:h-8 md:h-9 w-auto object-contain brightness-0 invert opacity-95";
-                  }}
-                />
-              </div>
+          {/* Banner Content Layer - Vertically Centered with Generous Padding */}
+          <div className="relative z-10 w-full flex flex-col justify-center items-start gap-3 sm:gap-4 p-7 sm:p-10 md:p-12 max-w-xl">
+            {/* Frosted Glass Pill Badge */}
+            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-1.5 rounded-full border border-white/20 text-[11px] sm:text-xs font-semibold text-white shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#d978fc] shadow-[0_0_8px_#d978fc]" />
+              <span>We're Here For You 24/7/365</span>
             </div>
 
-            {/* Bottom-Left: CONTACT US & Breadcrumb */}
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight font-montserrat text-white uppercase drop-shadow-md">
-                CONTACT US
-              </h1>
+            {/* Heading */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight font-montserrat text-white uppercase drop-shadow-md leading-tight">
+              CONTACT US
+            </h1>
 
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-purple-100/90 font-montserrat">
+              <Link to="/" className="hover:text-white transition-colors">
+                Home
+              </Link>
+              <span className="text-purple-300">&gt;</span>
+              <span className="text-white font-semibold">Contact Us</span>
             </div>
           </div>
         </div>
@@ -340,7 +344,7 @@ export default function ValexityContact() {
       {/* ========================================================= */}
       {/* SECTION HEADING & INTRO */}
       {/* ========================================================= */}
-      <section className="pt-6 sm:pt-8 pb-10 px-6 md:px-12 text-center max-w-4xl mx-auto relative">
+      <section className="pt-8 sm:pt-12 pb-12 px-6 md:px-12 text-center max-w-4xl mx-auto relative">
         <PurpleBackgroundRings top="-20px" left="5%" opacity={0.06} />
 
         <div className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-[#af52de] mb-3">

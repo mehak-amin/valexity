@@ -148,7 +148,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-8 font-medium text-[14px] font-montserrat">
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-9 font-semibold text-[16px] font-montserrat tracking-tight">
             <Link
               to="/"
               className={`transition ${isHome
@@ -163,7 +163,7 @@ export default function Navbar() {
             <div className="relative group">
               <a
                 href="/#services"
-                className="flex items-center gap-1 text-slate-700 hover:text-[#af52de] transition py-2"
+                className="flex items-center gap-1.5 text-slate-700 hover:text-[#af52de] transition py-2"
               >
                 Services
                 <ChevronDown className="w-4 h-4 text-[#af52de] group-hover:rotate-180 transition-transform" />
@@ -227,7 +227,7 @@ export default function Navbar() {
           {/* Action CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/contact">
-              <ValexityArrowButton text="GET IN TOUCH" textSize="13px" />
+              <ValexityArrowButton text="GET IN TOUCH" textSize="14px" />
             </Link>
           </div>
 
@@ -247,7 +247,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-[#edd5f8] px-6 py-5 space-y-4 shadow-lg font-montserrat">
+          <div className="lg:hidden bg-white border-b border-[#edd5f8] px-6 py-5 space-y-4 shadow-lg font-montserrat text-base font-semibold">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
