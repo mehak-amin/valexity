@@ -1,156 +1,276 @@
 import React from "react";
-import { FaInstagram, FaTwitter, FaYoutube, FaPinterest } from "react-icons/fa";
-import { MdEmail, MdLocationOn } from "react-icons/md";
-import { FaPhoneAlt } from "react-icons/fa";
-import logoFooter from "../assets/logo-footer.svg";
+import { Link } from "react-router-dom";
+import { MapPin, PhoneCall, Mail, ExternalLink } from "lucide-react";
 
-import ArrowButton from "./Arrowbutton";
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-primary text-white pt-10 pb-6 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-36 border-t border-white/30">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
-        {/* Logo & Description */}
-        <div className="lg:col-span-2">
-          <div className="mb-5">
+    <footer className="bg-[#170425] text-slate-300 pt-16 pb-12 px-6 md:px-12 lg:px-20 border-t border-[#af52de]/20 font-montserrat">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#af52de]/15">
+        {/* Col 1 & 2: Company Description & Contacts */}
+        <div className="lg:col-span-2 space-y-4">
+          <Link
+            to="/"
+            aria-label="Valexity — go to homepage"
+            className="inline-block group"
+          >
             <img
-              src={logoFooter}
-              alt="Mashar Logo"
-              className="h-[50px] sm:h-[57px] w-auto"
+              src="https://www.valexity.com/assets/valexitylogowhite.png"
+              alt="Valexity Technologies"
+              className="h-10 sm:h-11 w-auto object-contain transition-opacity duration-300 opacity-90 group-hover:opacity-100"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "https://www.valexity.com/assets/valexitylogo.png";
+                e.currentTarget.className =
+                  "h-10 sm:h-11 w-auto object-contain brightness-0 invert opacity-90";
+              }}
             />
-          </div>
-          <p className="text-sm leading-relaxed max-w-xs">
-            Our partner in purposeful leadership and sustainable growth.
-            Accredited coaching, training, and mentoring tailored to your people
-            and goals.
+          </Link>
+
+          <p className="text-xs sm:text-sm text-purple-200/80 font-montserrat max-w-sm leading-relaxed">
+            Valexity Technologies is an IT Managed Services company that offers solutions and support to businesses.
           </p>
 
-          {/* Social Icons */}
-          <div className="flex gap-4 mt-4">
-            {[FaInstagram, FaTwitter, FaYoutube, FaPinterest].map(
-              (Icon, index) => (
-                <div
-                  key={index}
-                  className="p-2 rounded-full bg-white/10 hover:bg-secondary transition-colors duration-300"
-                >
-                  <Icon className="cursor-pointer text-lg" />
-                </div>
-              )
-            )}
+          <div className="space-y-2 pt-2 text-xs text-purple-200/90 font-montserrat">
+            <a
+              href="https://maps.app.goo.gl/qAKEUZfhkqXEAcmB9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2.5 hover:text-white transition"
+            >
+              <MapPin className="w-4 h-4 text-[#af52de] shrink-0 mt-0.5" />
+              <span>
+                Valexity Technologies
+                <br />
+                3855 County Farm Road
+                <br />
+                Hanover Park, IL 60133
+              </span>
+            </a>
+
+            <a
+              href="tel:+13123004207"
+              className="flex items-center gap-2.5 hover:text-white transition pt-1"
+            >
+              <PhoneCall className="w-4 h-4 text-[#af52de] shrink-0" />
+              <span>(312) 300-4207</span>
+            </a>
+
+            <a
+              href="mailto:info@valexity.com"
+              className="flex items-center gap-2.5 hover:text-white transition"
+            >
+              <Mail className="w-4 h-4 text-[#af52de] shrink-0" />
+              <span>info@valexity.com</span>
+            </a>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex items-center gap-3 pt-3">
+            <a
+              href="https://www.linkedin.com/company/valexitytechnologies"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              aria-label="Valexity on LinkedIn"
+            >
+              In
+            </a>
+            <a
+              href="https://www.facebook.com/ValexityTechnologies/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              aria-label="Valexity on Facebook"
+            >
+              Fb
+            </a>
+            <a
+              href="https://www.instagram.com/valexity_technologies/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              aria-label="Valexity on Instagram"
+            >
+              Ig
+            </a>
           </div>
         </div>
 
-        {/* Quick Links */}
-        <div className="mt-5">
-          <h3 className="text-sm  mb-4">Quick Links</h3>
-          <ul className="space-y-2 text-xs">
-            <li className="hover:text-secondary cursor-pointer">Training</li>
-            <li className="hover:text-secondary cursor-pointer">Coaching</li>
-            <li className="hover:text-secondary cursor-pointer">
-              Our Signature
+        {/* Col 3: Services */}
+        <div>
+          <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
+            Services
+          </h4>
+          <ul className="space-y-2.5 text-xs text-purple-200/80">
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                IT Services
+              </a>
             </li>
-            <li className="hover:text-secondary cursor-pointer">Assessments</li>
-            <li className="hover:text-secondary cursor-pointer">
-              Knowledge Hub
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                Cyber Security
+              </a>
             </li>
-            <li className="hover:text-secondary cursor-pointer">
-              Mentor & Supervision
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                Managed IT Services
+              </a>
+            </li>
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                Cloud Services
+              </a>
+            </li>
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                Print Services
+              </a>
+            </li>
+            <li>
+              <a href="/#it-services" className="hover:text-white transition">
+                IT Procurement
+              </a>
+            </li>
+            <li>
+              <a href="/#digital-services" className="hover:text-white transition">
+                Digital Services
+              </a>
+            </li>
+            <li>
+              <a href="/#telecom-services" className="hover:text-white transition">
+                Telecom Services
+              </a>
             </li>
           </ul>
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-5">
-          <h3 className="text-sm mb-4">Newsletter</h3>
-          <ul className="space-y-2 text-xs">
-            <li className="hover:text-secondary cursor-pointer">About Us</li>
-            <li className="hover:text-secondary cursor-pointer">Contact Us</li>
-            <li className="hover:text-secondary cursor-pointer">FAQ’s</li>
+        {/* Col 4: Quick Links */}
+        <div>
+          <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
+            Quick Links
+          </h4>
+          <ul className="space-y-2.5 text-xs text-purple-200/80">
+            <li>
+              <a
+                href="https://valexity.itclientportal.com/ClientPortal/Login.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition flex items-center gap-1 text-[#d978fc] font-semibold"
+              >
+                <span>Client Portal</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://shop.valexity.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                Shop
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://valexitytech.flexpmts.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                Pay Bill
+              </a>
+            </li>
+            <li>
+              <a href="/blogs" className="hover:text-white transition">
+                Blogs
+              </a>
+            </li>
+            <li>
+              <a
+                href="/sitemap.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                Sitemap
+              </a>
+            </li>
+            <li>
+              <a href="/referral" className="hover:text-white transition">
+                Referral
+              </a>
+            </li>
+            <li>
+              <a href="/locations" className="hover:text-white transition">
+                Locations
+              </a>
+            </li>
+            <li>
+              <a href="/careers" className="hover:text-white transition">
+                Careers
+              </a>
+            </li>
           </ul>
-
-          {/* Subscribe */}
-          <div className="mt-4 xl:w-[270px]">
-            <label className="block mb-2 text-sm font-medium">
-              Subscribe Us
-            </label>
-            <div className="flex bg-white rounded-[12px] overflow-hidden group">
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full px-3 py-1 text-black focus:outline-none placeholder:text-[12px] placeholder:translate-y-[-3px]"
-              />
-
-              <div className="tracking-widest">
-                <ArrowButton
-                  text="Subscribe"
-                  textSize="12px"
-                  fontWeight="300"
-                  className="border border-white !py-2 rounded-[12px] group-hover:!pr-10"
-                />
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Company Details */}
-        <div className="mt-5">
-          <h3 className="text-sm mb-4">Company Details</h3>
-          <ul className="space-y-2 text-xs">
-            <li className="flex items-center gap-2 ">
-              <span
-                className="p-[3px] rounded-full inline-flex items-center justify-center text-white"
-                style={{
-                  background:
-                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
-                }}
-              >
-                <FaPhoneAlt size={9} />
-              </span>
-              +965 - 123-765-09
+        {/* Col 5: Legal & Privacy */}
+        <div>
+          <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
+            Legal
+          </h4>
+          <ul className="space-y-2.5 text-xs text-purple-200/80">
+            <li>
+              <a href="/privacy-policy" className="hover:text-white transition">
+                Privacy Policy
+              </a>
             </li>
-
-            <li className="flex items-center gap-2 ">
-              <span
-                className="p-[3px] rounded-full inline-flex items-center justify-center text-white"
-                style={{
-                  background:
-                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
-                }}
-              >
-                <MdEmail size={9} />
-              </span>
-              info@mashar.org
+            <li>
+              <a href="/terms-and-conditions" className="hover:text-white transition">
+                Terms & Conditions
+              </a>
             </li>
-
-            <li className="flex items-center gap-2 ">
-              <span
-                className="p-[2px] rounded-full inline-flex items-center justify-center text-white"
-                style={{
-                  background:
-                    "conic-gradient(from 180deg at 50% 50%, #0038F0 -50.19deg, #FF7C02 36.35deg, #0038F0 309.81deg, #FF7C02 396.35deg)",
-                }}
+            <li>
+              <a href="/master-service-agreement" className="hover:text-white transition">
+                MSA
+              </a>
+            </li>
+            <li>
+              <a href="/sms-privacy-policy" className="hover:text-white transition">
+                SMS Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="/sms-terms-and-conditions" className="hover:text-white transition">
+                SMS T&C
+              </a>
+            </li>
+            <li>
+              <a href="/accessibility" className="hover:text-white transition">
+                Accessibility
+              </a>
+            </li>
+            <li className="pt-2">
+              <button
+                onClick={() => alert("Preferences updated.")}
+                className="text-[11px] text-purple-300 hover:text-white underline text-left cursor-pointer"
               >
-                <MdLocationOn size={9} />
-              </span>
-              Kuwait City, Kuwait
+                Do Not Sell or Share My Personal Info
+              </button>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Bottom Section */}
-      <div className="border-t border-[#313d9a] mt-10 pt-4 text-center text-xs sm:text-sm">
-        © 2025 Mashar. All Rights Reserved.{" "}
-        <a href="#" className="hover:underline">
-          Privacy Policy
-        </a>{" "}
-        |{" "}
-        <a href="#" className="hover:underline">
-          Terms & Conditions
-        </a>
+      {/* Rights Section */}
+      <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-purple-300/60 gap-4 font-montserrat">
+        <p>© {new Date().getFullYear()} Valexity Technologies. All Rights Reserved.</p>
+        <p className="flex items-center gap-3">
+          <span>Illinois</span>•<span>Minnesota</span>•<span>Florida</span>•
+          <span>California</span>•<span>Indiana</span>•<span>Texas</span>
+        </p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

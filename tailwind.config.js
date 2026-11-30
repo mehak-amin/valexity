@@ -7,10 +7,19 @@ export default {
       colors: {
         primary: "#0F1C80",
         secondary: "#FF7C02",
+        valexity: {
+          primary: "#af52de",
+          hover: "#9a35cc",
+          dark: "#2a0942",
+          deep: "#170425",
+          light: "#faf3fd",
+          tint: "#edd5f8",
+        },
       },
       fontFamily: {
         poppins: ["Poppins", "sans-serif"],
         spartan: ['"League Spartan"', "sans-serif"],
+        montserrat: ["Montserrat", "sans-serif"],
       },
       boxShadow: {
         blue: "0px 4px 4px 0px #2B3476",

@@ -1,233 +1,309 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
-  FaPhoneAlt,
-  FaEnvelope,
-  FaSearch,
-  FaBars,
-  FaTimes,
-} from "react-icons/fa";
-import logoMashar from "../assets/logo-mashar.svg";
-import { NavLink } from "react-router-dom";
-import ArrowButton from "./Arrowbutton";
+  PhoneCall,
+  Mail,
+  ExternalLink,
+  ChevronDown,
+  Menu,
+  X,
+} from "lucide-react";
 
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+// Modern Arrow Button with Valexity #af52de Primary Theme
+export const ValexityArrowButton = ({
+  text,
+  textSize = "13px",
+  className = "",
+  onClick,
+}) => {
   return (
-    <div className="w-full font-poppins">
-      {/* Top bar */}
-
-      <div className="bg-primary text-white flex justify-between items-center sm:px-[84px] px-2 font-poppins font-normal text-base md:flex-row flex-col">
-        <div className="flex items-center gap-6 py-1 sm:text-[14px] text-[12px] ">
-          <span className="flex items-center gap-2 font-light ">
-            <FaEnvelope className="text-orange-500" /> Email: abc@gmail.com
-          </span>
-          <span className="flex items-center gap-2 font-light">
-            <FaPhoneAlt className="text-orange-500" /> Call: +965 202052024
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 mt-2 md:mt-0">
-          <button className="font-medium py-1 text-[14px] hover:underline">
-            Login/Register
-          </button>
-
-          <div className=" group  tracking-wide ">
-            <ArrowButton
-              text="Login as Alumni "
-              textSize="16px"
-              fontWeight="600"
-              arrowColor="orange"
-              hoverBgClass="group-hover:bg-white"
-              className="!bg-white !text-secondary  flex items-center gap-2 !px-[12px] border border-primary !py-1 !rounded-none   group-hover:!pr-7 "
-            />{" "}
-          </div>
-        </div>
-      </div>
-      {/* Main Navbar */}
-      <div className="flex justify-between items-center pl-[10px] pr-6  relative py-1">
-        {/* Logo */}
-        <img src={logoMashar} alt="Mashar Logo" className="h-[85px] w-auto" />
-
-        {/* Hamburger Icon for Mobile */}
-        <button
-          className="text-primary text-2xl 890:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
+    <button
+      onClick={onClick}
+      className={`group relative px-6 py-3.5 rounded-xl text-white font-semibold flex items-center gap-2.5 
+        bg-[#af52de] hover:bg-[#9a35cc] shadow-md shadow-[#af52de]/30 transition-all duration-300 group-hover:pr-10 ${className}`}
+      style={{ fontSize: textSize }}
+    >
+      <span className="font-montserrat font-bold tracking-wide">{text}</span>
+      <span className="inline-block">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 10 14"
+          className="h-3 w-auto block overflow-visible"
+          aria-hidden="true"
         >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
-
-        {/* Desktop Menu */}
-        <ul className="hidden 890:flex gap-6 font-normal 1033:text-[17px]  text-[13px] font-poppins leading-[42px] py-4">
-          <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
-              }
-            >
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/whyMashar"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
-              }
-            >
-              Why Mashar
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/ourSignature"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover:border-b hover:border-secondary pb-3"
-              }
-            >
-              Our Signature
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/explorePrograms"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover:border-b hover-border-secondary pb-3"
-              }
-            >
-              Explore Programs
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/leadership-hub"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover-border-b hover-border-secondary pb-3"
-              }
-            >
-              Leadership Hub
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/lets-talk"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-secondary border-b border-secondary pb-3"
-                  : "hover:text-secondary hover-border-b hover-border-secondary pb-3"
-              }
-            >
-              Let’s Talk
-            </NavLink>
-          </li>
-        </ul>
-
-        {/* Right Section (Desktop) */}
-        <div className="hidden 890:flex items-center gap-4 py-4">
-          <FaSearch className="text-primary" />
-          <select className="border border-primary rounded-[24px] px-2 py-1 text-sm">
-            <option>English</option>
-            <option>Arabic</option>
-          </select>
-        </div>
-
-        {/* Mobile Menu */}
-        <div
-          className={`absolute z-50 top-full left-0 w-full bg-white shadow-md flex flex-col items-start gap-4 p-6 font-poppins text-[16px] font-medium text-primary transition-all duration-300 890:hidden ${
-            menuOpen
-              ? "opacity-100 visible translate-y-0"
-              : "opacity-0 invisible -translate-y-4"
-          }`}
-        >
-          <NavLink
-            to="/"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/whyMashar"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Why Mashar
-          </NavLink>
-          <NavLink
-            to="/ourSignature"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Our Signature
-          </NavLink>
-          <NavLink
-            to="/explorePrograms"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Explore Programs
-          </NavLink>
-          <NavLink
-            to="/leadership-hub"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Leadership Hub
-          </NavLink>
-          <NavLink
-            to="/lets-talk"
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-secondary border-b border-secondary"
-                : "hover:text-secondary"
-            }
-          >
-            Let’s Talk
-          </NavLink>
-
-          <div className="flex items-center gap-4 mt-3 border-t pt-3 w-full justify-between">
-            <FaSearch className="text-primary" />
-            <select className="border border-primary rounded-[24px] px-2 py-1 text-sm">
-              <option>English</option>
-              <option>Arabic</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
+          <rect
+            x="0"
+            y="6"
+            height="2"
+            fill="white"
+            className="w-[12px] group-hover:w-[24px] transition-all duration-300 ease-out"
+          />
+          <g className="transform transition-transform duration-300 ease-out group-hover:translate-x-[12px]">
+            <g transform="translate(12,0)">
+              <path
+                d="M0 7 L -6 1 M0 7 L -6 13"
+                stroke="white"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+            </g>
+          </g>
+        </svg>
+      </span>
+    </button>
   );
 };
 
-export default Navbar;
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isContact =
+    location.pathname === "/contact" || location.pathname === "/valexity-contact";
+  const isHome = location.pathname === "/";
+
+  return (
+    <>
+      {/* ========================================================= */}
+      {/* TOP UTILITY HEADER (Deep Plum Midnight matching #af52de) */}
+      {/* ========================================================= */}
+      <div className="bg-[#170425] text-white text-xs py-2 px-4 sm:px-8 border-b border-[#af52de]/20">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+          {/* Direct Contacts */}
+          <div className="flex items-center gap-6 font-montserrat">
+            <a
+              href="tel:+13123004207"
+              className="flex items-center gap-2 hover:text-[#af52de] transition-colors"
+            >
+              <PhoneCall className="w-3.5 h-3.5 text-[#af52de]" />
+              <span>(312) 300-4207</span>
+            </a>
+            <a
+              href="mailto:info@valexity.com"
+              className="flex items-center gap-2 hover:text-[#af52de] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#af52de]" />
+              <span>info@valexity.com</span>
+            </a>
+            <span className="hidden lg:inline text-purple-200/50">
+              Hanover Park, IL 60133
+            </span>
+          </div>
+
+          {/* Quick Client Actions */}
+          <div className="flex items-center gap-4 font-montserrat">
+            <a
+              href="https://valexity.itclientportal.com/ClientPortal/Login.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-[#af52de] transition-colors font-medium"
+            >
+              <ExternalLink className="w-3 h-3 text-[#af52de]" />
+              <span>Client Portal</span>
+            </a>
+            <span className="text-[#af52de]/40">|</span>
+            <a
+              href="https://shop.valexity.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-[#af52de] transition-colors font-medium"
+            >
+              <span>Shop</span>
+            </a>
+            <span className="text-[#af52de]/40">|</span>
+            <a
+              href="https://valexitytech.flexpmts.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-[#af52de] hover:text-white transition-colors font-semibold"
+            >
+              <span>Pay Bill</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ========================================================= */}
+      {/* MAIN NAVIGATION BAR */}
+      {/* ========================================================= */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-[#edd5f8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex justify-between items-center">
+          {/* Valexity Official Logo */}
+          <Link
+            to="/"
+            aria-label="Valexity — go to homepage"
+            className="flex items-center gap-3 group"
+          >
+            <img
+              src="https://www.valexity.com/assets/valexitylogo.png"
+              alt="Valexity Technologies"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/assets/valexitylogo.png";
+              }}
+            />
+          </Link>
+
+          {/* Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center gap-8 font-medium text-[14px] font-montserrat">
+            <Link
+              to="/"
+              className={`transition ${isHome
+                ? "text-[#af52de] font-bold"
+                : "text-slate-700 hover:text-[#af52de]"
+                }`}
+            >
+              Home
+            </Link>
+
+            {/* Services Dropdown */}
+            <div className="relative group">
+              <a
+                href="/#services"
+                className="flex items-center gap-1 text-slate-700 hover:text-[#af52de] transition py-2"
+              >
+                Services
+                <ChevronDown className="w-4 h-4 text-[#af52de] group-hover:rotate-180 transition-transform" />
+              </a>
+
+              <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-[#edd5f8] p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                <a
+                  href="/#it-services"
+                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                >
+                  <p className="font-semibold text-[#af52de] text-sm">IT Services</p>
+                  <p className="text-xs text-slate-500">
+                    Security, Cloud, Managed & Print
+                  </p>
+                </a>
+                <a
+                  href="/#digital-services"
+                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                >
+                  <p className="font-semibold text-[#af52de] text-sm">
+                    Digital Services
+                  </p>
+                  <p className="text-xs text-slate-500">Website Design, APIs & Dev</p>
+                </a>
+                <a
+                  href="/#telecom-services"
+                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                >
+                  <p className="font-semibold text-[#af52de] text-sm">
+                    Telecom Services
+                  </p>
+                  <p className="text-xs text-slate-500">VOIP, Broadband & Cellular 5G</p>
+                </a>
+              </div>
+            </div>
+
+            <a
+              href="/#about"
+              className="text-slate-700 hover:text-[#af52de] transition"
+            >
+              About
+            </a>
+            <a
+              href="/#blogs"
+              className="text-slate-700 hover:text-[#af52de] transition"
+            >
+              Blogs
+            </a>
+
+            <Link
+              to="/contact"
+              className={`transition ${isContact
+                ? "text-[#af52de] font-bold"
+                : "text-slate-700 hover:text-[#af52de]"
+                }`}
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* Action CTA */}
+          <div className="hidden lg:flex items-center gap-3">
+            <Link to="/contact">
+              <ValexityArrowButton text="GET IN TOUCH" textSize="13px" />
+            </Link>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 text-slate-700 hover:text-[#af52de]"
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6 text-[#af52de]" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Dropdown */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-b border-[#edd5f8] px-6 py-5 space-y-4 shadow-lg font-montserrat">
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block ${isHome ? "font-bold text-[#af52de]" : "text-slate-700"
+                }`}
+            >
+              Home
+            </Link>
+            <a
+              href="/#services"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-slate-700"
+            >
+              Services (IT, Digital, Telecom)
+            </a>
+            <a
+              href="/#values"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-slate-700"
+            >
+              Our Values
+            </a>
+            <a
+              href="/#partners"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-slate-700"
+            >
+              Our Partners
+            </a>
+            <a
+              href="/#faq"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-slate-700"
+            >
+              FAQs
+            </a>
+            <Link
+              to="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block ${isContact ? "font-bold text-[#af52de]" : "text-slate-700"
+                }`}
+            >
+              Contact
+            </Link>
+            <div className="pt-2">
+              <a href="tel:+13123004207">
+                <ValexityArrowButton
+                  text="CALL (312) 300-4207"
+                  textSize="13px"
+                  className="w-full justify-center"
+                />
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+    </>
+  );
+}
