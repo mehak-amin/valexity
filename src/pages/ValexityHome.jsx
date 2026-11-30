@@ -635,7 +635,7 @@ export default function ValexityHome() {
     <div className="min-h-screen bg-white text-slate-800 font-montserrat selection:bg-[#af52de] selection:text-white overflow-x-hidden">
       <Navbar />
 
-      {/* ========================================================= */}
+
       {/* HERO SECTION (Original Content + 3D Robot Conveyor on Side) */}
       {/* ========================================================= */}
       <section className="relative px-6 md:px-12 lg:px-20 py-14 lg:py-24 bg-gradient-to-b from-[#faf3fd] via-white to-white overflow-hidden">
