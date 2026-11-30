@@ -5,6 +5,9 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ThreeHero3D from "../components/ThreeHero3D";
+import IsometricServicePillars from "../components/IsometricServicePillars";
+import FullPageAmbientBubbles from "../components/FullPageAmbientBubbles";
 import {
   Shield,
   Headphones,
@@ -633,14 +636,17 @@ export default function ValexityHome() {
       <Navbar />
 
       {/* ========================================================= */}
-      {/* HERO SECTION (valexity Structure with #af52de Branding) */}
+      {/* HERO SECTION (Original Content + 3D Robot Conveyor on Side) */}
       {/* ========================================================= */}
       <section className="relative px-6 md:px-12 lg:px-20 py-14 lg:py-24 bg-gradient-to-b from-[#faf3fd] via-white to-white overflow-hidden">
+        {/* Ambient Small Bubbles & Micro-dots Layer across Full Hero Section */}
+        {/* <FullPageAmbientBubbles /> */}
+
         {/* Background Rings in #af52de */}
         <PurpleBackgroundRings top="20px" left="-30px" opacity={0.08} />
 
-        <div className="max-w-7xl mx-auto flex flex-col 924:flex-row items-center justify-between gap-12 lg:gap-16 relative z-10">
-          {/* LEFT HERO CONTENT */}
+        <div className="max-w-7xl mx-auto flex flex-col 924:flex-row items-center justify-between gap-10  relative z-10">
+          {/* LEFT HERO CONTENT (Exact Original Content) */}
           <div className="flex-1 text-center 924:text-left space-y-6 max-w-2xl">
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-montserrat leading-[1.18] tracking-tight text-slate-900">
@@ -704,98 +710,9 @@ export default function ValexityHome() {
             </div>
           </div>
 
-          {/* RIGHT ASYMMETRIC COLLAGE (Styled identically to valexity Hero) */}
-          <div className="flex-1 w-full max-w-[15rem] sm:max-w-[18rem] md:max-w-md mx-auto relative">
-            <div className="relative w-full">
-              {/* Grid Layout (0.8fr / 1fr matching valexity) */}
-              <div className="grid grid-cols-[0.8fr_1fr] gap-2.5 items-stretch">
-                {/* Left Colored Blocks in Valexity Primary #af52de */}
-                <div className="flex flex-col gap-2.5 h-full">
-                  {/* Top Block: 99.9% Uptime */}
-                  <div className="bg-[#af52de] rounded-xl px-6 py-7 text-white flex-1 flex flex-col justify-center shadow-md">
-                    <h3 className="text-2xl sm:text-3xl font-extrabold font-montserrat leading-none">
-                      99.9%
-                    </h3>
-                    <p className="text-[10px] uppercase font-bold tracking-wider text-white/90 mt-1">
-                      Guaranteed Uptime
-                    </p>
-                    <p className="text-[12px] text-white/95 mt-1.5 leading-snug">
-                      Proactive IT & Cyber Defense
-                    </p>
-                  </div>
-
-                  {/* Bottom Block: Rapid Response */}
-                  <div className="bg-[#af52de] rounded-xl px-5 py-4 text-white flex items-center justify-between gap-2 shadow-md">
-                    <div>
-                      <h4 className="text-[12px] font-bold leading-tight uppercase tracking-wider">
-                        Rapid Response
-                      </h4>
-                      <p className="text-[11px] text-white/90 leading-tight mt-0.5">
-                        24/7 Dedicated Support
-                      </p>
-                    </div>
-                    <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
-                      <Zap className="w-4 h-4 text-white" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Image Block (Pure authentic photography replacing the Nationwide text) */}
-                <div className="rounded-xl border-2 border-[#af52de] overflow-hidden h-[180px] sm:h-[219px] shadow-md relative bg-slate-900">
-                  {heroImages.map((img, index) => (
-                    <img
-                      key={index}
-                      src={img.url}
-                      alt={img.alt}
-                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${index === heroSlide
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-105 pointer-events-none"
-                        }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* ROTATING CIRCULAR BADGE (valexity Style) */}
-              <div className="absolute -left-7 sm:-left-9 top-20 sm:top-24 w-18 h-18 sm:w-20 sm:h-20 flex items-center justify-center z-10 pointer-events-none">
-                <div className="relative w-full h-full rounded-full bg-[#170425] border-[6px] border-white shadow-xl flex items-center justify-center">
-                  <svg
-                    className="absolute w-[88%] h-[88%] animate-spin"
-                    style={{ animationDuration: "14s" }}
-                    viewBox="0 0 100 100"
-                  >
-                    <defs>
-                      <path
-                        id="valexityAf52deBadge"
-                        d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
-                      />
-                    </defs>
-                    <text
-                      fill="white"
-                      fontSize="7.5"
-                      fontWeight="bold"
-                      letterSpacing="2.2"
-                    >
-                      <textPath href="#valexityAf52deBadge" startOffset="0%">
-                        REDEFINING TECH • SMARTER • SAFER •
-                      </textPath>
-                    </text>
-                  </svg>
-                  <div className="w-6 h-6 rounded-full bg-[#af52de] flex items-center justify-center text-white text-[9px] font-black">
-                    VT
-                  </div>
-                </div>
-              </div>
-
-              {/* BOTTOM IMAGE (valexity Style) */}
-              <div className="mt-2.5 rounded-xl overflow-hidden h-[130px] sm:h-[144px] shadow-md relative bg-slate-900">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
-                  alt="Valexity Client Strategy & Support Team"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
+          {/* RIGHT SIDE: 3D ROBOT CONVEYOR (Seamless Continuous Background Flow) */}
+          <div className="flex-1 w-full max-w-lg lg:max-w-xl xl:max-w-2xl h-[440px] sm:h-[500px] lg:h-[560px] relative pointer-events-none -my-4 lg:-my-8">
+            <ThreeHero3D className="w-full h-full" />
           </div>
         </div>
       </section>
@@ -823,116 +740,9 @@ export default function ValexityHome() {
           </p>
         </div>
 
-        {/* 3 Main Service Cards */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-          {/* 1. IT Services */}
-          <div className="bg-white rounded-2xl p-8 border border-[#edd5f8] shadow-sm hover:shadow-2xl hover:border-[#af52de]/50 transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-[#af52de]/10 text-[#af52de] flex items-center justify-center mb-6 group-hover:bg-[#af52de] group-hover:text-white transition-colors duration-300 shadow-inner">
-                <Server className="w-7 h-7" />
-              </div>
-              <h3 className="text-2xl font-bold font-montserrat text-slate-900 group-hover:text-[#af52de] transition-colors mb-3">
-                IT Services
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6 font-montserrat">
-                Professional <strong className="text-[#af52de] font-semibold">IT services</strong> enhancing
-                efficiency optimizing systems ensuring seamless support.
-              </p>
-              <div className="space-y-2.5 border-t border-purple-50 pt-5">
-                {[
-                  "Cyber Security (Together)",
-                  "Managed Services (We create)",
-                  "Cloud Services (Brands)",
-                  "Print Services",
-                  "IT Procurement",
-                  "CO-Managed IT Services",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#af52de]" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4">
-              <a href="/it-services">
-                <ValexityArrowButton text="MORE IT SERVICES" textSize="12px" />
-              </a>
-            </div>
-          </div>
-
-          {/* 2. Digital Services */}
-          <div className="bg-white rounded-2xl p-8 border border-[#edd5f8] shadow-sm hover:shadow-2xl hover:border-[#af52de]/50 transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-[#af52de]/10 text-[#af52de] flex items-center justify-center mb-6 group-hover:bg-[#af52de] group-hover:text-white transition-colors duration-300 shadow-inner">
-                <Globe className="w-7 h-7" />
-              </div>
-              <h3 className="text-2xl font-bold font-montserrat text-slate-900 group-hover:text-[#af52de] transition-colors mb-3">
-                Digital Services
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6 font-montserrat">
-                Expert <strong className="text-[#af52de] font-semibold">digital services</strong> driving innovation
-                boosting engagement enhancing online presence.
-              </p>
-              <div className="space-y-2.5 border-t border-purple-50 pt-5">
-                {[
-                  "Website Design (Together)",
-                  "Api Integration (We create)",
-                  "Website Development (Brands)",
-                  "Custom Web Applications",
-                  "Responsive UI/UX Layouts",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#af52de]" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4">
-              <a href="/digital-services">
-                <ValexityArrowButton text="MORE DIGITAL SERVICES" textSize="12px" />
-              </a>
-            </div>
-          </div>
-
-          {/* 3. Telecom Services */}
-          <div className="bg-white rounded-2xl p-8 border border-[#edd5f8] shadow-sm hover:shadow-2xl hover:border-[#af52de]/50 transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-[#af52de]/10 text-[#af52de] flex items-center justify-center mb-6 group-hover:bg-[#af52de] group-hover:text-white transition-colors duration-300 shadow-inner">
-                <PhoneCall className="w-7 h-7" />
-              </div>
-              <h3 className="text-2xl font-bold font-montserrat text-slate-900 group-hover:text-[#af52de] transition-colors mb-3">
-                Telecom Services
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6 font-montserrat">
-                Reliable <strong className="text-[#af52de] font-semibold">telecom services</strong> ensuring
-                connectivity enhancing communication powering networks.
-              </p>
-              <div className="space-y-2.5 border-t border-purple-50 pt-5">
-                {[
-                  "VIOP (Together)",
-                  "Broadband (We create)",
-                  "Cellular/5G (Brands)",
-                  "Dedicated Fiber Networks",
-                  "Unified Cloud Telephony",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#af52de]" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4">
-              <a href="/telecom-services">
-                <ValexityArrowButton text="MORE TELECOM SERVICES" textSize="12px" />
-              </a>
-            </div>
-          </div>
+        {/* 3D Isometric Service Pillars with Interactive Hover Details */}
+        <div className="relative z-10">
+          <IsometricServicePillars />
         </div>
       </section>
 

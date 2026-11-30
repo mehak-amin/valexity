@@ -1,25 +1,25 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Navbar, { ValexityArrowButton } from "../components/Navbar";
+import { motion } from "framer-motion";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
   PhoneCall,
   Mail,
   MapPin,
-  ExternalLink,
-  ChevronDown,
-  ArrowRight,
-  Menu,
-  X,
   CheckCircle2,
-  Clock,
   Shield,
-  Zap,
-  Server,
+  ChevronDown,
   Headphones,
-  Send,
-  MessageSquare,
-  Sparkles,
+  TrendingUp,
+  Award,
+  Zap,
+  Activity,
+  Server,
+  Database,
+  Lock,
+  Radio,
+  ArrowRight,
+  Clock,
 } from "lucide-react";
 
 // Primary Brand Colors (#af52de)
@@ -36,7 +36,7 @@ const BRAND = {
 // Curved Underline in #af52de
 const PurpleCurvedUnderline = ({ className = "" }) => (
   <svg
-    className={`absolute left-0 bottom-[-16px] sm:bottom-[-20px] w-full h-[18px] sm:h-[22px] overflow-visible pointer-events-none ${className}`}
+    className={`absolute left-0 bottom-[-10px] sm:bottom-[-14px] w-full h-[14px] sm:h-[18px] overflow-visible pointer-events-none ${className}`}
     viewBox="0 0 250 60"
     preserveAspectRatio="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -95,62 +95,126 @@ const PurpleBackgroundRings = ({ top = "0px", left = "0px", opacity = 0.08 }) =>
   </div>
 );
 
-// Interest options matching Valexity offerings
-const interestOptions = [
-  "Managed IT Services",
+// Service offerings for dropdown matching Valexity services
+const serviceOptions = [
+  "OUR SERVICES IN DROP DOWN",
   "Cyber Security",
+  "Managed IT Services",
   "Cloud Services",
-  "Website Design & Dev",
-  "Telecom & VOIP",
+  "Print Services",
   "IT Procurement",
-  "General Inquiry",
+  "CO-Managed IT Services",
+  "VOIP",
+  "Broadband",
+  "Cellular",
+  "Website Design",
+  "API Integration",
 ];
 
-// Why Contact Us cards
-const whyContactCards = [
+// 3-Phase Framework Steps
+const supportFrameworkSteps = [
   {
+    id: 0,
+    title: "15-Minute Triage & Incident Dispatch",
+    desc: "Immediate senior US engineer response with zero automated bots or call queue delays.",
     icon: Headphones,
-    title: "Direct Engineer Access",
-    desc: "Speak directly with certified IT and cybersecurity specialists—not a call center script or bot.",
+    nodeGroup: [0, 3, 5],
   },
   {
-    icon: Zap,
-    title: "Guaranteed Rapid Response",
-    desc: "SLA-backed emergency turnaround times ensuring minimal downtime across all 6 served states.",
-  },
-  {
+    id: 1,
+    title: "Zero-Trust Threat Hardening",
+    desc: "Behavioral threat isolation, endpoint containment, and root-cause permanent mitigation.",
     icon: Shield,
-    title: "Security-First Guidance",
-    desc: "Every assessment and recommendation is engineered to protect your infrastructure, data, and compliance.",
+    nodeGroup: [1, 2, 4],
+  },
+  {
+    id: 2,
+    title: "Continuous SLA & Strategic Roadmap",
+    desc: "24/7/365 active SOC monitoring, immutable cloud backups, and executive vCIO technology guidance.",
+    icon: TrendingUp,
+    nodeGroup: [2, 6, 7],
   },
 ];
 
-// Contact FAQs
-const contactFaqs = [
+// Constellation Scatter Nodes
+const constellationNodes = [
   {
-    question: "What is your typical response time for support requests?",
-    answer:
-      "For emergency critical outages, our dedicated SLA provides guaranteed response within 15–30 minutes 24/7/365. Standard inquiries and onboarding requests are addressed within 1–2 business hours.",
+    id: 0,
+    size: "w-11 h-11",
+    icon: Radio,
+    top: "10%",
+    left: "35%",
+    defaultBg: "bg-[#170425]",
+    label: "NOC Telemetry",
   },
   {
-    question: "Do you provide on-site support or only remote IT services?",
-    answer:
-      "We provide both! Valexity combines 24/7 proactive remote monitoring and helpdesk intake with scheduled and dispatch on-site field engineering across Illinois, Minnesota, Florida, California, Indiana, and Texas.",
+    id: 1,
+    size: "w-18 h-18 sm:w-20 sm:h-20",
+    icon: Award,
+    top: "35%",
+    left: "15%",
+    defaultBg: "bg-[#af52de]",
+    label: "Security Standard",
   },
   {
-    question: "Can I use this form for urgent after-hours emergencies?",
-    answer:
-      "Yes, all form submissions route to our on-call SOC & NOC dispatch. However, for immediate critical outages, we strongly recommend calling our 24/7 support line directly at (312) 300-4207.",
+    id: 2,
+    size: "w-18 h-18 sm:w-20 sm:h-20",
+    icon: Shield,
+    top: "18%",
+    left: "80%",
+    defaultBg: "bg-[#af52de]",
+    label: "Zero-Trust SOC",
   },
   {
-    question: "How does the initial onboarding or consultation work?",
-    answer:
-      "We start with a comprehensive, zero-obligation IT & security posture assessment. We inspect your existing network, endpoints, backups, and licensing, then deliver a clear roadmap with transparent pricing.",
+    id: 3,
+    size: "w-12 h-12",
+    icon: Activity,
+    top: "32%",
+    left: "46%",
+    defaultBg: "bg-[#170425]",
+    label: "Live Telemetry",
+  },
+  {
+    id: 4,
+    size: "w-16 h-16 sm:w-18 sm:h-18",
+    icon: Zap,
+    top: "54%",
+    left: "64%",
+    defaultBg: "bg-[#af52de]",
+    label: "Rapid SLA",
+  },
+  {
+    id: 5,
+    size: "w-12 h-12",
+    icon: Server,
+    top: "66%",
+    left: "18%",
+    defaultBg: "bg-[#170425]",
+    label: "Cloud Core",
+  },
+  {
+    id: 6,
+    size: "w-12 h-12",
+    icon: Database,
+    top: "72%",
+    left: "76%",
+    defaultBg: "bg-[#170425]",
+    label: "Immutable Backups",
+  },
+  {
+    id: 7,
+    size: "w-11 h-11",
+    icon: Lock,
+    top: "54%",
+    left: "92%",
+    defaultBg: "bg-[#170425]",
+    label: "Endpoint EDR",
   },
 ];
 
 export default function ValexityContact() {
-  const [selectedInterest, setSelectedInterest] = useState("Managed IT Services");
+  const [selectedInterest, setSelectedInterest] = useState("OUR SERVICES IN DROP DOWN");
+  const [activeFrameworkStep, setActiveFrameworkStep] = useState(1);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -160,7 +224,6 @@ export default function ValexityContact() {
     agreeSms: false,
   });
   const [submitted, setSubmitted] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -176,47 +239,99 @@ export default function ValexityContact() {
       <Navbar />
 
       {/* ========================================================= */}
-      {/* HERO BANNER SECTION (Matching Headset Banner in Reference) */}
+      {/* 1. HERO BANNER SECTION (Exact Reference: media_1796055950305_93af1619.jpg) */}
       {/* ========================================================= */}
-      <section className="pt-8 sm:pt-12 pb-6 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[240px] sm:h-[300px] md:h-[340px] group bg-slate-900">
-          {/* Authentic Call Center / Support Team Photography */}
+      <section className="pt-6 sm:pt-10 pb-4 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[190px] sm:h-[240px] md:h-[270px] bg-[#170425] border border-purple-900/30">
+          {/* Seamless High-Resolution Modern Tech Collaboration Background */}
           <img
-            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80"
-            alt="Valexity Tech Support Team"
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+            alt="Valexity Technology Experts"
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center]"
           />
 
-          {/* Dark Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/75 flex flex-col justify-between p-6 sm:p-10 md:p-12 text-white">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-semibold w-max text-purple-200">
-              <span className="w-2 h-2 rounded-full bg-[#af52de] animate-pulse" />
-              <span>We're Here For You 24/7/365</span>
-            </div>
+          {/* Soft ambient gradient overlay to blend into brand purple & enhance text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-950/20 to-black/35 pointer-events-none" />
 
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-montserrat text-white uppercase drop-shadow-md">
-                  CONTACT US
-                </h1>
-                <p className="text-purple-200/90 text-xs sm:text-sm font-medium mt-1">
-                  Home &gt; Contact Us
-                </p>
+          {/* SVG Purple Swoop Overlays */}
+          <svg
+            className="absolute inset-0 w-full h-full pointer-events-none"
+            viewBox="0 0 1000 320"
+            preserveAspectRatio="none"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="purpleBannerSwoop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#7e22ce" />
+                <stop offset="50%" stopColor="#681b99" />
+                <stop offset="100%" stopColor="#4a0e70" />
+              </linearGradient>
+              <linearGradient id="purpleEdgeGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#c084fc" stopOpacity="0.8" />
+                <stop offset="50%" stopColor="#d978fc" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#7e22ce" stopOpacity="0.4" />
+              </linearGradient>
+            </defs>
+
+            {/* Main Left Purple Swoop */}
+            <path
+              d="M 0,0 L 320,0 C 370,80 410,160 480,240 C 505,270 525,300 545,320 L 0,320 Z"
+              fill="url(#purpleBannerSwoop)"
+            />
+            {/* Glowing Edge Border Line */}
+            <path
+              d="M 320,0 C 370,80 410,160 480,240 C 505,270 525,300 545,320"
+              stroke="url(#purpleEdgeGlow)"
+              strokeWidth="3.5"
+              fill="none"
+            />
+
+            {/* Bottom Right Corner Purple Accent Swoop */}
+            <path
+              d="M 850,320 C 920,320 970,290 1000,240 L 1000,320 Z"
+              fill="url(#purpleBannerSwoop)"
+            />
+            <path
+              d="M 850,320 C 920,320 970,290 1000,240"
+              stroke="url(#purpleEdgeGlow)"
+              strokeWidth="3"
+              fill="none"
+            />
+          </svg>
+
+          {/* Banner Content Layer */}
+          <div className="relative z-10 w-full h-full flex flex-col justify-between p-6 sm:p-8 md:p-10">
+            {/* Top Row: Pill on the left, Valexity Logo on the right */}
+            <div className="flex items-center justify-between">
+              {/* Frosted Glass Pill Badge */}
+              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-1.5 rounded-full border border-white/20 text-[11px] sm:text-xs font-semibold text-white shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-[#d978fc] shadow-[0_0_8px_#d978fc]" />
+                <span>We're Here For You 24/7/365</span>
               </div>
 
-              {/* White Valexity Logo in Bottom Right of Banner */}
-              <div className="hidden sm:block">
+              {/* Top-Right Valexity Logo */}
+              <div className="drop-shadow-lg">
                 <img
                   src="https://www.valexity.com/assets/valexitylogowhite.png"
-                  alt="Valexity Logo"
-                  className="h-8 md:h-10 w-auto object-contain opacity-85 hover:opacity-100 transition-opacity"
+                  alt="Valexity Technologies"
+                  className="h-6 sm:h-8 md:h-9 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "https://www.valexity.com/assets/valexitylogo.png";
-                    e.currentTarget.className = "h-8 md:h-10 w-auto object-contain brightness-0 invert opacity-85";
+                    e.currentTarget.className =
+                      "h-6 sm:h-8 md:h-9 w-auto object-contain brightness-0 invert opacity-95";
                   }}
                 />
               </div>
+            </div>
+
+            {/* Bottom-Left: CONTACT US & Breadcrumb */}
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight font-montserrat text-white uppercase drop-shadow-md">
+                CONTACT US
+              </h1>
+
             </div>
           </div>
         </div>
@@ -225,7 +340,7 @@ export default function ValexityContact() {
       {/* ========================================================= */}
       {/* SECTION HEADING & INTRO */}
       {/* ========================================================= */}
-      <section className="pt-8 pb-12 px-6 md:px-12 text-center max-w-4xl mx-auto relative">
+      <section className="pt-6 sm:pt-8 pb-10 px-6 md:px-12 text-center max-w-4xl mx-auto relative">
         <PurpleBackgroundRings top="-20px" left="5%" opacity={0.06} />
 
         <div className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-widest text-[#af52de] mb-3">
@@ -248,11 +363,11 @@ export default function ValexityContact() {
       </section>
 
       {/* ========================================================= */}
-      {/* SPLIT CONTACT BOX (Directly Matching Reference Image) */}
+      {/* ORIGINAL SPLIT CONTACT BOX FORM */}
       {/* ========================================================= */}
       <section className="pb-20 px-4 sm:px-8 max-w-7xl mx-auto relative z-10">
         <div className="bg-white rounded-3xl shadow-2xl border border-[#edd5f8] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          
+
           {/* LEFT SIDE: Deep Purple Gradient Info Card (5 cols) */}
           <div className="lg:col-span-5 bg-gradient-to-br from-[#af52de] via-[#8529b3] to-[#2a0942] p-8 sm:p-10 md:p-12 text-white flex flex-col justify-between relative overflow-hidden">
             {/* Watermark Rings */}
@@ -267,7 +382,7 @@ export default function ValexityContact() {
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold font-montserrat mt-4 leading-tight">
                   Let's discuss something{" "}
-                  <span className="text-[#FFB800] underline decoration-[#FFB800]/40">
+                  <span className="text-[#d978fc] underline decoration-[#d978fc]/40">
                     cool
                   </span>{" "}
                   together
@@ -341,7 +456,7 @@ export default function ValexityContact() {
             {/* Bottom Rapid Response Badge */}
             <div className="pt-8 border-t border-white/15 mt-8 relative z-10 flex items-center justify-between text-xs text-purple-200">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#FFB800]" />
+                <Clock className="w-4 h-4 text-[#d978fc]" />
                 <span className="font-semibold">Fast & Guaranteed Response</span>
               </div>
               <span className="font-bold text-white">IL • MN • FL • CA • IN • TX</span>
@@ -370,26 +485,29 @@ export default function ValexityContact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Interest Picker */}
+                {/* Service Dropdown Selector */}
                 <div>
-                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-2.5">
+                  <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-2">
                     I'm interested in...
                   </label>
-                  <div className="flex flex-wrap gap-2">
-                    {interestOptions.map((opt, i) => (
-                      <button
-                        type="button"
-                        key={i}
-                        onClick={() => setSelectedInterest(opt)}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                          selectedInterest === opt
-                            ? "bg-[#af52de] text-white shadow-md shadow-[#af52de]/30 scale-[1.02]"
-                            : "bg-[#faf3fd] text-slate-700 hover:bg-[#edd5f8] border border-[#edd5f8]"
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
+                  <div className="relative">
+                    <select
+                      value={selectedInterest}
+                      onChange={(e) => setSelectedInterest(e.target.value)}
+                      className="w-full appearance-none bg-[#7e22ce] hover:bg-[#6b21a8] text-white px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-md focus:outline-none pr-10 transition-colors"
+                    >
+                      {serviceOptions.map((opt, i) => (
+                        <option
+                          key={i}
+                          value={opt}
+                          disabled={i === 0}
+                          className="bg-white text-slate-800 font-medium py-1.5"
+                        >
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-white absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -454,7 +572,7 @@ export default function ValexityContact() {
                   </div>
                 </div>
 
-                {/* Legal Compliance Checkboxes (Exact wording from Valexity original site) */}
+                {/* Legal Compliance Checkboxes */}
                 <div className="space-y-3 pt-2 text-xs text-slate-600 font-montserrat">
                   <label className="flex items-start gap-2.5 cursor-pointer">
                     <input
@@ -522,389 +640,126 @@ export default function ValexityContact() {
       </section>
 
       {/* ========================================================= */}
-      {/* WHY CONTACT US (Mashar Style 3-Card Grid) */}
+      {/* 3. 3-STEP FRAMEWORK & CONSTELLATION NODES */}
       {/* ========================================================= */}
-      <section className="py-16 px-6 md:px-12 bg-[#faf3fd]/40 relative border-t border-[#edd5f8]/50">
+      <section className="py-20 px-4 sm:px-8 max-w-7xl mx-auto  bg-gradient-to-b from-white via-slate-50/70 to-white relative overflow-hidden border-t border-[#edd5f8]/50">
         <PurpleBackgroundRings top="10%" left="80%" opacity={0.06} />
 
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-              Client First Commitment
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="mb-12 sm:mb-14">
+            <span className="text-xs uppercase font-extrabold tracking-widest text-[#af52de] block mb-2 font-montserrat">
+              Our Support & Resolution Framework
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 font-montserrat">
-              Why Connect With Valexity?
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-montserrat text-slate-900 leading-tight">
+              This is how rapid response begins and how your enterprise IT succeeds.
             </h3>
-            <p className="text-slate-600 text-sm mt-2 font-montserrat">
-              Proactive partnerships that protect and accelerate your daily business operations.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {whyContactCards.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <div
-                  key={i}
-                  className="bg-white rounded-2xl p-7 border border-[#edd5f8] shadow-sm hover:shadow-xl hover:border-[#af52de]/40 hover:-translate-y-1 transition-all duration-300 group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#af52de]/10 flex items-center justify-center text-[#af52de] mb-5 group-hover:bg-[#af52de] group-hover:text-white transition-colors">
-                    <Icon className="w-6 h-6" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* LEFT SIDE: 3 Interactive Stacked Process Cards */}
+            <div className="lg:col-span-6 space-y-5">
+              {supportFrameworkSteps.map((step, idx) => {
+                const isActive = activeFrameworkStep === idx;
+                const Icon = step.icon;
+
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => setActiveFrameworkStep(idx)}
+                    onMouseEnter={() => setActiveFrameworkStep(idx)}
+                    className={`w-full rounded-2xl p-6 sm:p-7 relative flex items-center gap-5 cursor-pointer transition-all duration-300 ${isActive
+                      ? "bg-white shadow-2xl border border-slate-200/70 sm:translate-x-2"
+                      : "bg-white/90 hover:bg-white shadow-sm hover:shadow-md border border-slate-200/50"
+                      }`}
+                  >
+                    <div
+                      className={`absolute left-0 top-3 bottom-3 w-2 rounded-r-full transition-all duration-300 ${isActive
+                        ? "bg-[#af52de] shadow-md shadow-[#af52de]/40"
+                        : "bg-[#170425]"
+                        }`}
+                    />
+
+                    <div
+                      className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${isActive
+                        ? "bg-purple-50 text-[#af52de] ring-4 ring-[#af52de]/20"
+                        : "bg-slate-100 text-slate-600"
+                        }`}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+
+                    <div className="space-y-1">
+                      <h4
+                        className={`text-base sm:text-lg font-extrabold font-montserrat transition-colors ${isActive ? "text-[#af52de]" : "text-slate-900"
+                          }`}
+                      >
+                        {step.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-500 font-montserrat leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h4 className="text-lg font-bold text-slate-900 mb-2 font-montserrat group-hover:text-[#af52de] transition-colors">
-                    {c.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-montserrat">
-                    {c.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                );
+              })}
+            </div>
 
-      {/* ========================================================= */}
-      {/* DIRECT CLIENT PORTALS RIBBON */}
-      {/* ========================================================= */}
-      <section className="py-14 px-6 md:px-12 bg-gradient-to-r from-[#af52de] via-[#ba68e8] to-[#9a35cc] text-white shadow-inner">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <div>
-            <h3 className="text-xl sm:text-2xl font-extrabold font-montserrat leading-tight">
-              Already a Valexity Client?
-            </h3>
-            <p className="text-xs sm:text-sm text-purple-100 mt-1 font-montserrat">
-              Access your ticket management, hardware purchasing portal, and payments online.
-            </p>
-          </div>
+            {/* RIGHT SIDE: Interactive Constellation Nodes on Pedestals */}
+            <div className="lg:col-span-6 relative min-h-[400px] sm:min-h-[460px] flex items-center justify-center p-2">
+              <div className="relative w-full max-w-lg h-[390px] sm:h-[440px]">
+                {constellationNodes.map((node) => {
+                  const NodeIcon = node.icon;
+                  const isHighlighted = supportFrameworkSteps[
+                    activeFrameworkStep
+                  ].nodeGroup.includes(node.id);
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="https://valexity.itclientportal.com/ClientPortal/Login.aspx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-white text-[#2a0942] font-bold text-xs hover:bg-[#faf3fd] transition-all shadow-md flex items-center gap-1.5"
-            >
-              <span>Client Portal</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+                  return (
+                    <div
+                      key={node.id}
+                      style={{ top: node.top, left: node.left }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer"
+                    >
+                      <motion.div
+                        animate={{
+                          y: [0, -18, 0],
+                        }}
+                        transition={{
+                          duration: 0.7 + (node.id % 3) * 0.12,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: (node.id * 0.08) % 0.4,
+                        }}
+                        className={`${node.size} rounded-full flex items-center justify-center text-white transition-all duration-300 shadow-xl ${isHighlighted
+                          ? "bg-gradient-to-br from-[#af52de] to-[#7e22ce] text-white scale-110 ring-4 ring-[#af52de]/35 shadow-purple-500/40"
+                          : node.defaultBg
+                          }`}
+                      >
+                        <NodeIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                      </motion.div>
 
-            <a
-              href="https://shop.valexity.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold text-xs hover:bg-white hover:text-[#2a0942] transition-all shadow-md"
-            >
-              Hardware Shop
-            </a>
+                      <div
+                        className={`h-[2px] rounded-full mt-2.5 transition-all duration-300 ${isHighlighted
+                          ? "w-14 sm:w-16 bg-[#af52de]"
+                          : "w-8 sm:w-12 bg-slate-300/80"
+                          }`}
+                      />
 
-            <a
-              href="https://valexitytech.flexpmts.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold text-xs hover:bg-white hover:text-[#2a0942] transition-all shadow-md"
-            >
-              Pay Bill Online
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* CONTACT FAQS SECTION */}
-      {/* ========================================================= */}
-      <section id="faq" className="py-20 px-6 md:px-12 lg:px-20 bg-white relative">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-              Common Questions
-            </span>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-montserrat">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-slate-600 text-sm mt-2 font-montserrat">
-              Everything you need to know about contacting and partnering with Valexity.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {contactFaqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="border border-[#edd5f8] rounded-2xl overflow-hidden transition-all duration-200"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                  className="w-full p-5 text-left font-bold text-sm sm:text-base text-slate-900 flex justify-between items-center hover:bg-[#faf3fd] transition-colors"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#af52de] transition-transform duration-300 ${
-                      openFaq === idx ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed font-montserrat border-t border-[#edd5f8]/50 bg-white">
-                    {faq.answer}
-                  </div>
-                )}
+                      <span className="text-[10px] font-bold text-slate-600 mt-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                        {node.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* COMPREHENSIVE FOOTER */}
+      {/* 4. REUSABLE GLOBAL FOOTER */}
       {/* ========================================================= */}
-      <footer className="bg-[#170425] text-slate-300 pt-16 pb-12 px-6 md:px-12 lg:px-20 border-t border-[#af52de]/20 font-montserrat">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#af52de]/15">
-          {/* Col 1 & 2: Company Description & Contacts */}
-          <div className="lg:col-span-2 space-y-4">
-            <a aria-label="Valexity — go to homepage" href="/" className="inline-block group">
-              <img
-                src="https://www.valexity.com/assets/valexitylogowhite.png"
-                alt="Valexity Technologies"
-                className="h-10 sm:h-11 w-auto object-contain transition-opacity duration-300 opacity-90 group-hover:opacity-100"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "https://www.valexity.com/assets/valexitylogo.png";
-                  e.currentTarget.className = "h-10 sm:h-11 w-auto object-contain brightness-0 invert opacity-90";
-                }}
-              />
-            </a>
-
-            <p className="text-xs sm:text-sm text-purple-200/80 font-montserrat max-w-sm leading-relaxed">
-              Valexity Technologies is an IT Managed Services company that offers solutions and support to businesses.
-            </p>
-
-            <div className="space-y-2 pt-2 text-xs text-purple-200/90 font-montserrat">
-              <a
-                href="https://maps.app.goo.gl/qAKEUZfhkqXEAcmB9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-2.5 hover:text-white transition"
-              >
-                <MapPin className="w-4 h-4 text-[#af52de] shrink-0 mt-0.5" />
-                <span>
-                  Valexity Technologies
-                  <br />
-                  3855 County Farm Road
-                  <br />
-                  Hanover Park, IL 60133
-                </span>
-              </a>
-
-              <a
-                href="tel:+13123004207"
-                className="flex items-center gap-2.5 hover:text-white transition pt-1"
-              >
-                <PhoneCall className="w-4 h-4 text-[#af52de] shrink-0" />
-                <span>(312) 300-4207</span>
-              </a>
-
-              <a
-                href="mailto:info@valexity.com"
-                className="flex items-center gap-2.5 hover:text-white transition"
-              >
-                <Mail className="w-4 h-4 text-[#af52de] shrink-0" />
-                <span>info@valexity.com</span>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3 pt-3">
-              <a
-                href="https://www.linkedin.com/company/valexitytechnologies"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors text-xs font-bold"
-                aria-label="Valexity on LinkedIn"
-              >
-                In
-              </a>
-              <a
-                href="https://www.facebook.com/ValexityTechnologies/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors text-xs font-bold"
-                aria-label="Valexity on Facebook"
-              >
-                Fb
-              </a>
-              <a
-                href="https://www.instagram.com/valexity_technologies/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors text-xs font-bold"
-                aria-label="Valexity on Instagram"
-              >
-                Ig
-              </a>
-            </div>
-          </div>
-
-          {/* Col 3: Services */}
-          <div>
-            <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
-              Services
-            </h4>
-            <ul className="space-y-2.5 text-xs text-purple-200/80">
-              <li>
-                <a href="/#it-services" className="hover:text-white transition">
-                  IT Services
-                </a>
-              </li>
-              <li>
-                <a href="/cyber-security" className="hover:text-white transition">
-                  Cyber Security
-                </a>
-              </li>
-              <li>
-                <a href="/managed-it-services" className="hover:text-white transition">
-                  Managed IT Services
-                </a>
-              </li>
-              <li>
-                <a href="/cloud-services" className="hover:text-white transition">
-                  Cloud Services
-                </a>
-              </li>
-              <li>
-                <a href="/print-services" className="hover:text-white transition">
-                  Print Services
-                </a>
-              </li>
-              <li>
-                <a href="/it-procurement" className="hover:text-white transition">
-                  IT Procurement
-                </a>
-              </li>
-              <li>
-                <a href="/co-managed-it-services" className="hover:text-white transition">
-                  CO-Managed IT
-                </a>
-              </li>
-              <li>
-                <a href="/website-design-services" className="hover:text-white transition">
-                  Website Design
-                </a>
-              </li>
-              <li>
-                <a href="/voip-services" className="hover:text-white transition">
-                  VOIP Telecom
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Quick Links */}
-          <div>
-            <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-xs text-purple-200/80">
-              <li>
-                <a
-                  href="https://valexity.itclientportal.com/ClientPortal/Login.aspx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition flex items-center gap-1 text-[#d978fc] font-semibold"
-                >
-                  <span>Client Portal</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://shop.valexity.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
-                >
-                  Shop
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://valexitytech.flexpmts.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
-                >
-                  Pay Bill
-                </a>
-              </li>
-              <li>
-                <a href="/blogs" className="hover:text-white transition">
-                  Blogs
-                </a>
-              </li>
-              <li>
-                <a href="/sitemap" className="hover:text-white transition">
-                  Sitemap
-                </a>
-              </li>
-              <li>
-                <a href="/referral" className="hover:text-white transition">
-                  Referral Program
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 5: Legal & Compliance */}
-          <div>
-            <h4 className="text-white font-bold font-montserrat text-sm mb-4 uppercase tracking-wider">
-              Legal
-            </h4>
-            <ul className="space-y-2.5 text-xs text-purple-200/80">
-              <li>
-                <a href="/privacy-policy" className="hover:text-white transition">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="/terms-conditions" className="hover:text-white transition">
-                  Terms & Conditions
-                </a>
-              </li>
-              <li>
-                <a href="/msa" className="hover:text-white transition">
-                  Master Services Agreement
-                </a>
-              </li>
-              <li>
-                <a href="/sms-privacy-policy" className="hover:text-white transition">
-                  SMS Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="/sms-terms-conditions" className="hover:text-white transition">
-                  SMS Terms & Conditions
-                </a>
-              </li>
-              <li>
-                <a href="/accessibility" className="hover:text-white transition">
-                  Accessibility
-                </a>
-              </li>
-              <li>
-                <a href="/do-not-sell" className="hover:text-white transition">
-                  Do Not Sell My Info
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-purple-200/60 font-montserrat">
-          <p>© {new Date().getFullYear()} Valexity Technologies. All Rights Reserved.</p>
-          <p>Managed IT, Cybersecurity & Telecom Nationwide.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
