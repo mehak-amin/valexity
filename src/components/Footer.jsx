@@ -1,10 +1,22 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, PhoneCall, Mail, ExternalLink } from "lucide-react";
+import CookiePreferencesModal from "./CookiePreferencesModal";
 
 export default function Footer() {
+  const [cookieModalOpen, setCookieModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenCookieModal = () => setCookieModalOpen(true);
+    window.addEventListener("open-cookie-preferences", handleOpenCookieModal);
+    return () => {
+      window.removeEventListener("open-cookie-preferences", handleOpenCookieModal);
+    };
+  }, []);
+
   return (
-    <footer className="bg-[#170425] text-slate-300 pt-16 pb-12 px-6 md:px-12 lg:px-20 border-t border-[#af52de]/20 font-montserrat">
+    <>
+      <footer className="bg-[#170425] text-slate-300 pt-16 pb-12 px-6 md:px-12 lg:px-20 border-t border-[#af52de]/20 font-montserrat">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#af52de]/15">
         {/* Col 1 & 2: Company Description & Contacts */}
         <div className="lg:col-span-2 space-y-4">
@@ -70,28 +82,45 @@ export default function Footer() {
               href="https://www.linkedin.com/company/valexitytechnologies"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-[#af52de] hover:border-[#af52de] hover:text-white transition-all"
               aria-label="Valexity on LinkedIn"
             >
-              In
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
             </a>
             <a
               href="https://www.facebook.com/ValexityTechnologies/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-[#af52de] hover:border-[#af52de] hover:text-white transition-all"
               aria-label="Valexity on Facebook"
             >
-              Fb
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
             </a>
             <a
               href="https://www.instagram.com/valexity_technologies/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#af52de] hover:text-white transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-[#af52de] hover:border-[#af52de] hover:text-white transition-all"
               aria-label="Valexity on Instagram"
             >
-              Ig
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
             </a>
           </div>
         </div>
@@ -103,44 +132,44 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2.5 text-xs text-purple-200/80">
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/it-services" className="hover:text-white transition">
                 IT Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/cyber-security" className="hover:text-white transition">
                 Cyber Security
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/managed-it-services" className="hover:text-white transition">
                 Managed IT Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/cloud-services" className="hover:text-white transition">
                 Cloud Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/print-services" className="hover:text-white transition">
                 Print Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#it-services" className="hover:text-white transition">
+              <Link to="/it-procurement" className="hover:text-white transition">
                 IT Procurement
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#digital-services" className="hover:text-white transition">
+              <Link to="/digital-services" className="hover:text-white transition">
                 Digital Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#telecom-services" className="hover:text-white transition">
+              <Link to="/telecom-services" className="hover:text-white transition">
                 Telecom Services
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -183,9 +212,9 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/blogs" className="hover:text-white transition">
+              <Link to="/blogs" className="hover:text-white transition">
                 Blogs
-              </a>
+              </Link>
             </li>
             <li>
               <a
@@ -198,19 +227,19 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/referral" className="hover:text-white transition">
+              <Link to="/referral" className="hover:text-white transition">
                 Referral
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/locations" className="hover:text-white transition">
+              <Link to="/locations" className="hover:text-white transition">
                 Locations
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/careers" className="hover:text-white transition">
+              <Link to="/careers" className="hover:text-white transition">
                 Careers
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -222,39 +251,40 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2.5 text-xs text-purple-200/80">
             <li>
-              <a href="/privacy-policy" className="hover:text-white transition">
+              <Link to="/privacy-policy" className="hover:text-white transition">
                 Privacy Policy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/terms-and-conditions" className="hover:text-white transition">
-                Terms & Conditions
-              </a>
+              <Link to="/terms-and-conditions" className="hover:text-white transition">
+                Terms &amp; Conditions
+              </Link>
             </li>
             <li>
-              <a href="/master-service-agreement" className="hover:text-white transition">
+              <Link to="/master-service-agreement" className="hover:text-white transition">
                 MSA
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/sms-privacy-policy" className="hover:text-white transition">
+              <Link to="/sms-privacy-policy" className="hover:text-white transition">
                 SMS Privacy Policy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/sms-terms-and-conditions" className="hover:text-white transition">
-                SMS T&C
-              </a>
+              <Link to="/sms-terms-and-conditions" className="hover:text-white transition">
+                SMS T&amp;C
+              </Link>
             </li>
             <li>
-              <a href="/accessibility" className="hover:text-white transition">
+              <Link to="/accessibility" className="hover:text-white transition">
                 Accessibility
-              </a>
+              </Link>
             </li>
             <li className="pt-2">
               <button
-                onClick={() => alert("Preferences updated.")}
-                className="text-[11px] text-purple-300 hover:text-white underline text-left cursor-pointer"
+                type="button"
+                onClick={() => setCookieModalOpen(true)}
+                className="text-[11px] text-purple-300 hover:text-white underline text-left inline-block cursor-pointer"
               >
                 Do Not Sell or Share My Personal Info
               </button>
@@ -271,6 +301,12 @@ export default function Footer() {
           <span>California</span>•<span>Indiana</span>•<span>Texas</span>
         </p>
       </div>
-    </footer>
+      </footer>
+
+      <CookiePreferencesModal
+        isOpen={cookieModalOpen}
+        onClose={() => setCookieModalOpen(false)}
+      />
+    </>
   );
 }

@@ -203,8 +203,11 @@ export default function IsometricServicePillars() {
 
   return (
     <div className="relative w-full mx-auto py-6 px-4 sm:px-6">
-      {/* 3 Compact Cards Side-by-Side (Curved Upper White Wave, Compact Height) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch relative">
+      {/* 3 Compact Cards Side-by-Side (Smooth Gapless Hover & Curved Upper White Wave) */}
+      <div
+        onMouseLeave={() => setHoveredCard(null)}
+        className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch relative"
+      >
         {cards.map((card) => {
           // Theme Header active when hovered OR by default on center card
           const isThemeHeader = hoveredCard
@@ -217,28 +220,37 @@ export default function IsometricServicePillars() {
             <div
               key={card.id}
               onMouseEnter={() => setHoveredCard(card.id)}
-              onMouseLeave={() => setHoveredCard(null)}
-              className={`relative rounded-[28px] border-2 transition-transform duration-150 ease-out flex flex-col justify-between overflow-hidden ${isThemeHeader
-                  ? "bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] border-[#af52de] shadow-[0_18px_40px_-8px_rgba(175,82,222,0.30)] -translate-y-1.5"
-                  : "bg-white border-slate-200/90 shadow-sm hover:border-[#af52de]/60 hover:shadow-md"
-                }`}
+              className={`relative rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
+                isThemeHeader
+                  ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
+                  : "border-slate-200/90 shadow-sm translate-y-0"
+              }`}
             >
               {/* ========================================================= */}
-              {/* TOP HEADER SECTION (Theme Colored instantly on hover) */}
+              {/* TOP HEADER SECTION (Smooth Crossfading Theme Layer)       */}
               {/* ========================================================= */}
-              <div className="relative p-5 pb-4 overflow-hidden">
-                {/* Ambient glow highlight when dark header is active */}
-                {isThemeHeader && (
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#af52de]/20 rounded-full blur-xl pointer-events-none" />
-                )}
+              <div className="relative p-5 pb-7 overflow-hidden">
+                {/* Smooth crossfading dark purple gradient overlay */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
+                    isThemeHeader ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                {/* Ambient glow highlight */}
+                <div
+                  className={`absolute top-0 right-0 w-36 h-36 bg-[#af52de]/25 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
+                    isThemeHeader ? "opacity-100" : "opacity-0"
+                  }`}
+                />
 
                 {/* Top Row: Icon Badge + 3D Graphic */}
                 <div className="flex items-start justify-between relative z-10 mb-2">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0 ${isThemeHeader
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0 transition-colors duration-200 ${
+                      isThemeHeader
                         ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
                         : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
-                      }`}
+                    }`}
                   >
                     <IconComp className="w-4 h-4 stroke-[2.2]" />
                   </div>
@@ -247,37 +259,41 @@ export default function IsometricServicePillars() {
                   {card.renderVisual(isThemeHeader)}
                 </div>
 
-                {/* Title & Description (Instant text color switch, zero lag) */}
+                {/* Title & Description */}
                 <div className="relative z-10">
                   <h3
-                    className={`text-xl sm:text-[23px] font-black font-montserrat tracking-tight leading-tight mb-1.5 ${isThemeHeader ? "text-white" : "text-slate-900"
-                      }`}
+                    className={`text-xl sm:text-[23px] font-black font-montserrat tracking-tight leading-tight mb-1.5 transition-colors duration-200 ${
+                      isThemeHeader ? "text-white" : "text-slate-900"
+                    }`}
                   >
                     {card.title}
                   </h3>
                   <p
-                    className={`text-xs sm:text-[13px] font-montserrat leading-relaxed ${isThemeHeader ? "text-white/85" : "text-slate-600"
-                      }`}
+                    className={`text-xs sm:text-[13px] font-montserrat leading-relaxed transition-colors duration-200 ${
+                      isThemeHeader ? "text-white/85" : "text-slate-600"
+                    }`}
                   >
                     {card.subtitle}
                   </p>
 
-                  {/* Horizontal Accent Bar when Theme Header is active */}
+                  {/* Horizontal Accent Bar */}
                   <div
-                    className={`w-9 h-1 rounded-full mt-2.5 ${isThemeHeader ? "bg-[#af52de] opacity-100" : "bg-transparent opacity-0"
-                      }`}
+                    className={`w-9 h-1 rounded-full mt-2.5 bg-[#af52de] transition-opacity duration-300 ${
+                      isThemeHeader ? "opacity-100" : "opacity-0"
+                    }`}
                   />
                 </div>
               </div>
 
               {/* ========================================================= */}
-              {/* BOTTOM BODY: Prominent Curved Upper Arch (rounded-t-[30px]) */}
+              {/* BOTTOM BODY: Fixed Curved Geometry (Zero Height Jump)     */}
               {/* ========================================================= */}
               <div
-                className={`flex flex-col justify-between flex-1 ${isThemeHeader
-                    ? "bg-white rounded-t-[30px] sm:rounded-t-[34px] shadow-lg p-5 pt-4 -mt-2 relative z-20"
-                    : "bg-white p-5 pt-1"
-                  }`}
+                className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] sm:rounded-t-[32px] p-5 pt-5 -mt-4 relative z-20 transition-shadow duration-300 ${
+                  isThemeHeader
+                    ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
+                    : "border-t border-[#faf3fd]"
+                }`}
               >
                 {/* 6 Capability Checklist Points */}
                 <div className="space-y-2.5 mb-5">
@@ -298,13 +314,19 @@ export default function IsometricServicePillars() {
                 <div>
                   <Link
                     to={card.route}
-                    className={`w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group ${isThemeHeader
-                        ? "bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] text-white shadow-md shadow-[#af52de]/30"
+                    className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
+                      isThemeHeader
+                        ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
                         : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                      }`}
+                    }`}
                   >
-                    <span>{card.buttonText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    <span
+                      className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
+                        isThemeHeader ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                    <span className="relative z-10">{card.buttonText}</span>
+                    <ArrowRight className="relative z-10 w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>

@@ -5,6 +5,8 @@ import {
   Mail,
   ExternalLink,
   ChevronDown,
+  MapPin,
+  Briefcase,
   Menu,
   X,
 } from "lucide-react";
@@ -58,10 +60,47 @@ export const ValexityArrowButton = ({
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const location = useLocation();
 
   const isContact =
     location.pathname === "/contact" || location.pathname === "/valexity-contact";
+  const isServices =
+    location.pathname === "/services" ||
+    location.pathname === "/it-services" ||
+    location.pathname === "/cyber-security" ||
+    location.pathname === "/managed-it-services" ||
+    location.pathname === "/managed-services" ||
+    location.pathname === "/cloud-services" ||
+    location.pathname === "/print-services" ||
+    location.pathname === "/it-procurement" ||
+    location.pathname === "/co-managed-it-services" ||
+    location.pathname === "/co-managed-services" ||
+    location.pathname === "/digital-services" ||
+    location.pathname === "/website-design-services" ||
+    location.pathname === "/website-design" ||
+    location.pathname === "/api-integration-services" ||
+    location.pathname === "/api-integration" ||
+    location.pathname === "/website-development-services" ||
+    location.pathname === "/website-development" ||
+    location.pathname === "/telecom-services" ||
+    location.pathname === "/voip-services" ||
+    location.pathname === "/voip" ||
+    location.pathname === "/broadband-services" ||
+    location.pathname === "/broadband" ||
+    location.pathname === "/cellular-services" ||
+    location.pathname === "/cellular";
+  const isAbout =
+    location.pathname === "/about" ||
+    location.pathname === "/about-us" ||
+    location.pathname === "/locations" ||
+    location.pathname === "/location" ||
+    location.pathname === "/careers" ||
+    location.pathname === "/career";
+  const isBlogs =
+    location.pathname === "/blogs" ||
+    location.pathname.startsWith("/blogs/");
   const isHome = location.pathname === "/";
 
   return (
@@ -69,7 +108,7 @@ export default function Navbar() {
       {/* ========================================================= */}
       {/* TOP UTILITY HEADER (Deep Plum Midnight matching #af52de) */}
       {/* ========================================================= */}
-      <div className="bg-[#170425] text-white text-xs py-2 px-4 sm:px-8 border-b border-[#af52de]/20">
+      <div className="bg-[#170425] text-white text-xs py-2 px-6 md:px-12 lg:px-20 border-b border-[#af52de]/20">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           {/* Direct Contacts */}
           <div className="flex items-center gap-6 font-montserrat">
@@ -129,165 +168,301 @@ export default function Navbar() {
       {/* MAIN NAVIGATION BAR */}
       {/* ========================================================= */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-[#edd5f8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex justify-between items-center">
-          {/* Valexity Official Logo */}
-          <Link
-            to="/"
-            aria-label="Valexity — go to homepage"
-            className="flex items-center gap-3 group"
-          >
-            <img
-              src="https://www.valexity.com/assets/valexitylogo.png"
-              alt="Valexity Technologies"
-              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/assets/valexitylogo.png";
-              }}
-            />
-          </Link>
-
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9 font-semibold text-[16px] font-montserrat tracking-tight">
+        <div className="px-6 md:px-12 lg:px-20 py-3.5">
+          <div className="max-w-7xl mx-auto flex justify-between items-center">
+            {/* Valexity Official Logo */}
             <Link
               to="/"
-              className={`transition ${isHome
-                ? "text-[#af52de] font-bold"
-                : "text-slate-700 hover:text-[#af52de]"
-                }`}
+              aria-label="Valexity — go to homepage"
+              className="flex items-center gap-3 group"
             >
-              Home
+              <img
+                src="https://www.valexity.com/assets/valexitylogo.png"
+                alt="Valexity Technologies"
+                className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/assets/valexitylogo.png";
+                }}
+              />
             </Link>
 
-            {/* Services Dropdown */}
-            <div className="relative group">
-              <a
-                href="/#services"
-                className="flex items-center gap-1.5 text-slate-700 hover:text-[#af52de] transition py-2"
+            {/* Desktop Nav Links */}
+            <nav className="hidden lg:flex items-center gap-7 xl:gap-9 font-semibold text-[16px] font-montserrat tracking-tight">
+              <Link
+                to="/"
+                className={`transition ${isHome
+                  ? "text-[#af52de] font-bold"
+                  : "text-slate-700 hover:text-[#af52de]"
+                  }`}
               >
-                Services
-                <ChevronDown className="w-4 h-4 text-[#af52de] group-hover:rotate-180 transition-transform" />
-              </a>
+                Home
+              </Link>
 
-              <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-[#edd5f8] p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                <a
-                  href="/#it-services"
-                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+              {/* Services Dropdown */}
+              <div className="relative group">
+                <Link
+                  to="/services"
+                  className={`flex items-center gap-1.5 transition py-2 ${isServices
+                    ? "text-[#af52de] font-bold"
+                    : "text-slate-700 hover:text-[#af52de]"
+                    }`}
                 >
-                  <p className="font-semibold text-[#af52de] text-sm">IT Services</p>
-                  <p className="text-xs text-slate-500">
-                    Security, Cloud, Managed & Print
-                  </p>
-                </a>
-                <a
-                  href="/#digital-services"
-                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
-                >
-                  <p className="font-semibold text-[#af52de] text-sm">
-                    Digital Services
-                  </p>
-                  <p className="text-xs text-slate-500">Website Design, APIs & Dev</p>
-                </a>
-                <a
-                  href="/#telecom-services"
-                  className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
-                >
-                  <p className="font-semibold text-[#af52de] text-sm">
-                    Telecom Services
-                  </p>
-                  <p className="text-xs text-slate-500">VOIP, Broadband & Cellular 5G</p>
-                </a>
+                  Services
+                  <ChevronDown className="w-4 h-4 text-[#af52de] group-hover:rotate-180 transition-transform" />
+                </Link>
+
+                <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-[#edd5f8] p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                  <Link
+                    to="/it-services"
+                    className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">IT Services</p>
+                    <p className="text-xs text-slate-500">
+                      Security, Cloud, Managed & Print
+                    </p>
+                  </Link>
+                  <Link
+                    to="/digital-services"
+                    className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">
+                      Digital Services
+                    </p>
+                    <p className="text-xs text-slate-500">Website Design, APIs & Dev</p>
+                  </Link>
+                  <Link
+                    to="/telecom-services"
+                    className="block p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">
+                      Telecom Services
+                    </p>
+                    <p className="text-xs text-slate-500">VOIP, Broadband & Cellular 5G</p>
+                  </Link>
+                </div>
               </div>
+
+              {/* About Dropdown */}
+              <div className="relative group">
+                <Link
+                  to="/about"
+                  className={`flex items-center gap-1.5 transition py-2 ${isAbout
+                    ? "text-[#af52de] font-bold"
+                    : "text-slate-700 hover:text-[#af52de]"
+                    }`}
+                >
+                  About
+                  <ChevronDown className="w-4 h-4 text-[#af52de] group-hover:rotate-180 transition-transform" />
+                </Link>
+
+                <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-[#edd5f8] p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                  <Link
+                    to="/locations"
+                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                  >
+
+                    <div>
+                      <p className="font-semibold text-[#af52de] text-sm">Locations</p>
+                      <p className="text-xs text-slate-500">
+                        Chicago HQ &amp; Service Areas
+                      </p>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/careers"
+                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#faf3fd] transition"
+                  >
+
+                    <div>
+                      <p className="font-semibold text-[#af52de] text-sm">Careers</p>
+                      <p className="text-xs text-slate-500">
+                        Join the Valexity Team
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+              <Link
+                to="/blogs"
+                className={`transition ${isBlogs
+                  ? "text-[#af52de] font-bold"
+                  : "text-slate-700 hover:text-[#af52de]"
+                  }`}
+              >
+                Blogs
+              </Link>
+              <Link
+                to="/contact"
+                className={`transition ${isContact
+                  ? "text-[#af52de] font-bold"
+                  : "text-slate-700 hover:text-[#af52de]"
+                  }`}
+              >
+                Contact
+              </Link>
+            </nav>
+
+            {/* Action CTA */}
+            <div className="hidden lg:flex items-center gap-3">
+              <Link to="/contact">
+                <ValexityArrowButton text="GET IN TOUCH" textSize="14px" />
+              </Link>
             </div>
 
-            <a
-              href="/#about"
-              className="text-slate-700 hover:text-[#af52de] transition"
+            {/* Mobile Hamburger */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 text-slate-700 hover:text-[#af52de]"
+              aria-label="Toggle Navigation Menu"
             >
-              About
-            </a>
-            <a
-              href="/#blogs"
-              className="text-slate-700 hover:text-[#af52de] transition"
-            >
-              Blogs
-            </a>
-
-            <Link
-              to="/contact"
-              className={`transition ${isContact
-                ? "text-[#af52de] font-bold"
-                : "text-slate-700 hover:text-[#af52de]"
-                }`}
-            >
-              Contact
-            </Link>
-          </nav>
-
-          {/* Action CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Link to="/contact">
-              <ValexityArrowButton text="GET IN TOUCH" textSize="14px" />
-            </Link>
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6 text-[#af52de]" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
           </div>
-
-          {/* Mobile Hamburger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-700 hover:text-[#af52de]"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-[#af52de]" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
         </div>
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-[#edd5f8] px-6 py-5 space-y-4 shadow-lg font-montserrat text-base font-semibold">
+          <div className="lg:hidden bg-white border-b border-[#edd5f8] px-6 py-5 space-y-3 shadow-lg font-montserrat text-base font-semibold">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className={`block ${isHome ? "font-bold text-[#af52de]" : "text-slate-700"
+              className={`block py-1 ${isHome ? "font-bold text-[#af52de]" : "text-slate-700"
                 }`}
             >
               Home
             </Link>
-            <a
-              href="/#services"
+
+            {/* Mobile Services Dropdown (matches desktop nav) */}
+            <div>
+              <div className="flex items-center justify-between">
+                <Link
+                  to="/services"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-1 ${isServices ? "font-bold text-[#af52de]" : "text-slate-700"
+                    }`}
+                >
+                  Services
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((prev) => !prev)}
+                  aria-label="Toggle Services submenu"
+                  aria-expanded={mobileServicesOpen}
+                  className="p-2 -mr-2 text-[#af52de] hover:bg-[#faf3fd] rounded-lg transition cursor-pointer"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""
+                      }`}
+                  />
+                </button>
+              </div>
+              {mobileServicesOpen && (
+                <div className="mt-1.5 pl-4 space-y-2 border-l-2 border-[#edd5f8]">
+                  <Link
+                    to="/it-services"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#af52de] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">IT Services</p>
+                    <p className="text-xs font-normal text-slate-500">
+                      Security, Cloud, Managed &amp; Print
+                    </p>
+                  </Link>
+                  <Link
+                    to="/digital-services"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#af52de] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">Digital Services</p>
+                    <p className="text-xs font-normal text-slate-500">
+                      Website Design, APIs &amp; Dev
+                    </p>
+                  </Link>
+                  <Link
+                    to="/telecom-services"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#af52de] transition"
+                  >
+                    <p className="font-semibold text-[#af52de] text-sm">Telecom Services</p>
+                    <p className="text-xs font-normal text-slate-500">
+                      VOIP, Broadband &amp; Cellular 5G
+                    </p>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile About Dropdown (matches desktop nav) */}
+            <div>
+              <div className="flex items-center justify-between">
+                <Link
+                  to="/about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-1 ${isAbout ? "font-bold text-[#af52de]" : "text-slate-700"
+                    }`}
+                >
+                  About
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileAboutOpen((prev) => !prev)}
+                  aria-label="Toggle About submenu"
+                  aria-expanded={mobileAboutOpen}
+                  className="p-2 -mr-2 text-[#af52de] hover:bg-[#faf3fd] rounded-lg transition cursor-pointer"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${mobileAboutOpen ? "rotate-180" : ""
+                      }`}
+                  />
+                </button>
+              </div>
+              {mobileAboutOpen && (
+                <div className="mt-1.5 pl-4 space-y-2 border-l-2 border-[#edd5f8]">
+                  <Link
+                    to="/locations"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-start gap-2.5 py-1 hover:text-[#af52de] transition"
+                  >
+                    <div>
+                      <p className="font-semibold text-[#af52de] text-sm">Locations</p>
+                      <p className="text-xs font-normal text-slate-500">
+                        Chicago HQ &amp; Service Areas
+                      </p>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/careers"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-start gap-2.5 py-1 hover:text-[#af52de] transition"
+                  >
+                    <div>
+                      <p className="font-semibold text-[#af52de] text-sm">Careers</p>
+                      <p className="text-xs font-normal text-slate-500">
+                        Join the Valexity Team
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/blogs"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-slate-700"
+              className={`block py-1 ${isBlogs ? "font-bold text-[#af52de]" : "text-slate-700"
+                }`}
             >
-              Services (IT, Digital, Telecom)
-            </a>
-            <a
-              href="/#values"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-slate-700"
-            >
-              Our Values
-            </a>
-            <a
-              href="/#partners"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-slate-700"
-            >
-              Our Partners
-            </a>
-            <a
-              href="/#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-slate-700"
-            >
-              FAQs
-            </a>
+              Blogs
+            </Link>
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className={`block ${isContact ? "font-bold text-[#af52de]" : "text-slate-700"
+              className={`block py-1 ${isContact ? "font-bold text-[#af52de]" : "text-slate-700"
                 }`}
             >
               Contact

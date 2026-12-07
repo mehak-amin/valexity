@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ThreeHero3D from "../components/ThreeHero3D";
@@ -181,7 +178,7 @@ const valexityPartners = [
   {
     id: "img1",
     name: "Microsoft Azure",
-    src: "/assets/partners/img1.png",
+    src: "https://www.valexity.com/assets/partners/img1.png",
     render: () => (
       <div className="flex items-center gap-2">
         <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
@@ -195,7 +192,7 @@ const valexityPartners = [
   {
     id: "img2",
     name: "Office 365",
-    src: "/assets/partners/img2.png",
+    src: "https://www.valexity.com/assets/partners/img2.png",
     render: () => (
       <div className="flex items-center gap-2">
         <div className="grid grid-cols-2 gap-0.5 w-6 h-6 shrink-0">
@@ -211,7 +208,7 @@ const valexityPartners = [
   {
     id: "img5",
     name: "T-Mobile",
-    src: "/assets/partners/img5.png",
+    src: "https://www.valexity.com/assets/partners/img5.png",
     render: () => (
       <div className="flex items-center gap-1 font-black text-xl tracking-wider text-[#E20074]">
         <span>T</span>
@@ -224,7 +221,7 @@ const valexityPartners = [
   {
     id: "img6",
     name: "Cisco Meraki",
-    src: "/assets/partners/img6.png",
+    src: "https://www.valexity.com/assets/partners/img6.png",
     render: () => (
       <div className="flex flex-col items-center leading-none">
         <span className="text-[10px] font-black tracking-widest text-slate-800">CISCO</span>
@@ -235,7 +232,7 @@ const valexityPartners = [
   {
     id: "img7",
     name: "Datto",
-    src: "/assets/partners/img7.png",
+    src: "https://www.valexity.com/assets/partners/img7.png",
     render: () => (
       <span className="font-extrabold text-2xl tracking-tighter lowercase text-[#007AC2]">
         datto
@@ -245,7 +242,7 @@ const valexityPartners = [
   {
     id: "img8",
     name: "Wasabi",
-    src: "/assets/partners/img8.png",
+    src: "https://www.valexity.com/assets/partners/img8.png",
     render: () => (
       <div className="flex items-center gap-1.5">
         <div className="w-6 h-6 rounded-full border-2 border-[#00B050] flex items-center justify-center">
@@ -258,7 +255,7 @@ const valexityPartners = [
   {
     id: "img9",
     name: "HP",
-    src: "/assets/partners/img9.png",
+    src: "https://www.valexity.com/assets/partners/img9.png",
     render: () => (
       <div className="w-10 h-10 rounded-full bg-[#0096D6] flex items-center justify-center text-white italic font-serif font-black text-xl shadow-sm">
         hp
@@ -268,7 +265,7 @@ const valexityPartners = [
   {
     id: "img11",
     name: "Kove",
-    src: "/assets/partners/img11.png",
+    src: "https://www.valexity.com/assets/partners/img11.png",
     render: () => (
       <div className="flex items-center gap-1.5">
         <div className="flex gap-0.5 items-center">
@@ -283,7 +280,7 @@ const valexityPartners = [
   {
     id: "img12",
     name: "Lenovo",
-    src: "/assets/partners/img12.png",
+    src: "https://www.valexity.com/assets/partners/img12.png",
     render: () => (
       <div className="bg-[#E2231A] text-white px-3 py-1 rounded text-sm font-black tracking-wide">
         Lenovo
@@ -293,7 +290,7 @@ const valexityPartners = [
   {
     id: "img14",
     name: "Dell Technologies",
-    src: "/assets/partners/img14.png",
+    src: "https://www.valexity.com/assets/partners/img14.png",
     render: () => (
       <div className="w-11 h-11 rounded-full border-2 border-[#007DB8] flex items-center justify-center font-black text-[#007DB8] text-xs tracking-tight">
         DELL
@@ -303,7 +300,7 @@ const valexityPartners = [
   {
     id: "img15",
     name: "Cloudflare",
-    src: "/assets/partners/img15.png",
+    src: "https://www.valexity.com/assets/partners/img15.png",
     render: () => (
       <div className="flex items-center gap-1.5">
         <svg className="w-6 h-6 text-[#F38020]" viewBox="0 0 24 24" fill="currentColor">
@@ -316,7 +313,7 @@ const valexityPartners = [
   {
     id: "img16",
     name: "Allied Telesis",
-    src: "/assets/partners/img16.png",
+    src: "https://www.valexity.com/assets/partners/img16.png",
     render: () => (
       <div className="flex items-center gap-1.5">
         <div className="w-3.5 h-3.5 bg-red-600 rotate-45 rounded-[1px]" />
@@ -327,7 +324,7 @@ const valexityPartners = [
   {
     id: "img18",
     name: "G Suite",
-    src: "/assets/partners/img18.png",
+    src: "https://www.valexity.com/assets/partners/img18.png",
     render: () => (
       <div className="flex items-center gap-1">
         <span className="font-black text-2xl text-slate-700 leading-none">G</span>
@@ -338,7 +335,7 @@ const valexityPartners = [
   {
     id: "img19",
     name: "Microsoft Silver Partner",
-    src: "/assets/partners/img19.png",
+    src: "https://www.valexity.com/assets/partners/img19.png",
     render: () => (
       <div className="flex items-center gap-2">
         <div className="grid grid-cols-2 gap-0.5 w-4 h-4 shrink-0">
@@ -361,17 +358,17 @@ const PartnerCard = ({ partner }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="partner-img-container px-2.5 py-3">
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-xl hover:border-[#af52de]/40 hover:-translate-y-1 transition-all duration-300 px-5 py-4 flex items-center justify-center h-24 sm:h-28 w-full min-w-[170px] max-w-[220px] mx-auto group">
+    <div className="partner-img-container shrink-0 w-[166px] sm:w-[204px] md:w-[224px] px-1.5 sm:px-2.5 py-2 sm:py-3">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-xl hover:border-[#af52de]/40 hover:-translate-y-1 transition-all duration-300 px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-center h-[86px] sm:h-28 w-full overflow-hidden group">
         {!imgFailed ? (
           <img
             src={partner.src}
             alt={partner.name}
-            className="max-h-12 max-w-[140px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="max-h-10 sm:max-h-12 max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
             onError={() => setImgFailed(true)}
           />
         ) : (
-          partner.render()
+          <div className="scale-95 sm:scale-100 origin-center">{partner.render()}</div>
         )}
       </div>
     </div>
@@ -603,27 +600,6 @@ export default function ValexityHome() {
     }
   };
 
-  // Auto-sliding settings for Our Partners carousel
-  const partnerSliderSettings = {
-    dots: false,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 1800,
-    speed: 1800,
-    cssEase: "linear",
-    slidesToShow: 6,
-    slidesToScroll: 1,
-    arrows: false,
-    pauseOnHover: true,
-    swipeToSlide: true,
-    responsive: [
-      { breakpoint: 1280, settings: { slidesToShow: 5 } },
-      { breakpoint: 1024, settings: { slidesToShow: 4 } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 480, settings: { slidesToShow: 2 } },
-    ],
-  };
-
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % heroImages.length);
@@ -749,28 +725,28 @@ export default function ValexityHome() {
       {/* ========================================================= */}
       {/* CAPABILITY CATALOG - STADIUM CAPSULE CAROUSEL (Image 2 Style) */}
       {/* ========================================================= */}
-      <section className="py-20 px-4 sm:px-8 bg-gradient-to-b from-white via-[#faf3fd]/30 to-white relative overflow-hidden">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 bg-gradient-to-b from-white via-[#faf3fd]/30 to-white relative overflow-hidden">
         <PurpleBackgroundRings top="5%" left="80%" opacity={0.06} />
 
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
             <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
               Full Capability Catalog
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-4 text-slate-900">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-4 text-slate-900">
               Modern Solutions Designed For{" "}
               <span className="text-[#af52de] relative inline-block">
                 Efficiency & Growth
                 <PurpleCurvedUnderline />
               </span>
             </h2>
-            <p className="text-slate-600 font-montserrat text-sm sm:text-base">
+            <p className="text-slate-600 font-montserrat text-sm sm:text-base max-w-xl mx-auto">
               Explore our individual service offerings across IT, web design, and telecommunications.
             </p>
 
-            {/* Filter Pills Styled directly like Image 2 */}
-            <div className="inline-flex items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-full border border-slate-200 mt-8 backdrop-blur-sm">
+            {/* Filter Pills Responsive on Small Screens */}
+            <div className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl sm:rounded-full border border-slate-200 mt-7 sm:mt-8 backdrop-blur-sm w-full max-w-sm sm:w-auto sm:max-w-none mx-auto">
               {[
                 { id: "all", label: "All Solutions" },
                 { id: "it-services", label: "IT Services" },
@@ -779,8 +755,9 @@ export default function ValexityHome() {
               ].map((tab) => (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${activeTab === tab.id
+                  className={`px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 cursor-pointer ${activeTab === tab.id
                     ? "bg-[#af52de] text-white shadow-md shadow-[#af52de]/30 scale-100"
                     : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
                     }`}
@@ -868,7 +845,7 @@ export default function ValexityHome() {
       {/* ========================================================= */}
       {/* STATS RIBBON (Bright, Luminous #af52de with Crisp White Cards) */}
       {/* ========================================================= */}
-      <section className="py-16 px-6 md:px-12 bg-gradient-to-r from-[#af52de] via-[#ba68e8] to-[#9a35cc] relative overflow-hidden shadow-inner">
+      <section className="py-16 px-6 md:px-12 lg:px-20 bg-gradient-to-r from-[#af52de] via-[#ba68e8] to-[#9a35cc] relative overflow-hidden shadow-inner">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
             {[
@@ -968,15 +945,15 @@ export default function ValexityHome() {
       {/* ========================================================= */}
       {/* OUR PARTNERS (Sliding Carousel matching Mashar) */}
       {/* ========================================================= */}
-      <section id="partners" className="py-20 px-4 sm:px-8 bg-white relative overflow-hidden">
+      <section id="partners" className="py-14 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 bg-white relative overflow-hidden">
         {/* Background Decorative Rings in #af52de */}
         <PurpleBackgroundRings top="20px" left="5%" opacity={0.06} />
 
-        <div className="max-w-7xl mx-auto text-center mb-10 relative z-10">
+        <div className="max-w-7xl mx-auto text-center mb-8 sm:mb-10 relative z-10">
           <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
             Enterprise Alliances
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-3 text-slate-900">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-3 text-slate-900">
             Our{" "}
             <span className="text-[#af52de] relative inline-block">
               Partners
@@ -989,16 +966,19 @@ export default function ValexityHome() {
         </div>
 
         {/* Sliding Partners Container */}
-        <div className="our-partners-container max-w-7xl mx-auto relative px-2">
+        <div className="our-partners-container max-w-7xl mx-auto relative overflow-hidden">
           {/* Edge gradient fades for seamless sliding aesthetic */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 hidden sm:block" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 hidden sm:block" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
 
-          <Slider {...partnerSliderSettings}>
-            {valexityPartners.map((partner, idx) => (
-              <PartnerCard key={idx} partner={partner} />
+          <div
+            className="animate-continuous-slide flex items-center py-2 select-none hover:[animation-play-state:paused]"
+            style={{ animationDuration: "32s" }}
+          >
+            {[...valexityPartners, ...valexityPartners].map((partner, idx) => (
+              <PartnerCard key={`${partner.id}-${idx}`} partner={partner} />
             ))}
-          </Slider>
+          </div>
         </div>
       </section>
 
@@ -1073,9 +1053,10 @@ export default function ValexityHome() {
       {/* ========================================================= */}
       <section
         id="contact"
-        className="py-20 px-6 md:px-12 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#451066] text-white text-center relative overflow-hidden"
+        className="py-20 px-6 md:px-12 lg:px-20 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#451066] text-white text-center relative overflow-hidden"
       >
-        <div className="max-w-4xl mx-auto relative z-10 space-y-6">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="max-w-4xl mx-auto space-y-6">
           <span className="inline-block px-4 py-1 rounded-full bg-white/10 border border-[#af52de]/30 text-xs font-semibold text-purple-200 uppercase tracking-wider font-montserrat">
             Get in touch for a quote or speak to one of our consultants
           </span>
@@ -1103,6 +1084,7 @@ export default function ValexityHome() {
             >
               LEARN MORE
             </a>
+          </div>
           </div>
         </div>
       </section>
