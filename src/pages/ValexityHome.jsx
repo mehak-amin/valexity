@@ -1,1047 +1,478 @@
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import ThreeHero3D from "../components/ThreeHero3D";
-import IsometricServicePillars from "../components/IsometricServicePillars";
-import FullPageAmbientBubbles from "../components/FullPageAmbientBubbles";
 import {
-  Shield,
-  Headphones,
-  TrendingUp,
-  Clock,
-  Server,
-  Cloud,
-  Globe,
-  Code2,
-  PhoneCall,
-  Wifi,
-  Radio,
-  CheckCircle2,
-  ExternalLink,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
-  Menu,
-  X,
-  MapPin,
-  Mail,
-  Lock,
+  BarChart3,
+  Check,
+  CheckCircle2,
+  CloudUpload,
+  Handshake,
+  Laptop,
   Layers,
-  Sparkles,
-  Zap,
+  Lightbulb,
+  Lock,
+  Radio,
+  Settings,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 
-// Primary Brand Colors (#af52de)
-const BRAND = {
-  primary: "#af52de",
-  hover: "#9a35cc",
-  dark: "#2a0942",
-  deep: "#170425",
-  light: "#faf3fd",
-  tint: "#edd5f8",
-  border: "#e5c5f5",
-};
-
-// Modern Arrow Button with Valexity #af52de Primary Theme
-const ValexityArrowButton = ({
-  text,
-  textSize = "13px",
-  className = "",
-  onClick,
-}) => {
-  return (
-    <button
-      onClick={onClick}
-      className={`group relative px-6 py-3.5 rounded-xl text-white font-semibold flex items-center gap-2.5 
-        bg-[#af52de] hover:bg-[#9a35cc] shadow-md shadow-[#af52de]/30 transition-all duration-300 group-hover:pr-10 ${className}`}
-    >
-      <span
-        className="font-montserrat tracking-wider uppercase font-semibold text-xs sm:text-sm"
-        style={{ fontSize: textSize }}
-      >
-        {text}
-      </span>
-
-      {/* Animated Arrow */}
-      <span className="inline-block">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 10 14"
-          className="h-3 w-auto block overflow-visible"
-          aria-hidden="true"
-        >
-          <rect
-            x="0"
-            y="6"
-            height="2"
-            fill="white"
-            className="w-[12px] group-hover:w-[24px] transition-all duration-300 ease-out"
-          />
-          <g className="transform transition-transform duration-300 ease-out group-hover:translate-x-[12px]">
-            <g transform="translate(12,0)">
-              <path
-                d="M0 7 L -6 1 M0 7 L -6 13"
-                stroke="white"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            </g>
-          </g>
-        </svg>
-      </span>
-    </button>
-  );
-};
-
-// Curved Underline in #af52de
-const PurpleCurvedUnderline = ({ className = "" }) => (
-  <svg
-    className={`absolute left-0 bottom-[-16px] sm:bottom-[-20px] w-full h-[18px] sm:h-[22px] overflow-visible pointer-events-none ${className}`}
-    viewBox="0 0 250 60"
-    preserveAspectRatio="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="valexityAf52deCurve" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#7e22ce" />
-        <stop offset="50%" stopColor="#af52de" />
-        <stop offset="100%" stopColor="#d978fc" />
-      </linearGradient>
-    </defs>
-    <path
-      d="M0,50 Q125,0 250,50"
-      stroke="url(#valexityAf52deCurve)"
-      strokeWidth="14"
-      fill="transparent"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-// Decorative concentric background rings with #af52de
-const PurpleBackgroundRings = ({ top = "0px", left = "0px", opacity = 0.08 }) => (
-  <div
-    className="absolute pointer-events-none z-0"
-    style={{ top, left }}
-    aria-hidden="true"
-  >
-    <div
-      className="absolute rounded-full"
-      style={{
-        width: "150px",
-        height: "150px",
-        opacity,
-        borderWidth: "12px",
-        borderStyle: "solid",
-        borderColor: "#af52de",
-        boxShadow: "0px 4px 20px 0px rgba(175, 82, 222, 0.4)",
-      }}
-    />
-    <div
-      className="absolute rounded-full"
-      style={{
-        width: "190px",
-        height: "140px",
-        top: "-15px",
-        left: "-35px",
-        transform: "rotate(-230deg)",
-        opacity,
-        borderWidth: "12px",
-        borderStyle: "solid",
-        borderColor: "#af52de",
-        boxShadow: "0px 4px 20px 0px rgba(175, 82, 222, 0.4)",
-      }}
-    />
-  </div>
-);
-
-// Concentric circle SVG watermark used inside cards
-const CardCircleWatermark = () => (
-  <svg
-    className="absolute right-[-20px] top-[-20px] w-36 h-36 opacity-15 pointer-events-none"
-    viewBox="0 0 100 100"
-    fill="none"
-  >
-    <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="2" strokeDasharray="4 4" />
-    <circle cx="50" cy="50" r="35" stroke="white" strokeWidth="2" />
-    <circle cx="50" cy="50" r="25" stroke="white" strokeWidth="2" strokeDasharray="3 3" />
-    <circle cx="50" cy="50" r="15" fill="white" fillOpacity="0.1" />
-  </svg>
-);
-
-// 14 Client Partners matching client original site (img1 -> img19)
-const valexityPartners = [
-  {
-    id: "img1",
-    name: "Microsoft Azure",
-    src: "https://www.valexity.com/assets/partners/img1.png",
-    render: () => (
-      <div className="flex items-center gap-2">
-        <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
-          <path d="M5.5 19h13l-4.5-8-3.5 6-2-3-3 5z" fill="#0089D6" />
-          <path d="M12.5 4l-4 7.5 2.5 4.5 7-12h-5.5z" fill="#0072C6" />
-        </svg>
-        <span className="font-bold text-lg tracking-tight text-[#0072C6]">Azure</span>
-      </div>
-    ),
-  },
-  {
-    id: "img2",
-    name: "Office 365",
-    src: "https://www.valexity.com/assets/partners/img2.png",
-    render: () => (
-      <div className="flex items-center gap-2">
-        <div className="grid grid-cols-2 gap-0.5 w-6 h-6 shrink-0">
-          <div className="bg-[#D83B01] rounded-sm"></div>
-          <div className="bg-[#FF5000] rounded-sm"></div>
-          <div className="bg-[#E03A00] rounded-sm"></div>
-          <div className="bg-[#B73300] rounded-sm"></div>
-        </div>
-        <span className="font-bold text-base tracking-tight text-[#D83B01]">Office 365</span>
-      </div>
-    ),
-  },
-  {
-    id: "img5",
-    name: "T-Mobile",
-    src: "https://www.valexity.com/assets/partners/img5.png",
-    render: () => (
-      <div className="flex items-center gap-1 font-black text-xl tracking-wider text-[#E20074]">
-        <span>T</span>
-        <span className="text-xs">••</span>
-        <span>Mobile</span>
-        <span className="text-xs">•</span>
-      </div>
-    ),
-  },
-  {
-    id: "img6",
-    name: "Cisco Meraki",
-    src: "https://www.valexity.com/assets/partners/img6.png",
-    render: () => (
-      <div className="flex flex-col items-center leading-none">
-        <span className="text-[10px] font-black tracking-widest text-slate-800">CISCO</span>
-        <span className="text-lg font-bold tracking-tight text-[#67B346] mt-0.5">Meraki</span>
-      </div>
-    ),
-  },
-  {
-    id: "img7",
-    name: "Datto",
-    src: "https://www.valexity.com/assets/partners/img7.png",
-    render: () => (
-      <span className="font-extrabold text-2xl tracking-tighter lowercase text-[#007AC2]">
-        datto
-      </span>
-    ),
-  },
-  {
-    id: "img8",
-    name: "Wasabi",
-    src: "https://www.valexity.com/assets/partners/img8.png",
-    render: () => (
-      <div className="flex items-center gap-1.5">
-        <div className="w-6 h-6 rounded-full border-2 border-[#00B050] flex items-center justify-center">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#00B050]" />
-        </div>
-        <span className="font-bold text-lg text-slate-800 lowercase tracking-tight">wasabi</span>
-      </div>
-    ),
-  },
-  {
-    id: "img9",
-    name: "HP",
-    src: "https://www.valexity.com/assets/partners/img9.png",
-    render: () => (
-      <div className="w-10 h-10 rounded-full bg-[#0096D6] flex items-center justify-center text-white italic font-serif font-black text-xl shadow-sm">
-        hp
-      </div>
-    ),
-  },
-  {
-    id: "img11",
-    name: "Kove",
-    src: "https://www.valexity.com/assets/partners/img11.png",
-    render: () => (
-      <div className="flex items-center gap-1.5">
-        <div className="flex gap-0.5 items-center">
-          <span className="w-1 h-5 bg-[#FF5B00] rounded-sm"></span>
-          <span className="w-1 h-3.5 bg-[#FF5B00] rounded-sm"></span>
-          <span className="w-1 h-5 bg-[#FF5B00] rounded-sm"></span>
-        </div>
-        <span className="font-black text-lg tracking-wider text-[#FF5B00]">KOVE</span>
-      </div>
-    ),
-  },
-  {
-    id: "img12",
-    name: "Lenovo",
-    src: "https://www.valexity.com/assets/partners/img12.png",
-    render: () => (
-      <div className="bg-[#E2231A] text-white px-3 py-1 rounded text-sm font-black tracking-wide">
-        Lenovo
-      </div>
-    ),
-  },
-  {
-    id: "img14",
-    name: "Dell Technologies",
-    src: "https://www.valexity.com/assets/partners/img14.png",
-    render: () => (
-      <div className="w-11 h-11 rounded-full border-2 border-[#007DB8] flex items-center justify-center font-black text-[#007DB8] text-xs tracking-tight">
-        DELL
-      </div>
-    ),
-  },
-  {
-    id: "img15",
-    name: "Cloudflare",
-    src: "https://www.valexity.com/assets/partners/img15.png",
-    render: () => (
-      <div className="flex items-center gap-1.5">
-        <svg className="w-6 h-6 text-[#F38020]" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
-        </svg>
-        <span className="font-extrabold text-[11px] tracking-widest text-slate-800">CLOUDFLARE</span>
-      </div>
-    ),
-  },
-  {
-    id: "img16",
-    name: "Allied Telesis",
-    src: "https://www.valexity.com/assets/partners/img16.png",
-    render: () => (
-      <div className="flex items-center gap-1.5">
-        <div className="w-3.5 h-3.5 bg-red-600 rotate-45 rounded-[1px]" />
-        <span className="font-bold text-xs text-slate-800 tracking-tight">Allied Telesis</span>
-      </div>
-    ),
-  },
-  {
-    id: "img18",
-    name: "G Suite",
-    src: "https://www.valexity.com/assets/partners/img18.png",
-    render: () => (
-      <div className="flex items-center gap-1">
-        <span className="font-black text-2xl text-slate-700 leading-none">G</span>
-        <span className="font-medium text-lg text-slate-600">Suite</span>
-      </div>
-    ),
-  },
-  {
-    id: "img19",
-    name: "Microsoft Silver Partner",
-    src: "https://www.valexity.com/assets/partners/img19.png",
-    render: () => (
-      <div className="flex items-center gap-2">
-        <div className="grid grid-cols-2 gap-0.5 w-4 h-4 shrink-0">
-          <div className="bg-[#F25022]"></div>
-          <div className="bg-[#7FBA00]"></div>
-          <div className="bg-[#00A4EF]"></div>
-          <div className="bg-[#FFB900]"></div>
-        </div>
-        <div className="leading-none text-left">
-          <span className="block text-[11px] font-bold text-slate-800">Microsoft</span>
-          <span className="block text-[9px] text-slate-500 font-medium">Silver Partner</span>
-        </div>
-      </div>
-    ),
-  },
+const PARTNER_LOGOS = [
+  { name: "Microsoft Azure", src: "https://www.valexity.com/assets/partners/img1.png" },
+  { name: "Office 365", src: "https://www.valexity.com/assets/partners/img2.png" },
+  { name: "T-Mobile", src: "https://www.valexity.com/assets/partners/img5.png" },
+  { name: "Cisco Meraki", src: "https://www.valexity.com/assets/partners/img6.png" },
+  { name: "Datto", src: "https://www.valexity.com/assets/partners/img7.png" },
+  { name: "Wasabi", src: "https://www.valexity.com/assets/partners/img8.png" },
+  { name: "HP", src: "https://www.valexity.com/assets/partners/img9.png" },
+  { name: "Kove", src: "https://www.valexity.com/assets/partners/img11.png" },
+  { name: "Lenovo", src: "https://www.valexity.com/assets/partners/img12.png" },
+  { name: "Dell Technologies", src: "https://www.valexity.com/assets/partners/img14.png" },
+  { name: "Cloudflare", src: "https://www.valexity.com/assets/partners/img15.png" },
+  { name: "Allied Telesis", src: "https://www.valexity.com/assets/partners/img16.png" },
+  { name: "G Suite", src: "https://www.valexity.com/assets/partners/img18.png" },
+  { name: "Microsoft Silver Partner", src: "https://www.valexity.com/assets/partners/img19.png" },
 ];
 
-// Single Partner Card in the sliding carousel
-const PartnerCard = ({ partner }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  return (
-    <div className="partner-img-container shrink-0 w-[166px] sm:w-[204px] md:w-[224px] px-1.5 sm:px-2.5 py-2 sm:py-3">
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-xl hover:border-[#af52de]/40 hover:-translate-y-1 transition-all duration-300 px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-center h-[86px] sm:h-28 w-full overflow-hidden group">
-        {!imgFailed ? (
-          <img
-            src={partner.src}
-            alt={partner.name}
-            className="max-h-10 sm:max-h-12 max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <div className="scale-95 sm:scale-100 origin-center">{partner.render()}</div>
-        )}
-      </div>
-    </div>
-  );
-};
-
-// Client original values data
-const values = [
-  {
-    title: "Security First",
-    description: "Prioritizing security ensures safety, trust, and resilience in every aspect.",
-    icon: Shield,
-    accent: "#af52de",
-  },
-  {
-    title: "Friendly & Effective Support",
-    description: "Reliable, friendly, and effective support—always here when you need us!",
-    icon: Headphones,
-    accent: "#af52de",
-  },
-  {
-    title: "Proactive & Strategic Approach to IT",
-    description: "Stay ahead with a proactive and strategic approach to IT, ensuring seamless innovation and security.",
-    icon: TrendingUp,
-    accent: "#af52de",
-  },
-  {
-    title: "Fast & Guaranteed Response",
-    description: "Quick, reliable, and guaranteed responses—because your time matters!",
-    icon: Clock,
-    accent: "#af52de",
-  },
-];
-
-// Client original service catalog with rich authentic photography
-const serviceCategories = [
+const SERVICE_CARDS = [
   {
     id: "it-services",
+    number: "01",
+    badge: "Together",
     title: "IT Services",
-    subtitle: "Professional IT services enhancing efficiency optimizing systems ensuring seamless support",
-    icon: Server,
-    color: "from-[#af52de] to-[#2a0942]",
-    items: [
-      {
-        name: "Cyber Security",
-        tag: "Proactive Shield",
-        subline: "Security",
-        desc: "Proactive threat detection, 24/7 SOC monitoring, endpoint firewall defense, and vulnerability management.",
-        route: "/cyber-security",
-        icon: Lock,
-        image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Managed Services",
-        tag: "24/7 Support",
-        subline: "Infrastructure",
-        desc: "Complete IT infrastructure monitoring, workstation optimization, server maintenance, and remote helpdesk.",
-        route: "/managed-it-services",
-        icon: Server,
-        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Cloud Services",
-        tag: "Scalable Cloud",
-        subline: "Enterprise",
-        desc: "Seamless cloud migration, Microsoft Azure / AWS architecture, automated encrypted backups, and disaster recovery.",
-        route: "/cloud-services",
-        icon: Cloud,
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Print Services",
-        tag: "Managed Print",
-        subline: "Optimization",
-        desc: "Streamlined business printing management, toner logistics, maintenance contracts, and secure print workflows.",
-        route: "/print-services",
-        icon: Layers,
-        image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "IT Procurement",
-        tag: "Tier-1 Hardware",
-        subline: "Sourcing",
-        desc: "Authorized partner procurement for Dell, HP, Lenovo, and Cisco hardware with expedited deployment.",
-        route: "/it-procurement",
-        icon: Layers,
-        image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "CO-Managed IT Services",
-        tag: "Team Augmentation",
-        subline: "Team Synergy",
-        desc: "Partnering with your internal team to handle tier-3 escalations, compliance tooling, and after-hours coverage.",
-        route: "/co-managed-it-services",
-        icon: Zap,
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
-      },
+    description:
+      "Reliable IT infrastructure, system management, and ongoing support to keep your business running smoothly.",
+    highlights: [
+      "Managed IT & 24/7 SOC",
+      "Cloud & Cyber Security",
+      "IT Procurement & Print",
     ],
+    ctaLabel: "Explore IT Services",
+    route: "/it-services",
+    icon: Laptop,
   },
   {
     id: "digital-services",
-    title: "Digital Services",
-    subtitle: "Expert digital services driving innovation boosting engagement enhancing online presence",
-    icon: Globe,
-    color: "from-[#af52de] to-[#2a0942]",
-    items: [
-      {
-        name: "Website Design",
-        tag: "UI/UX & Identity",
-        subline: "Experience",
-        desc: "Custom, conversion-driven responsive designs crafted to reflect your unique brand identity and engage visitors.",
-        route: "/website-design-services",
-        icon: Globe,
-        image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Api Integration",
-        tag: "Seamless Automation",
-        subline: "Workflows",
-        desc: "Connecting CRMs, ERPs, billing portals, and proprietary third-party software for real-time automated workflows.",
-        route: "/api-integration-services",
-        icon: Sparkles,
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Website Development",
-        tag: "High-Performance",
-        subline: "Engineering",
-        desc: "Secure, lightning-fast modern web applications built on Next.js, React, and scalable cloud architectures.",
-        route: "/website-development-services",
-        icon: Code2,
-        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
-      },
+    number: "02",
+    badge: "We create",
+    title: "Digital & E-Commerce",
+    description:
+      "Custom web platforms, e-commerce solutions, and digital experiences that drive growth.",
+    highlights: [
+      "Website Design & UX",
+      "Custom Web Development",
+      "API & System Integrations",
     ],
+    ctaLabel: "Explore Digital Services",
+    route: "/digital-services",
+    icon: Layers,
   },
   {
     id: "telecom-services",
+    number: "03",
+    badge: "We create",
     title: "Telecom Services",
-    subtitle: "Reliable telecom services ensuring connectivity enhancing communication powering networks",
-    icon: PhoneCall,
-    color: "from-[#af52de] to-[#2a0942]",
-    items: [
-      {
-        name: "VIOP",
-        tag: "Cloud Telephony",
-        subline: "Communications",
-        desc: "Next-gen business phone systems, mobile softphones, video collaboration, and automated call routing.",
-        route: "/voip-services",
-        icon: PhoneCall,
-        image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Broadband",
-        tag: "Dedicated Fiber",
-        subline: "High-Speed",
-        desc: "Enterprise gigabit fiber internet, redundant multi-carrier lines, and SLA-guaranteed low latency.",
-        route: "/broadband-services",
-        icon: Wifi,
-        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
-      },
-      {
-        name: "Cellular/5G",
-        tag: "Zero-Downtime",
-        subline: "Wireless 5G",
-        desc: "Automatic wireless 5G failover routing to keep operations online even during primary ISP fiber cuts.",
-        route: "/cellular-services",
-        icon: Radio,
-        image: "https://images.unsplash.com/photo-1516245834210-c4c142787335?auto=format&fit=crop&w=800&q=80",
-      },
+    description:
+      "End-to-end telecom solutions including network setup, connectivity, and optimized communication systems.",
+    highlights: [
+      "Cloud VoIP Telephony",
+      "Dedicated Fiber Broadband",
+      "5G Wireless Failover",
     ],
+    ctaLabel: "Explore Telecom Services",
+    route: "/telecom-services",
+    icon: Radio,
   },
 ];
 
-// FAQs retaining client's core services & policies
-const faqs = [
+const SOLUTION_ITEMS = [
   {
-    question: "What specific IT services does Valexity Technologies provide?",
-    answer:
-      "Valexity Technologies provides managed IT, cybersecurity, telecom (VOIP, broadband, cellular 5G), and website design & development services to small and mid-sized businesses across the United States.",
+    label: "Website & Application Development",
+    route: "/website-development-services",
   },
   {
-    question: "Which states and regions do you actively serve?",
-    answer:
-      "We actively serve businesses across Illinois, Minnesota, Florida, California, Indiana, and Texas, with corporate headquarters located at 3855 County Farm Road, Hanover Park, IL 60133.",
+    label: "API & System Integration",
+    route: "/api-integration-services",
   },
   {
-    question: "What does 'Security First' mean for our business?",
-    answer:
-      "Prioritizing security ensures safety, trust, and resilience in every aspect of your operations. We implement proactive endpoint protection, continuous vulnerability scanning, automated cloud backups, and multi-factor authentication across all endpoints.",
+    label: "Cloud & Infrastructure Solutions",
+    route: "/cloud-services",
   },
   {
-    question: "How does Valexity ensure Fast & Guaranteed Response times?",
-    answer:
-      "We support your business with dedicated SLA guarantees, 24/7 helpdesk intake, and proactive automated monitoring that detects and resolves network or system anomalies before they disrupt your staff.",
-  },
-  {
-    question: "Can you assist with Hardware Procurement and Print Services?",
-    answer:
-      "Yes. We offer turnkey IT procurement with authorized tier-1 partnerships (Dell, HP, Lenovo, Cisco) and comprehensive print management to reduce costs and streamline supplies.",
+    label: "Network & Security Implementation",
+    route: "/cyber-security",
   },
 ];
 
-// Enterprise tech photography for the hero right card (clean, authentic, professional)
-const heroImages = [
+const STATS = [
   {
-    url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-    alt: "Enterprise Cloud & Datacenter Infrastructure",
+    value: "6+",
+    label: "Years of Experience",
+    icon: Users,
   },
   {
-    url: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80",
-    alt: "Modern Security Operations & Technology Workspace",
+    value: "24/7",
+    label: "Technical Support",
+    icon: Layers,
   },
   {
-    url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
-    alt: "Enterprise IT Systems Engineering & Networking",
+    value: "99.9%",
+    label: "System Uptime",
+    icon: ShieldCheck,
+  },
+  {
+    value: "100%",
+    label: "Client Satisfaction",
+    icon: Handshake,
   },
 ];
+
+const CORE_VALUES = [
+  {
+    title: "Security First",
+    description: "Protecting your data and operations.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Customer Focused",
+    description: "Solutions built around your goals.",
+    icon: Users,
+  },
+  {
+    title: "Innovation",
+    description: "Adopting the right technologies for real impact.",
+    icon: Lightbulb,
+  },
+  {
+    title: "Reliability",
+    description: "Consistent, high-quality service you can count on.",
+    icon: BarChart3,
+  },
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.45, ease: "easeOut" },
+};
 
 export default function ValexityHome() {
-  const [activeTab, setActiveTab] = useState("all");
-  const [openFaq, setOpenFaq] = useState(0);
-  const [heroSlide, setHeroSlide] = useState(0);
-  const serviceScrollRef = useRef(null);
-
-  const scrollServices = (direction) => {
-    if (serviceScrollRef.current) {
-      const scrollAmount = direction === "left" ? -340 : 340;
-      serviceScrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setHeroSlide((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
+  const [hoveredCardId, setHoveredCardId] = useState(null);
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-montserrat selection:bg-[#af52de] selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-white text-slate-900 font-montserrat selection:bg-[#af52de] selection:text-white overflow-x-hidden">
       <Navbar />
 
-
-      {/* HERO SECTION (Original Content + 3D Robot Conveyor on Side) */}
       {/* ========================================================= */}
-      <section className="relative px-6 md:px-12 lg:px-20 py-14 lg:py-24 bg-gradient-to-b from-[#faf3fd] via-white to-white overflow-hidden">
-        {/* Ambient Small Bubbles & Micro-dots Layer across Full Hero Section */}
-        {/* <FullPageAmbientBubbles /> */}
+      {/* HERO SECTION */}
+      {/* ========================================================= */}
+      <section className="relative bg-gradient-to-br from-[#fcfbfe] via-[#f8f5fc] to-white overflow-hidden min-h-[500px] sm:min-h-[540px] lg:min-h-[560px] flex items-center">
+        {/* SVG ClipPath for slanted right-side architectural panel with rounded top-left corner */}
+        <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+          <defs>
+            <clipPath id="valexityHeroBuildingClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0 1 L 0.50 0.08 Q 0.535 0.015 0.60 0.015 L 1 0.015 L 1 1 Z" />
+            </clipPath>
+          </defs>
+        </svg>
 
-        {/* Background Rings in #af52de */}
-        <PurpleBackgroundRings top="20px" left="-30px" opacity={0.08} />
+        {/* Right-side Slanted Rounded Building Visual (Desktop) */}
+        <div
+          className="hidden lg:block absolute inset-y-0 right-0 w-[53%] xl:w-[52%] pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div
+            className="w-full h-full relative overflow-hidden"
+            style={{ clipPath: "url(#valexityHeroBuildingClip)" }}
+          >
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85"
+              alt=""
+              className="w-full h-full object-cover object-center"
+            />
+            {/* Dusk sky & warm sunset architectural reflection tint */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#c4b5fd]/30 via-transparent to-[#1e1b4b]/35" />
+            {/* Signature magenta-purple glow along the left-bottom slanted edge */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 14% 76%, rgba(192, 38, 211, 0.82) 0%, rgba(147, 51, 234, 0.48) 34%, rgba(126, 34, 206, 0.14) 58%, transparent 78%)",
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#a855f7]/55 via-[#a855f7]/10 to-transparent" />
+          </div>
+        </div>
 
-        <div className="max-w-7xl mx-auto flex flex-col 924:flex-row items-center justify-between gap-10  relative z-10">
-          {/* LEFT HERO CONTENT (Exact Original Content) */}
-          <div className="flex-1 text-center 924:text-left space-y-6 max-w-2xl">
+        {/* Left Content Container */}
+        <div className="w-full max-w-7xl px-6 md:px-12 lg:px-20 py-14 sm:py-16 lg:py-20 relative z-10">
+          <div className="max-w-xl lg:max-w-[640px]">
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-3.5 mb-4">
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-slate-700">
+                IT Solutions for a Connected World
+              </span>
+              <span className="w-10 h-[2px] bg-[#7e22ce] rounded-full" />
+            </div>
+
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-montserrat leading-[1.18] tracking-tight text-slate-900">
-              <span className="text-[#2a0942]">Redefining Tech</span>
+            <h1 className="text-[36px] sm:text-[46px] lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-slate-950">
+              Redefining Technology
               <br />
-              <span className="relative inline-block mt-1">
-                <span className="text-slate-800">Smarter, Safer, </span>
-                <span className="bg-gradient-to-r from-[#af52de] to-[#7e22ce] bg-clip-text text-transparent">
-                  Seamless
-                </span>
-                <PurpleCurvedUnderline />
+              for a{" "}
+              <span className="bg-gradient-to-r from-[#6b21a8] via-[#7e22ce] to-[#9333ea] bg-clip-text text-transparent">
+                Smarter,
+                <br />
+                Safer Future
               </span>
             </h1>
 
-            {/* Original Subtitle Description */}
-            <p className="text-base sm:text-lg text-slate-600 font-montserrat font-normal leading-relaxed pt-2">
-              Valexity Technologies provides managed IT, cybersecurity, telecom,
-              and website design services to small and mid-sized businesses across
-              the United States.
+            {/* Subtitle */}
+            <p className="mt-5 text-[15px] sm:text-[16px] text-slate-600 leading-[1.6] max-w-[465px]">
+              Reliable, secure, and scalable IT solutions that help businesses
+              operate efficiently, innovate continuously, and grow with
+              confidence.
             </p>
 
-            {/* Trust Checkpoints */}
-            <div className="space-y-3.5 text-left inline-block text-sm font-montserrat pt-2">
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#af52de]/15 flex items-center justify-center text-[#af52de]">
-                  <CheckCircle2 className="w-4 h-4 text-[#af52de]" />
-                </div>
-                <span className="font-medium text-slate-700">
-                  Security-First Proactive Threat Defense & 24/7 Monitoring
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#af52de]/15 flex items-center justify-center text-[#af52de]">
-                  <CheckCircle2 className="w-4 h-4 text-[#af52de]" />
-                </div>
-                <span className="font-medium text-slate-700">
-                  Dedicated High-Speed Telecom, VOIP & Cellular 5G
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#af52de]/15 flex items-center justify-center text-[#af52de]">
-                  <CheckCircle2 className="w-4 h-4 text-[#af52de]" />
-                </div>
-                <span className="font-medium text-slate-700">
-                  Guaranteed Fast Response Times Across 6 States
-                </span>
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center 924:justify-start gap-4 pt-4">
-              <a href="#services">
-                <ValexityArrowButton text="EXPLORE MORE" textSize="14px" />
-              </a>
-              <a
-                href="/careers"
-                className="px-6 py-3.5 rounded-xl border-2 border-[#af52de]/30 font-semibold text-[#af52de] hover:bg-[#faf3fd] hover:border-[#af52de] transition-all font-montserrat tracking-wide text-xs sm:text-sm uppercase"
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#6b21a8] via-[#7e22ce] to-[#8b2fc9] hover:from-[#581c87] hover:to-[#7e22ce] text-white text-sm font-semibold shadow-lg shadow-[#6b21a8]/25 transition-all duration-200"
               >
-                WORK WITH US
-              </a>
+                <span>Explore Our Services</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white border border-[#7e22ce]/35 hover:border-[#7e22ce] hover:bg-[#faf5ff] text-slate-800 hover:text-[#5b21b6] text-sm font-semibold transition-all duration-200"
+              >
+                Talk to Our Team
+              </Link>
             </div>
           </div>
 
-          {/* RIGHT SIDE: 3D ROBOT CONVEYOR (Seamless Continuous Background Flow) */}
-          <div className="flex-1 w-full max-w-lg lg:max-w-xl xl:max-w-2xl h-[440px] sm:h-[500px] lg:h-[560px] relative pointer-events-none -my-4 lg:-my-8">
-            <ThreeHero3D className="w-full h-full" />
+          {/* Mobile/Tablet Building Image Preview */}
+          <div className="mt-10 lg:hidden relative rounded-2xl overflow-hidden h-56 sm:h-72 shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+              alt="Modern corporate office building"
+              className="w-full h-full object-cover object-center"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 15% 80%, rgba(192, 38, 211, 0.72) 0%, rgba(147, 51, 234, 0.35) 45%, transparent 78%)",
+              }}
+            />
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* 3 CORE PILLARS */}
+      {/* OUR PARTNERS / TRUSTED PLATFORMS */}
       {/* ========================================================= */}
-      <section id="services" className="py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-[#faf3fd]/50 relative">
-        <PurpleBackgroundRings top="10%" left="5%" opacity={0.06} />
-
-        <div className="max-w-7xl mx-auto text-center mb-16 relative z-10">
-          <span className="text-xs uppercase tracking-widest text-[#af52de] font-bold">
-            Tailored For Business Growth
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-4 text-slate-900">
-            Services{" "}
-            <span className="text-[#af52de] relative inline-block">
-              & Solutions
-              <PurpleCurvedUnderline />
+      <section
+        id="partners"
+        className="bg-[#f8f7fb] border-y border-slate-200/75 py-6 px-6 md:px-12 lg:px-20 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+          <div className="text-center lg:text-left lg:pr-10 lg:border-r lg:border-slate-300/80 shrink-0">
+            <span className="block text-[10px] font-bold tracking-[0.18em] uppercase text-[#7e22ce] mb-0.5">
+              Our Partners
             </span>
-          </h2>
-          <p className="max-w-2xl mx-auto text-slate-600 font-montserrat text-sm sm:text-base">
-            Professional IT management, cutting-edge digital development, and dependable
-            telecommunications engineered for seamless reliability.
-          </p>
-        </div>
-
-        {/* 3D Isometric Service Pillars with Interactive Hover Details */}
-        <div className="relative z-10">
-          <IsometricServicePillars />
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* CAPABILITY CATALOG - STADIUM CAPSULE CAROUSEL (Image 2 Style) */}
-      {/* ========================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 bg-gradient-to-b from-white via-[#faf3fd]/30 to-white relative overflow-hidden">
-        <PurpleBackgroundRings top="5%" left="80%" opacity={0.06} />
-
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-              Full Capability Catalog
-            </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-4 text-slate-900">
-              Modern Solutions Designed For{" "}
-              <span className="text-[#af52de] relative inline-block">
-                Efficiency & Growth
-                <PurpleCurvedUnderline />
-              </span>
-            </h2>
-            <p className="text-slate-600 font-montserrat text-sm sm:text-base max-w-xl mx-auto">
-              Explore our individual service offerings across IT, web design, and telecommunications.
+            <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+              Trusted by
+              <br className="hidden lg:block" />{" "}
+              <span>Leading Platforms</span>
             </p>
+          </div>
 
-            {/* Filter Pills Responsive on Small Screens */}
-            <div className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl sm:rounded-full border border-slate-200 mt-7 sm:mt-8 backdrop-blur-sm w-full max-w-sm sm:w-auto sm:max-w-none mx-auto">
-              {[
-                { id: "all", label: "All Solutions" },
-                { id: "it-services", label: "IT Services" },
-                { id: "digital-services", label: "Digital Services" },
-                { id: "telecom-services", label: "Telecom Services" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 cursor-pointer ${activeTab === tab.id
-                    ? "bg-[#af52de] text-white shadow-md shadow-[#af52de]/30 scale-100"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
-                    }`}
+          <div className="our-partners-container flex-1 w-full relative overflow-hidden">
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#f8f7fb] to-transparent z-10" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#f8f7fb] to-transparent z-10" />
+
+            <div
+              className="animate-continuous-slide flex items-center py-1 select-none hover:[animation-play-state:paused]"
+              style={{ animationDuration: "32s" }}
+            >
+              {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, idx) => (
+                <div
+                  key={`${partner.src}-${idx}`}
+                  className="partner-img-container shrink-0 px-5 sm:px-7 flex items-center justify-center"
                 >
-                  {tab.label}
-                </button>
+                  <img
+                    src={partner.src}
+                    alt={`${partner.name} logo`}
+                    loading="lazy"
+                    className="h-9 sm:h-11 w-auto max-w-[140px] object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300"
+                  />
+                </div>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Stadium Capsule Continuous Sliding Carousel (No scrollbar, continuous sliding) */}
-          <div className="relative w-full overflow-hidden mt-6 py-4">
-            {/* Edge gradient fades for seamless infinite illusion */}
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32  z-20 hidden sm:block" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32  z-20 hidden sm:block" />
+      {/* ========================================================= */}
+      {/* OUR SERVICES */}
+      {/* ========================================================= */}
+      <section id="services" className="py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-white">
+        <div className="max-w-7xl mx-auto">
+          {/* Two-column Header */}
+          <motion.div
+            {...fadeUp}
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+          >
+            <div>
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#7e22ce]">
+                Our Services
+              </span>
+              <h2 className="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                Comprehensive IT Services
+                <br />
+                for Modern Businesses
+              </h2>
+            </div>
 
-            {/* Continuous Infinite Sliding Track (Zero scrollbar, continuous slide, pauses on hover) */}
-            <div className="animate-continuous-slide flex gap-5 sm:gap-6 py-6 px-4 select-none hover:[animation-play-state:paused]">
-              {(() => {
-                const currentItems = serviceCategories
-                  .filter((cat) => activeTab === "all" || cat.id === activeTab)
-                  .flatMap((cat) => cat.items);
-                // Duplicate items to ensure a seamless continuous infinite loop
-                const loopItems = [
-                  ...currentItems,
-                  ...currentItems,
-                  ...currentItems,
-                  ...currentItems,
-                ].slice(0, Math.max(currentItems.length * 2, 12));
+            <p className="text-sm sm:text-[15px] text-slate-600 max-w-md leading-relaxed lg:pb-1">
+              From infrastructure to digital platforms, we deliver end-to-end
+              technology solutions tailored to your needs.
+            </p>
+          </motion.div>
 
-                return loopItems.map((item, idx) => {
-                  const IconComp = item.icon;
-                  return (
-                    <div
-                      key={idx}
-                      className="w-52 sm:w-60 md:w-64 h-[390px] sm:h-[430px] rounded-full overflow-hidden shrink-0 relative shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2.5 border-2 border-transparent hover:border-[#af52de] group  cursor-pointer"
-                    >
-                      {/* Full-bleed Photo */}
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-115 opacity-85 group-hover:opacity-100"
+          {/* 3-Card Smooth Hover-Morphing Grid */}
+          <div
+            onMouseLeave={() => setHoveredCardId(null)}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+          >
+            {SERVICE_CARDS.map((card, index) => {
+              const isActive = hoveredCardId
+                ? hoveredCardId === card.id
+                : index === 0;
+              const Icon = card.icon;
+
+              return (
+                <motion.div
+                  key={card.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="h-full"
+                >
+                  <div
+                    onMouseEnter={() => setHoveredCardId(card.id)}
+                    className={`relative h-full rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
+                      isActive
+                        ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
+                        : "border-[#edd5f8] shadow-[0_8px_24px_-10px_rgba(175,82,222,0.12)] translate-y-0"
+                    }`}
+                  >
+                    {/* Top Header with Smooth Crossfading Gradient Layer */}
+                    <div className="relative p-6 pb-8 overflow-hidden">
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                      <div
+                        className={`absolute -top-8 -right-8 w-36 h-36 bg-[#af52de]/30 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
                       />
 
-                      {/* Vignette Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/25 to-black/90 group-hover:from-black/75 group-hover:to-black/95 transition-colors duration-500 flex flex-col justify-between items-center text-center p-6 sm:p-7 z-10">
-                        {/* Top Title Section (Inspired directly by Ladakh / Shimla labels in Image 2) */}
-                        <div className="pt-4 sm:pt-6 w-full flex flex-col items-center">
-                          <span className="text-[10px] uppercase font-bold tracking-widest text-[#d978fc] bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
-                            {item.subline}
-                          </span>
-                          <h3 className="text-lg sm:text-xl font-extrabold font-montserrat text-white tracking-wide uppercase mt-3 leading-snug drop-shadow-md">
-                            {item.name}
-                          </h3>
+                      <div className="flex items-center justify-between gap-3 relative z-10 mb-4">
+                        <div
+                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                            isActive
+                              ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
+                              : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5 stroke-[2.1]" />
                         </div>
+                        <span
+                          className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full transition-colors duration-300 ${
+                            isActive
+                              ? "bg-white/15 text-[#e9d5ff] border border-white/20"
+                              : "bg-[#faf3fd] text-[#af52de] border border-[#edd5f8]"
+                          }`}
+                        >
+                          {card.number} • {card.badge}
+                        </span>
+                      </div>
 
-                        {/* Floating Icon Center */}
-                        <div className="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#af52de] group-hover:border-[#af52de] transition-all duration-300 shadow-md">
-                          <IconComp className="w-5 h-5 text-white" />
-                        </div>
-
-                        {/* Bottom Slide-up Animation Content */}
-                        <div className="pb-4 sm:pb-6 w-full flex flex-col items-center">
-                          <p className="text-[11px] sm:text-xs text-purple-100/90 leading-relaxed max-w-[200px] line-clamp-2 group-hover:line-clamp-none transition-all duration-300">
-                            {item.desc}
-                          </p>
-                          <a
-                            href={item.route}
-                            className="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#af52de] text-white text-xs font-bold hover:bg-[#9a35cc] transition-colors shadow-md group-hover:shadow-lg"
-                          >
-                            <span>Explore</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                          </a>
-                        </div>
+                      <div className="relative z-10">
+                        <h3
+                          className={`text-xl font-black font-montserrat tracking-tight leading-snug mb-2 transition-colors duration-300 ${
+                            isActive ? "text-white" : "text-slate-900"
+                          }`}
+                        >
+                          {card.title}
+                        </h3>
+                        <p
+                          className={`text-xs sm:text-[13px] font-montserrat leading-relaxed transition-colors duration-300 ${
+                            isActive ? "text-purple-100/90" : "text-slate-600"
+                          }`}
+                        >
+                          {card.description}
+                        </p>
+                        <div
+                          className={`w-9 h-1 rounded-full mt-3 bg-[#af52de] transition-opacity duration-300 ${
+                            isActive ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
                       </div>
                     </div>
-                  );
-                });
-              })()}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ========================================================= */}
-      {/* STATS RIBBON (Bright, Luminous #af52de with Crisp White Cards) */}
-      {/* ========================================================= */}
-      <section className="py-16 px-6 md:px-12 lg:px-20 bg-gradient-to-r from-[#af52de] via-[#ba68e8] to-[#9a35cc] relative overflow-hidden shadow-inner">
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
-            {[
-              { number: "6+", label: "States Served Across US" },
-              { number: "24/7", label: "Proactive NOC & SOC Monitoring" },
-              { number: "99.9%", label: "Guaranteed Network Uptime" },
-              { number: "100%", label: "Security-First Focus" },
-              { number: "Fast", label: "Guaranteed Response Time" },
-            ].map((stat, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 sm:p-7 text-center shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 border border-white/60 flex flex-col items-center justify-center"
-              >
-                <h3 className="text-3xl sm:text-4xl md:text-[40px] font-extrabold font-montserrat text-[#af52de] mb-1.5 leading-none">
-                  {stat.number}
-                </h3>
-                <p className="text-xs sm:text-sm font-semibold font-montserrat text-slate-700 leading-snug">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                    {/* Bottom Curved White Body */}
+                    <div
+                      className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] p-6 pt-5 -mt-4 relative z-20 transition-shadow duration-300 ${
+                        isActive
+                          ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
+                          : "border-t border-[#faf3fd]"
+                      }`}
+                    >
+                      <div className="space-y-2.5 mb-6">
+                        {card.highlights.map((bullet, bIdx) => (
+                          <div
+                            key={bIdx}
+                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 font-montserrat font-medium"
+                          >
+                            <div className="w-4 h-4 rounded-full bg-[#faf5ff] border border-purple-200 text-[#af52de] flex items-center justify-center shrink-0 mt-0.5">
+                              <CheckCircle2 className="w-3 h-3 text-[#af52de]" />
+                            </div>
+                            <span>{bullet}</span>
+                          </div>
+                        ))}
+                      </div>
 
-      {/* ========================================================= */}
-      {/* OUR VALUES SECTION */}
-      {/* ========================================================= */}
-      <section id="values" className="py-20 md:py-28 px-6 md:px-12 lg:px-20 bg-[#faf3fd]/40 relative">
-        <PurpleBackgroundRings top="15%" left="5%" opacity={0.07} />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-              The Valexity Promise
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-3 text-slate-900">
-              Our{" "}
-              <span className="text-[#af52de] relative inline-block">
-                Values
-                <PurpleCurvedUnderline />
-              </span>
-            </h2>
-            <p className="text-slate-600 font-montserrat text-sm sm:text-base">
-              What are we providing with experience
-            </p>
-          </div>
-
-          {/* 4 Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-            {values.map((val, idx) => {
-              const IconComponent = val.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-7 border border-[#edd5f8] shadow-sm hover:shadow-xl hover:border-[#af52de]/50 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="w-14 h-14 rounded-2xl bg-[#af52de]/10 text-[#af52de] flex items-center justify-center mb-6 group-hover:bg-[#af52de] group-hover:text-white transition-colors duration-300 shadow-inner">
-                      <IconComponent className="w-7 h-7" />
-                    </div>
-
-                    <h3 className="text-xl font-bold font-montserrat text-slate-900 group-hover:text-[#af52de] transition-colors mb-3">
-                      {val.title}
-                    </h3>
-
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-montserrat">
-                      {val.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-purple-50 flex items-center justify-between text-xs font-semibold text-[#af52de]">
-                    <span>Core Value 0{idx + 1}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Main Description Banner from Original Site */}
-          <div className="bg-white rounded-2xl p-8 sm:p-10 border border-[#edd5f8] shadow-md text-center max-w-4xl mx-auto relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#af52de]" />
-            <h4 className="text-lg sm:text-2xl font-bold font-montserrat text-slate-800 leading-relaxed mb-6">
-              “Integrity innovation excellence collaboration customer-focused solutions and continuous improvement”
-            </h4>
-            <div className="flex justify-center">
-              <a href="/services">
-                <ValexityArrowButton text="EXPLORE ALL SERVICES" textSize="13px" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* OUR PARTNERS (Sliding Carousel matching Mashar) */}
-      {/* ========================================================= */}
-      <section id="partners" className="py-14 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 bg-white relative overflow-hidden">
-        {/* Background Decorative Rings in #af52de */}
-        <PurpleBackgroundRings top="20px" left="5%" opacity={0.06} />
-
-        <div className="max-w-7xl mx-auto text-center mb-8 sm:mb-10 relative z-10">
-          <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-            Enterprise Alliances
-          </span>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-3 text-slate-900">
-            Our{" "}
-            <span className="text-[#af52de] relative inline-block">
-              Partners
-              <PurpleCurvedUnderline />
-            </span>
-          </h2>
-          <p className="text-slate-600 font-montserrat text-sm sm:text-base max-w-xl mx-auto">
-            Trusted partners driving success together
-          </p>
-        </div>
-
-        {/* Sliding Partners Container */}
-        <div className="our-partners-container max-w-7xl mx-auto relative overflow-hidden">
-          {/* Edge gradient fades for seamless sliding aesthetic */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
-
-          <div
-            className="animate-continuous-slide flex items-center py-2 select-none hover:[animation-play-state:paused]"
-            style={{ animationDuration: "32s" }}
-          >
-            {[...valexityPartners, ...valexityPartners].map((partner, idx) => (
-              <PartnerCard key={`${partner.id}-${idx}`} partner={partner} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* FAQS SECTION */}
-      {/* ========================================================= */}
-      <section id="faq" className="py-20 px-6 md:px-12 lg:px-20 bg-[#faf3fd]/50 relative">
-        <PurpleBackgroundRings top="10%" left="85%" opacity={0.06} />
-
-        <div className="max-w-4xl mx-auto relative z-10">
-          <div className="text-center mb-14">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#af52de]">
-              Client Inquiries
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat mt-2 mb-3 text-slate-900">
-              Frequently Asked{" "}
-              <span className="text-[#af52de] relative inline-block">
-                Questions
-                <PurpleCurvedUnderline />
-              </span>
-            </h2>
-            <p className="text-slate-600 font-montserrat text-sm sm:text-base">
-              Answers regarding our IT services, security methodologies, and support agreements.
-            </p>
-          </div>
-
-          <div className="space-y-4 font-montserrat">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-2xl border border-[#edd5f8] overflow-hidden shadow-sm transition-all"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                    className="w-full p-6 text-left flex justify-between items-center gap-4 hover:bg-[#faf3fd] transition-colors"
-                  >
-                    <span className="font-semibold text-slate-800 text-base sm:text-lg font-montserrat">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#af52de] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"
+                      <Link
+                        to={card.route}
+                        className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
+                          isActive
+                            ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
+                            : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
                         }`}
-                    />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: "easeInOut" }}
-                        className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-[#edd5f8] font-montserrat">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                        <span
+                          className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
+                            isActive ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
+                        <span className="relative z-10">{card.ctaLabel}</span>
+                        <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1049,49 +480,256 @@ export default function ValexityHome() {
       </section>
 
       {/* ========================================================= */}
-      {/* HIGH-IMPACT PRE-FOOTER CTA */}
+      {/* OUR SOLUTIONS */}
       {/* ========================================================= */}
       <section
-        id="contact"
-        className="py-20 px-6 md:px-12 lg:px-20 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#451066] text-white text-center relative overflow-hidden"
+        id="solutions"
+        className="py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-gradient-to-b from-white via-[#faf8fd] to-white"
       >
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="max-w-4xl mx-auto space-y-6">
-          <span className="inline-block px-4 py-1 rounded-full bg-white/10 border border-[#af52de]/30 text-xs font-semibold text-purple-200 uppercase tracking-wider font-montserrat">
-            Get in touch for a quote or speak to one of our consultants
-          </span>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Visual: Laptop Photo + Floating HUD Glass Icons */}
+          <motion.div {...fadeUp} className="lg:col-span-6 relative">
+            {/* Soft lavender angled backing card */}
+            <div
+              className="hidden sm:block absolute -bottom-4 -right-3 w-[94%] h-[92%] rounded-2xl bg-gradient-to-br from-[#ede9fe] to-[#d8b4fe]/70 -rotate-1"
+              aria-hidden="true"
+            />
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-montserrat leading-tight text-white">
-            Redefine Your Tech with Valexity Technologies.
-          </h2>
-
-          <p className="text-purple-200 text-sm sm:text-base max-w-2xl mx-auto font-montserrat">
-            Contact us today for managed IT services, advanced cybersecurity,
-            telecom, or custom website solutions tailored for your business.
-          </p>
-
-          <div className="pt-4 flex flex-wrap justify-center gap-4">
-            <a href="tel:+13123004207">
-              <ValexityArrowButton
-                text="CONTACT US: (312) 300-4207"
-                textSize="14px"
-                className="!bg-white !text-[#2a0942] shadow-xl hover:!bg-[#faf3fd]"
+            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-purple-100 bg-slate-900 aspect-[16/10]">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+                alt="Engineer working on modern cloud and security technology solutions"
+                className="w-full h-full object-cover object-center"
               />
-            </a>
-            <a
-              href="/services"
-              className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm uppercase transition font-montserrat tracking-wide"
-            >
-              LEARN MORE
-            </a>
-          </div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#170425]/65 via-[#2a0942]/20 to-transparent" />
+
+              {/* Floating Frosted HUD Tiles */}
+              <div
+                className="absolute inset-0 flex items-center justify-center gap-3 sm:gap-5 px-4 pointer-events-none"
+                aria-hidden="true"
+              >
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/15 backdrop-blur-md border border-white/35 shadow-lg flex items-center justify-center text-white -rotate-3 translate-y-2">
+                  <Lock className="w-7 h-7 sm:w-8 sm:h-8" strokeWidth={1.6} />
+                </div>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#7e22ce]/35 backdrop-blur-md border border-white/45 shadow-xl flex items-center justify-center text-white -translate-y-2">
+                  <CloudUpload className="w-9 h-9 sm:w-10 sm:h-10" strokeWidth={1.6} />
+                </div>
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/15 backdrop-blur-md border border-white/35 shadow-lg flex items-center justify-center text-white rotate-3 translate-y-2">
+                  <Settings className="w-7 h-7 sm:w-8 sm:h-8" strokeWidth={1.6} />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Solutions Copy */}
+          <motion.div {...fadeUp} className="lg:col-span-6 lg:pl-4">
+            <span className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#7e22ce]">
+              Our Solutions
+            </span>
+            <h2 className="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Modern Technology Solutions
+              <br />
+              for Lasting Growth
+            </h2>
+
+            <ul className="mt-7 space-y-3.5">
+              {SOLUTION_ITEMS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.route}
+                    className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-slate-800 hover:text-[#6d28d9] transition-colors"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#6d28d9] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#9333ea] transition-colors">
+                      <Check className="w-3 h-3" strokeWidth={3} />
+                    </span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8">
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-[#7e22ce]/45 hover:border-[#7e22ce] hover:bg-[#faf5ff] text-slate-800 hover:text-[#6d28d9] text-sm font-semibold transition-all duration-200"
+              >
+                <span>View All Solutions</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* STATS RIBBON */}
+      {/* ========================================================= */}
+      <section className="relative bg-gradient-to-r from-[#4c1d95] via-[#6b21a8] to-[#7e22ce] text-white py-10 px-6 md:px-12 lg:px-20 overflow-hidden">
+        {/* Subtle geometric edge accents */}
+        <svg
+          className="hidden md:block absolute left-0 top-0 h-full w-40 text-white/10 pointer-events-none"
+          viewBox="0 0 160 120"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 20H70L95 45H140M0 70H55L80 95H130" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="140" cy="45" r="3" fill="currentColor" />
+          <circle cx="130" cy="95" r="3" fill="currentColor" />
+        </svg>
+        <svg
+          className="hidden md:block absolute right-0 top-0 h-full w-40 text-white/10 pointer-events-none"
+          viewBox="0 0 160 120"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M160 30H90L65 55H20M160 85H105L80 60H35" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="20" cy="55" r="3" fill="currentColor" />
+          <circle cx="35" cy="60" r="3" fill="currentColor" />
+        </svg>
+
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+          {STATS.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <div
+                key={stat.label}
+                className="flex items-center justify-center lg:justify-start gap-4 py-5 sm:py-3 sm:px-6 lg:px-8 first:lg:pl-0 last:lg:pr-0"
+              >
+                <div className="w-11 h-11 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6 text-purple-100" strokeWidth={1.6} />
+                </div>
+                <div>
+                  <p className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs sm:text-[13px] text-purple-100/85 font-medium">
+                    {stat.label}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* OUR VALUES */}
+      {/* ========================================================= */}
+      <section
+        id="values"
+        className="relative py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-gradient-to-b from-white via-[#faf8fd]/70 to-white overflow-hidden"
+      >
+        {/* Soft ambient lavender glow */}
+        <div
+          className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-[#af52de]/5 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Header */}
+          <motion.div {...fadeUp} className="lg:col-span-4 space-y-4">
+            <span className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#7e22ce]">
+              Our Values
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              The Principles
+              <br />
+              That Drive Us
+            </h2>
+            <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#6b21a8] via-[#7e22ce] to-[#c084fc]" />
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-sm">
+              Every engagement is guided by security, accountability, and
+              dependable execution built around your long-term growth.
+            </p>
+          </motion.div>
+
+          {/* Right 2x2 Value Cards Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {CORE_VALUES.map((val, index) => {
+              const Icon = val.icon;
+              return (
+                <motion.div
+                  key={val.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: index * 0.07 }}
+                  className="group relative rounded-2xl bg-white p-6 sm:p-7 border border-[#edd5f8]/90 shadow-[0_6px_24px_rgba(42,9,66,0.04)] hover:shadow-[0_14px_34px_rgba(126,34,206,0.12)] hover:border-[#af52de]/55 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                >
+                  {/* Top hover accent bar */}
+                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#6b21a8] via-[#9333ea] to-[#c084fc] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#faf5ff] to-[#f3e8ff] border border-[#e9d5ff] text-[#7e22ce] flex items-center justify-center group-hover:from-[#6b21a8] group-hover:to-[#9333ea] group-hover:text-white group-hover:border-transparent transition-all duration-300 shadow-sm">
+                      <Icon className="w-5 h-5" strokeWidth={1.8} />
+                    </div>
+                    <span className="text-xs font-bold tracking-widest text-purple-300 group-hover:text-[#7e22ce] transition-colors">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[#5b21b6] transition-colors">
+                    {val.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
+                    {val.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* FOOTER */}
+      {/* BOTTOM CTA BANNER */}
       {/* ========================================================= */}
+      <section className="px-6 md:px-12 lg:px-20 pb-16 md:pb-24 bg-white">
+        <motion.div
+          {...fadeUp}
+          className="max-w-7xl mx-auto relative rounded-2xl overflow-hidden shadow-xl"
+        >
+          {/* Mountain Background Image */}
+          <img
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=85"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+
+          {/* Rich Left-to-Right Purple Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2e1065]/95 via-[#4c1d95]/85 to-[#6b21a8]/45" />
+
+          <div className="relative z-10 px-8 py-12 sm:px-12 sm:py-14 lg:px-14 lg:py-16 max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              Let&apos;s Build What&apos;s Next Together
+            </h2>
+
+            <p className="mt-3 text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-lg">
+              Partner with Valexity Technologies for secure, scalable, and
+              future-ready IT solutions.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#9333ea] hover:bg-[#7e22ce] text-white text-sm font-semibold shadow-lg shadow-black/20 transition-all duration-200"
+              >
+                <span>Contact Us</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/55 hover:bg-white/10 text-white text-sm font-semibold transition-all duration-200"
+              >
+                Learn More
+              </Link>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       <Footer />
     </div>
   );
