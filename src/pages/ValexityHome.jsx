@@ -1,14 +1,16 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import BentoFeatureCard from "../components/BentoFeatureCard";
 import {
   ArrowRight,
   BarChart3,
+  Bot,
+  BrainCircuit,
   Check,
-  CheckCircle2,
   CloudUpload,
+  Cpu,
   Handshake,
   Laptop,
   Layers,
@@ -17,7 +19,9 @@ import {
   Radio,
   Settings,
   ShieldCheck,
+  Sparkles,
   Users,
+  Workflow,
 } from "lucide-react";
 
 const PARTNER_LOGOS = [
@@ -41,14 +45,14 @@ const SERVICE_CARDS = [
   {
     id: "it-services",
     number: "01",
-    badge: "Together",
+    badge: "Infrastructure",
     title: "IT Services",
     description:
-      "Reliable IT infrastructure, system management, and ongoing support to keep your business running smoothly.",
+      "Proactive IT management, cybersecurity, cloud infrastructure, and hardware procurement built for uptime.",
     highlights: [
-      "Managed IT & 24/7 SOC",
-      "Cloud & Cyber Security",
-      "IT Procurement & Print",
+      { label: "Cyber Security", route: "/cyber-security" },
+      { label: "Managed & Co-Managed IT", route: "/managed-it-services" },
+      { label: "Cloud, Print & Procurement", route: "/cloud-services" },
     ],
     ctaLabel: "Explore IT Services",
     route: "/it-services",
@@ -57,14 +61,14 @@ const SERVICE_CARDS = [
   {
     id: "digital-services",
     number: "02",
-    badge: "We create",
-    title: "Digital & E-Commerce",
+    badge: "Web & Platforms",
+    title: "Digital Services",
     description:
-      "Custom web platforms, e-commerce solutions, and digital experiences that drive growth.",
+      "Custom website design, scalable web engineering, and seamless API integrations that accelerate growth.",
     highlights: [
-      "Website Design & UX",
-      "Custom Web Development",
-      "API & System Integrations",
+      { label: "Website Design & UX", route: "/website-design-services" },
+      { label: "Website Development", route: "/website-development-services" },
+      { label: "API & System Integration", route: "/api-integration-services" },
     ],
     ctaLabel: "Explore Digital Services",
     route: "/digital-services",
@@ -73,22 +77,70 @@ const SERVICE_CARDS = [
   {
     id: "telecom-services",
     number: "03",
-    badge: "We create",
+    badge: "Connectivity",
     title: "Telecom Services",
     description:
-      "End-to-end telecom solutions including network setup, connectivity, and optimized communication systems.",
+      "Business-grade communications, dedicated fiber broadband, and wireless failover engineered for reliability.",
     highlights: [
-      "Cloud VoIP Telephony",
-      "Dedicated Fiber Broadband",
-      "5G Wireless Failover",
+      { label: "Cloud VoIP Telephony", route: "/voip-services" },
+      { label: "Business Fiber Broadband", route: "/broadband-services" },
+      { label: "Cellular & 5G Failover", route: "/cellular-services" },
     ],
     ctaLabel: "Explore Telecom Services",
     route: "/telecom-services",
     icon: Radio,
   },
+  {
+    id: "ai-engineering",
+    number: "04",
+    badge: "AI Solutions",
+    title: "AI Engineering",
+    description:
+      "End-to-end AI engineering and custom enterprise AI solutions that automate workflows and unlock data.",
+    highlights: [
+      { label: "Custom AI Agents & Copilots", route: "#ai-engineering", isAnchor: true },
+      { label: "Private LLM & RAG Pipelines", route: "#ai-engineering", isAnchor: true },
+      { label: "AI Workflow Automation", route: "#ai-engineering", isAnchor: true },
+    ],
+    ctaLabel: "Explore AI Solutions",
+    route: "#ai-engineering",
+    isAnchor: true,
+    icon: BrainCircuit,
+  },
+];
+
+const AI_CAPABILITIES = [
+  {
+    title: "Custom AI Agents & Copilots",
+    description:
+      "Purpose-built AI assistants for customer support, IT helpdesk triage, internal knowledge lookup, and operations.",
+    icon: Bot,
+  },
+  {
+    title: "Private LLM & RAG Systems",
+    description:
+      "Retrieval-augmented generation connected securely to your company documents, SOPs, and databases.",
+    icon: BrainCircuit,
+  },
+  {
+    title: "AI Workflow & API Automation",
+    description:
+      "Intelligent automation bridging your CRM, ERP, billing, and ticketing systems to eliminate manual bottlenecks.",
+    icon: Workflow,
+  },
+  {
+    title: "AI-Ready Cloud & Guardrails",
+    description:
+      "Enterprise security controls, role-based access, private cloud hosting, and governance built from day one.",
+    icon: Cpu,
+  },
 ];
 
 const SOLUTION_ITEMS = [
+  {
+    label: "AI Engineering & Intelligent Automation",
+    route: "/api-integration-services",
+  },
   {
     label: "Website & Application Development",
     route: "/website-development-services",
@@ -161,8 +213,6 @@ const fadeUp = {
 };
 
 export default function ValexityHome() {
-  const [hoveredCardId, setHoveredCardId] = useState(null);
-
   return (
     <div className="min-h-screen bg-white text-slate-900 font-montserrat selection:bg-[#af52de] selection:text-white overflow-x-hidden">
       <Navbar />
@@ -342,136 +392,119 @@ export default function ValexityHome() {
             </div>
 
             <p className="text-sm sm:text-[15px] text-slate-600 max-w-md leading-relaxed lg:pb-1">
-              From infrastructure to digital platforms, we deliver end-to-end
-              technology solutions tailored to your needs.
+              From managed IT, telecom, and web platforms to dedicated AI
+              engineering, we deliver end-to-end technology solutions built for
+              your business.
             </p>
           </motion.div>
 
-          {/* 3-Card Smooth Hover-Morphing Grid */}
-          <div
-            onMouseLeave={() => setHoveredCardId(null)}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-          >
-            {SERVICE_CARDS.map((card, index) => {
-              const isActive = hoveredCardId
-                ? hoveredCardId === card.id
-                : index === 0;
-              const Icon = card.icon;
+          {/* 4-Card Modern Bento Services Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {SERVICE_CARDS.map((card, index) => (
+              <motion.div
+                key={card.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+                className="h-full"
+              >
+                <BentoFeatureCard
+                  icon={card.icon}
+                  badgeText={`${card.number} • ${card.badge}`}
+                  title={card.title}
+                  description={card.description}
+                  bullets={card.highlights}
+                  ctaLabel={card.ctaLabel}
+                  ctaTo={!card.isAnchor ? card.route : undefined}
+                  ctaHref={card.isAnchor ? card.route : undefined}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      {/* ========================================================= */}
+      {/* EXPLICIT AI ENGINEERING & AI SOLUTIONS SHOWCASE */}
+      {/* ========================================================= */}
+      <section
+        id="ai-engineering"
+        className="relative py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#3b0764] text-white overflow-hidden"
+      >
+        {/* Subtle ambient glows */}
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#af52de]/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#7e22ce]/25 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Narrative */}
+          <motion.div {...fadeUp} className="lg:col-span-5 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#d978fc]/35 text-[11px] font-bold uppercase tracking-[0.16em] text-[#e9d5ff]">
+              <Sparkles className="w-3.5 h-3.5 text-[#d978fc]" />
+              <span>AI Engineering &amp; AI Solutions</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+              We Engineer{" "}
+              <span className="bg-gradient-to-r from-[#e9d5ff] via-[#d978fc] to-[#af52de] bg-clip-text text-transparent">
+                Custom AI Solutions
+              </span>{" "}
+              for Real Business Impact
+            </h2>
+
+            <p className="text-sm sm:text-[15px] text-purple-100/85 leading-relaxed">
+              Valexity Technologies delivers applied AI engineering—designing,
+              integrating, and securing custom AI agents, private LLM knowledge
+              systems, and intelligent workflow automation tailored to your
+              existing stack.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#9333ea] to-[#af52de] hover:from-[#7e22ce] hover:to-[#9333ea] text-white text-sm font-semibold shadow-lg shadow-[#af52de]/30 transition-all duration-200"
+              >
+                <span>Talk to Our AI Engineers</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                to="/api-integration-services"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-white/25 hover:border-white/50 hover:bg-white/10 text-white text-sm font-semibold transition-all duration-200"
+              >
+                Explore API Integrations
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right 4 AI Solution Cards */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            {AI_CAPABILITIES.map((item, idx) => {
+              const Icon = item.icon;
               return (
                 <motion.div
-                  key={card.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="h-full"
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.38, delay: idx * 0.07 }}
+                  className="rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/15 hover:border-[#d978fc]/50 hover:bg-white/[0.11] p-6 transition-all duration-300"
                 >
-                  <div
-                    onMouseEnter={() => setHoveredCardId(card.id)}
-                    className={`relative h-full rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
-                      isActive
-                        ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
-                        : "border-[#edd5f8] shadow-[0_8px_24px_-10px_rgba(175,82,222,0.12)] translate-y-0"
-                    }`}
-                  >
-                    {/* Top Header with Smooth Crossfading Gradient Layer */}
-                    <div className="relative p-6 pb-8 overflow-hidden">
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      <div
-                        className={`absolute -top-8 -right-8 w-36 h-36 bg-[#af52de]/30 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 relative z-10 mb-4">
-                        <div
-                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
-                              : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
-                          }`}
-                        >
-                          <Icon className="w-5 h-5 stroke-[2.1]" />
-                        </div>
-                        <span
-                          className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 text-[#e9d5ff] border border-white/20"
-                              : "bg-[#faf3fd] text-[#af52de] border border-[#edd5f8]"
-                          }`}
-                        >
-                          {card.number} • {card.badge}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10">
-                        <h3
-                          className={`text-xl font-black font-montserrat tracking-tight leading-snug mb-2 transition-colors duration-300 ${
-                            isActive ? "text-white" : "text-slate-900"
-                          }`}
-                        >
-                          {card.title}
-                        </h3>
-                        <p
-                          className={`text-xs sm:text-[13px] font-montserrat leading-relaxed transition-colors duration-300 ${
-                            isActive ? "text-purple-100/90" : "text-slate-600"
-                          }`}
-                        >
-                          {card.description}
-                        </p>
-                        <div
-                          className={`w-9 h-1 rounded-full mt-3 bg-[#af52de] transition-opacity duration-300 ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Curved White Body */}
-                    <div
-                      className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] p-6 pt-5 -mt-4 relative z-20 transition-shadow duration-300 ${
-                        isActive
-                          ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
-                          : "border-t border-[#faf3fd]"
-                      }`}
-                    >
-                      <div className="space-y-2.5 mb-6">
-                        {card.highlights.map((bullet, bIdx) => (
-                          <div
-                            key={bIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 font-montserrat font-medium"
-                          >
-                            <div className="w-4 h-4 rounded-full bg-[#faf5ff] border border-purple-200 text-[#af52de] flex items-center justify-center shrink-0 mt-0.5">
-                              <CheckCircle2 className="w-3 h-3 text-[#af52de]" />
-                            </div>
-                            <span>{bullet}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <Link
-                        to={card.route}
-                        className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
-                          isActive
-                            ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
-                            : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                        }`}
-                      >
-                        <span
-                          className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                        <span className="relative z-10">{card.ctaLabel}</span>
-                        <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
+                  <div className="w-11 h-11 rounded-xl bg-[#af52de]/25 border border-[#d978fc]/35 text-[#e9d5ff] flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" strokeWidth={1.85} />
                   </div>
+                  <h3 className="text-base sm:text-[17px] font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-[13px] text-purple-100/80 leading-relaxed">
+                    {item.description}
+                  </p>
                 </motion.div>
               );
             })}

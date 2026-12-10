@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import AboutValexitySection from "../components/AboutValexitySection";
+import BentoFeatureCard from "../components/BentoFeatureCard";
 import {
   Shield,
   Eye,
@@ -373,8 +374,6 @@ function FloatingAboutOrbsSection() {
 }
 
 export default function ValexityAbout() {
-  const [hoveredPillar, setHoveredPillar] = useState(null);
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -753,134 +752,28 @@ export default function ValexityAbout() {
             </p>
           </motion.div>
 
-          {/* 3 Curved Hover-Morphing Value Cards (Experience, Partnership, Innovation) */}
-          <div
-            onMouseLeave={() => setHoveredPillar(null)}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-          >
-            {coreValuePillars.map((pillar, idx) => {
-              const isActive = hoveredPillar
-                ? hoveredPillar === pillar.id
-                : pillar.featured;
-              const IconComp = pillar.icon;
-
-              return (
-                <motion.div
-                  key={pillar.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-                  className="h-full"
-                >
-                  <div
-                    onMouseEnter={() => setHoveredPillar(pillar.id)}
-                    className={`relative h-full rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
-                      isActive
-                        ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
-                        : "border-[#edd5f8] shadow-[0_8px_24px_-10px_rgba(175,82,222,0.12)] translate-y-0"
-                    }`}
-                  >
-                    {/* Top Header with Smooth Crossfading Purple Gradient Overlay */}
-                    <div className="relative p-6 pb-7 overflow-hidden">
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      <div
-                        className={`absolute -top-8 -right-8 w-36 h-36 bg-[#af52de]/30 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 relative z-10 mb-4">
-                        <div
-                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                            isActive
-                              ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
-                              : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
-                          }`}
-                        >
-                          <IconComp className="w-5 h-5 stroke-[2.1]" />
-                        </div>
-                        <span
-                          className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full transition-colors duration-200 ${
-                            isActive
-                              ? "bg-white/15 text-[#e9d5ff] border border-white/20"
-                              : "bg-[#faf3fd] text-[#af52de] border border-[#edd5f8]"
-                          }`}
-                        >
-                          {pillar.tag}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10">
-                        <h4
-                          className={`text-xl sm:text-[22px] font-black font-montserrat tracking-tight mb-2 transition-colors duration-200 ${
-                            isActive ? "text-white" : "text-slate-900"
-                          }`}
-                        >
-                          {pillar.title}
-                        </h4>
-                        <p
-                          className={`text-xs sm:text-[13px] font-montserrat leading-relaxed transition-colors duration-200 ${
-                            isActive ? "text-purple-100/90" : "text-slate-600"
-                          }`}
-                        >
-                          {pillar.subtitle}
-                        </p>
-                        <div
-                          className={`w-9 h-1 rounded-full mt-3 bg-[#af52de] transition-opacity duration-300 ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Curved White Body (Fixed Geometry = Zero Height Jump) */}
-                    <div
-                      className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] p-6 pt-5 -mt-4 relative z-20 transition-shadow duration-300 ${
-                        isActive
-                          ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
-                          : "border-t border-[#faf3fd]"
-                      }`}
-                    >
-                      <div className="space-y-2.5 mb-6">
-                        {pillar.bullets.map((bullet, bIdx) => (
-                          <div
-                            key={bIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 font-montserrat font-medium"
-                          >
-                            <div className="w-4 h-4 rounded-full bg-[#faf5ff] border border-purple-200 text-[#af52de] flex items-center justify-center shrink-0 mt-0.5">
-                              <CheckCircle2 className="w-3 h-3 text-[#af52de]" />
-                            </div>
-                            <span>{bullet}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <Link
-                        to="/contact"
-                        className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
-                          isActive
-                            ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
-                            : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                        }`}
-                      >
-                        <span
-                          className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                        <span className="relative z-10">Work With Us</span>
-                        <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          {/* 3 Clean Bento Value Cards (Experience, Partnership, Innovation) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {coreValuePillars.map((pillar, idx) => (
+              <motion.div
+                key={pillar.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
+                className="h-full"
+              >
+                <BentoFeatureCard
+                  icon={pillar.icon}
+                  badgeText={pillar.tag}
+                  title={pillar.title}
+                  description={pillar.subtitle}
+                  bullets={pillar.bullets}
+                  ctaLabel="Work With Us"
+                  ctaTo="/contact"
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

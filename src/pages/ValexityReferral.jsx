@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ReferralHero3D from "../components/ReferralHero3D";
+import BentoFeatureCard from "../components/BentoFeatureCard";
 import {
   Handshake,
   BadgeDollarSign,
@@ -116,8 +117,6 @@ const referralPrograms = [
 ];
 
 export default function ValexityReferral() {
-  const [hoveredCardId, setHoveredCardId] = useState(null);
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -309,141 +308,30 @@ export default function ValexityReferral() {
               </span>
             </h2>
           </div>
-          <div
-            onMouseLeave={() => setHoveredCardId(null)}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch"
-          >
-            {referralPrograms.map((prog, idx) => {
-              const isActive = hoveredCardId
-                ? hoveredCardId === prog.id
-                : idx === 0;
-              const IconComp = prog.icon;
-
-              return (
-                <motion.div
-                  key={prog.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="h-full"
-                >
-                  <div
-                    onMouseEnter={() => setHoveredCardId(prog.id)}
-                    className={`relative h-full rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
-                      isActive
-                        ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
-                        : "border-[#edd5f8] shadow-[0_8px_24px_-10px_rgba(175,82,222,0.12)] translate-y-0"
-                    }`}
-                  >
-                    {/* Top Header with Smooth Crossfading Gradient Layer */}
-                    <div className="relative p-7 sm:p-8 pb-10 overflow-hidden">
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      <div
-                        className={`absolute -top-8 -right-8 w-40 h-40 bg-[#af52de]/30 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 relative z-10 mb-5">
-                        <div
-                          className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
-                              : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
-                          }`}
-                        >
-                          <IconComp className="w-6 h-6 stroke-[2]" />
-                        </div>
-                        <span
-                          className={`text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 text-[#e9d5ff] border border-white/20"
-                              : "bg-[#faf3fd] text-[#af52de] border border-[#edd5f8]"
-                          }`}
-                        >
-                          {prog.number} • {prog.tag}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10">
-                        <h3
-                          className={`text-2xl sm:text-3xl font-black font-montserrat tracking-tight leading-snug mb-3 transition-colors duration-300 ${
-                            isActive ? "text-white" : "text-slate-900"
-                          }`}
-                        >
-                          {prog.title}
-                        </h3>
-                        <p
-                          className={`text-sm sm:text-[15px] font-montserrat leading-relaxed transition-colors duration-300 ${
-                            isActive ? "text-purple-100/95" : "text-slate-600"
-                          }`}
-                        >
-                          {prog.desc}
-                        </p>
-                        <div
-                          className={`w-10 h-1 rounded-full mt-4 bg-[#af52de] transition-opacity duration-300 ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Curved White Body */}
-                    <div
-                      className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] p-7 sm:p-8 pt-6 -mt-4 relative z-20 transition-shadow duration-300 ${
-                        isActive
-                          ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
-                          : "border-t border-[#faf3fd]"
-                      }`}
-                    >
-                      <div className="space-y-3 mb-7">
-                        {prog.highlights.map((bullet, bIdx) => (
-                          <div
-                            key={bIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-montserrat font-medium"
-                          >
-                            <div className="w-5 h-5 rounded-full bg-[#faf5ff] border border-purple-200 text-[#af52de] flex items-center justify-center shrink-0 mt-0.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#af52de]" />
-                            </div>
-                            <span>{bullet}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="space-y-2.5">
-                        <p className="text-[11px] font-semibold text-slate-400 text-center">
-                          Official Document: {prog.formFileLabel} (PDF)
-                        </p>
-                        <a
-                          href={prog.formUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`relative overflow-hidden w-full py-3.5 px-6 rounded-full font-montserrat font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
-                            isActive
-                              ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
-                              : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                          }`}
-                        >
-                          <span
-                            className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
-                              isActive ? "opacity-100" : "opacity-0"
-                            }`}
-                          />
-                          <FileDown className="relative z-10 w-4 h-4" />
-                          <span className="relative z-10">Download Form</span>
-                          <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {referralPrograms.map((prog, idx) => (
+              <motion.div
+                key={prog.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="h-full"
+              >
+                <BentoFeatureCard
+                  icon={prog.icon}
+                  badgeText={`${prog.number} • ${prog.tag}`}
+                  title={prog.title}
+                  description={prog.desc}
+                  bullets={prog.highlights}
+                  ctaPreNote={`Official Document: ${prog.formFileLabel} (PDF)`}
+                  ctaLabel="Download Form"
+                  ctaHref={prog.formUrl}
+                  ctaExternal
+                  ctaIcon={FileDown}
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

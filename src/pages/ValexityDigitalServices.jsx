@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import BentoFeatureCard from "../components/BentoFeatureCard";
 import {
   Globe,
   Plug,
@@ -128,7 +129,6 @@ const digitalOfferings = [
 ];
 
 export default function ValexityDigitalServices() {
-  const [hoveredCardId, setHoveredCardId] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [selectedServiceTopic, setSelectedServiceTopic] = useState("");
   const [formData, setFormData] = useState({
@@ -305,153 +305,28 @@ export default function ValexityDigitalServices() {
         <PurpleBackgroundRings top="62%" left="3%" opacity={0.05} />
 
         <div className="max-w-6xl mx-auto relative z-10">
-          <div
-            onMouseLeave={() => setHoveredCardId(null)}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-          >
-            {digitalOfferings.map((item, idx) => {
-              const isActive = hoveredCardId
-                ? hoveredCardId === item.id
-                : idx === 0;
-              const IconComp = item.icon;
-
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="h-full"
-                >
-                  <div
-                    onMouseEnter={() => setHoveredCardId(item.id)}
-                    className={`relative h-full rounded-[28px] border-2 transition-[transform,border-color,box-shadow] duration-300 ease-out flex flex-col justify-between overflow-hidden bg-white ${
-                      isActive
-                        ? "border-[#af52de] shadow-[0_20px_45px_-10px_rgba(175,82,222,0.34)] -translate-y-1.5"
-                        : "border-[#edd5f8] shadow-[0_8px_24px_-10px_rgba(175,82,222,0.12)] translate-y-0"
-                    }`}
-                  >
-                    {/* Top Header with Smooth Crossfading Gradient Layer */}
-                    <div className="relative p-6 pb-8 overflow-hidden">
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-br from-[#170425] via-[#2a0942] to-[#4c1d95] transition-opacity duration-300 ease-out pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      <div
-                        className={`absolute -top-8 -right-8 w-36 h-36 bg-[#af52de]/30 rounded-full blur-2xl transition-opacity duration-300 pointer-events-none ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 relative z-10 mb-4">
-                        <div
-                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
-                              : "bg-[#faf5ff] border border-purple-200/80 text-[#af52de]"
-                          }`}
-                        >
-                          <IconComp className="w-5 h-5 stroke-[2.1]" />
-                        </div>
-                        <span
-                          className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full transition-colors duration-300 ${
-                            isActive
-                              ? "bg-white/15 text-[#e9d5ff] border border-white/20"
-                              : "bg-[#faf3fd] text-[#af52de] border border-[#edd5f8]"
-                          }`}
-                        >
-                          {item.number} • {item.badge}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10">
-                        <h3
-                          className={`text-xl font-black font-montserrat tracking-tight leading-snug mb-2 transition-colors duration-300 ${
-                            isActive ? "text-white" : "text-slate-900"
-                          }`}
-                        >
-                          {item.title}
-                        </h3>
-                        <p
-                          className={`text-xs sm:text-[13px] font-montserrat leading-relaxed transition-colors duration-300 ${
-                            isActive ? "text-purple-100/90" : "text-slate-600"
-                          }`}
-                        >
-                          {item.desc}
-                        </p>
-                        <div
-                          className={`w-9 h-1 rounded-full mt-3 bg-[#af52de] transition-opacity duration-300 ${
-                            isActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Curved White Body */}
-                    <div
-                      className={`flex flex-col justify-between flex-1 bg-white rounded-t-[28px] p-6 pt-5 -mt-4 relative z-20 transition-shadow duration-300 ${
-                        isActive
-                          ? "shadow-[0_-10px_25px_-5px_rgba(23,4,37,0.18)]"
-                          : "border-t border-[#faf3fd]"
-                      }`}
-                    >
-                      <div className="space-y-2.5 mb-6">
-                        {item.bullets.map((bullet, bIdx) => (
-                          <div
-                            key={bIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 font-montserrat font-medium"
-                          >
-                            <div className="w-4 h-4 rounded-full bg-[#faf5ff] border border-purple-200 text-[#af52de] flex items-center justify-center shrink-0 mt-0.5">
-                              <CheckCircle2 className="w-3 h-3 text-[#af52de]" />
-                            </div>
-                            <span>{bullet}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {item.route ? (
-                        <Link
-                          to={item.route}
-                          className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 ${
-                            isActive
-                              ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
-                              : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                          }`}
-                        >
-                          <span
-                            className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
-                              isActive ? "opacity-100" : "opacity-0"
-                            }`}
-                          />
-                          <span className="relative z-10">{item.ctaLabel}</span>
-                          <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => scrollToForm(item.title)}
-                          className={`relative overflow-hidden w-full py-3 px-5 rounded-full font-montserrat font-bold text-xs sm:text-[13px] tracking-wide flex items-center justify-center gap-2 group transition-colors duration-300 cursor-pointer ${
-                            isActive
-                              ? "text-white shadow-md shadow-[#af52de]/30 border border-transparent"
-                              : "border border-[#af52de] text-[#af52de] bg-transparent hover:bg-[#af52de] hover:text-white"
-                          }`}
-                        >
-                          <span
-                            className={`absolute inset-0 bg-gradient-to-r from-[#9d3ee0] via-[#af52de] to-[#7e22ce] transition-opacity duration-300 pointer-events-none ${
-                              isActive ? "opacity-100" : "opacity-0"
-                            }`}
-                          />
-                          <span className="relative z-10">{item.ctaLabel}</span>
-                          <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {digitalOfferings.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="h-full"
+              >
+                <BentoFeatureCard
+                  icon={item.icon}
+                  badgeText={`${item.number} • ${item.badge}`}
+                  title={item.title}
+                  description={item.desc}
+                  bullets={item.bullets}
+                  ctaLabel={item.ctaLabel}
+                  ctaTo={item.route || undefined}
+                  onCtaClick={!item.route ? () => scrollToForm(item.title) : undefined}
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
