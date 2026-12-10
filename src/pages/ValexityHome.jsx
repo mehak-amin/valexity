@@ -90,23 +90,6 @@ const SERVICE_CARDS = [
     route: "/telecom-services",
     icon: Radio,
   },
-  {
-    id: "ai-engineering",
-    number: "04",
-    badge: "AI Solutions",
-    title: "AI Engineering",
-    description:
-      "End-to-end AI engineering and custom enterprise AI solutions that automate workflows and unlock data.",
-    highlights: [
-      { label: "Custom AI Agents & Copilots", route: "#ai-engineering", isAnchor: true },
-      { label: "Private LLM & RAG Pipelines", route: "#ai-engineering", isAnchor: true },
-      { label: "AI Workflow Automation", route: "#ai-engineering", isAnchor: true },
-    ],
-    ctaLabel: "Explore AI Solutions",
-    route: "#ai-engineering",
-    isAnchor: true,
-    icon: BrainCircuit,
-  },
 ];
 
 const AI_CAPABILITIES = [
@@ -398,8 +381,8 @@ export default function ValexityHome() {
             </p>
           </motion.div>
 
-          {/* 4-Card Modern Bento Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          {/* 3-Card Modern Bento Services Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {SERVICE_CARDS.map((card, index) => (
               <motion.div
                 key={card.id}
@@ -416,8 +399,7 @@ export default function ValexityHome() {
                   description={card.description}
                   bullets={card.highlights}
                   ctaLabel={card.ctaLabel}
-                  ctaTo={!card.isAnchor ? card.route : undefined}
-                  ctaHref={card.isAnchor ? card.route : undefined}
+                  ctaTo={card.route}
                 />
               </motion.div>
             ))}
